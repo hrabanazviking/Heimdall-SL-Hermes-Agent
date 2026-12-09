@@ -6,3 +6,40 @@ venv/
 __pycache__/
 .pytest_cache/
 core-publish*/
+
+# ============================================================
+# PRIVATE LAYER — NEVER COMMIT, NEVER PUSH (Volmarr's order, 2026-12-09)
+# These live only on his machines, the external vault drive, and the
+# encrypted BorgBase backup. If a path matches below, it does not
+# belong in this public repo — no exceptions without his word.
+# ============================================================
+# Per-avatar stores: conversation history, wardrobe, HUDs, hoards
+knowledge/
+# His assembled character prompts (character-making data)
+**/persona-yrsa*.txt
+# Live bridge runtime data: feeds, spools, logs
+bridge/*.jsonl
+bridge/*.log
+bridge/*.out
+bridge/*.pid
+bridge/incoming-thor/
+bridge/proof-hb9/
+bridge/proof-thor/
+**/mind-spool.jsonl
+**/shared-pool.jsonl
+**/alchemy-feed.jsonl
+**/events-feed.jsonl
+# Thor's trust store (avatar identities and trust tiers)
+**/thor-trust.json
+**/thor-friends.json
+# His inventory records and scans
+folder-scan-*.jsonl
+rlv-outfits-live-*.json
+# Bundle proof data: inventory walks, profile reads, object contents
+work-bundle*/proofs/
+# His avatar's outfit pictures
+outfit-pictures/
+# Credential-shaped files, as a safety net
+*.env
+*.pem
+*.key
