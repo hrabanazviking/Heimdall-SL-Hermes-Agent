@@ -1,0 +1,85 @@
+URL: https://wiki.firestormviewer.org/fs_search
+
+Phoenix Firestorm Project - Wiki
+ 
+ Log In
+Tracestartposeromnifilterpeople_nearby_tabcontact_setsfirestorm_classespreferences_chat_tabanimation_overriderfs_bridgefs_search
+
+ search web people groups places land events classifiedfs_search
+
+ Table of Contents 
+Search
+Web Search
+Legacy Search
+Search
+
+Getting to search is pretty easy:
+
+Click the magnifying glass icon on your bottom bar (if enabled)
+Go to the Content menu and choose Search
+Press Ctrl+F
+Enter your search term in the Search field at the top right (skip the next paragraph)
+
+Search includes V6-style web search, as well as tabs for V1-style “legacy” search, all in one window.
+
+Web Search
+
+The first tab in the search window is Websearch and is populated from this site.
+
+The starting search page has a search field, a categories pull-down menu, a search button, three tabs for quick searches - Events, which is already selected, Destination Guide and Land & Rentals - and maturity rating selections (Adult is only enabled if you are age verified with Linden Lab). Below that is the results area. Without entering anything in search, this area shows a selection of results for the tab selected, as well as classified ads.
+
+If the maturity setting checkboxes do not allow you to select Mature or Adult, and you are verified as an adult with Linden Lab, then you are logged out of the Websearch site. Click Log In to the right of the maturity checkboxes.
+
+Once you enter a search term, press Enter or click the Search button. Optionally, you can filter your search to a specific type, like Groups, People or Events.
+
+The results will be displayed, with filters on the left and adverts on the right. What shows in the results column is different depending upon what filter you applied. There are maturity icons for all results, and with no filter applied, the results also include a type icon, such as place, person, or group.
+
+Clicking a result expands it, showing a bit of the description, picture and relevant action buttons depending upon the type of item it is.
+
+Refer to this page if you have issues getting search to work.
+
+Legacy Search
+
+The remaining tabs constitute “legacy” search.
+
+NOTE: There is no way to do a “Search All” in the “Legacy” Search area, as it is totally “broken” server-side.
+Legacy Search can break at any time, should LL decide to disable it.
+NOTE: “Legacy” Search accesses a different SL search engine than web search in Firestorm; this is the search engine used by V1-based (legacy) viewers. Thus you can and probably will get different results when using a legacy search tab. Search results do not depend on the viewer, but rather on the data returned from SL.
+
+Choose any of the following tabs (categories):
+
+People
+Groups
+Places
+Land Sales
+Events
+Classifieds
+
+NOTE: Legacy search terms must be at least 3 characters.
+
+People filters the results of your search to avatars. Search by full name or partial name, or by avatar UUID (key). Clicking an entry shows the profile for that avatar.
+
+At the bottom:
+
+Open Profile
+Send Message
+Add Friend
+
+Depending on the Maturity Rating you have set in Preferences → General (also shown at the upper right of the legacy search tab), you can restrict your search to:
+
+General
+Moderate
+Adult
+
+
+
+
+See this page for documentation on Firestorm 6.4.13 and earlier.
+ fs_search.txt Last modified: 2023/06/29 07:06by 162.158.129.120
+
+   
+
+Except where otherwise noted, content on this wiki is licensed under the following license:
+CC Attribution-Noncommercial-Share Alike 4.0 International
+
+    

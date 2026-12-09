@@ -129,11 +129,26 @@ public sealed class IpcContractTests : IDisposable
     }
 
     [Fact]
-    public void RlvStatusDoesNotPretendAnEngine()
+    public void RlvStatusReportsTheAttachedEngine()
     {
+        // The RLV slice landed: rlv_status now reports the real
+        // engine (this test previously pinned the honest stub).
         var reply = SendCommand(new JsonObject { ["id"] = "1", ["cmd"] = "rlv_status" });
         Assert.Equal("ok", reply["status"]!.GetValue<string>());
-        Assert.Equal("not_in_this_slice", reply["result"]!["engine"]!.GetValue<string>());
+        Assert.Equal("rlv", reply["result"]!["engine"]!.GetValue<string>());
+        Assert.StartsWith("RestrainedLove viewer v",
+            reply["result"]!["version"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public void RlvOutfitsListsTheFixtureTree()
+    {
+        var reply = SendCommand(new JsonObject { ["id"] = "1", ["cmd"] = "rlv_outfits" });
+        Assert.Equal("ok", reply["status"]!.GetValue<string>());
+        var folders = reply["result"]!["folders"]!.AsArray()
+            .Select(n => n!.GetValue<string>()).ToList();
+        Assert.Contains("casual", folders);
+        Assert.Contains("formal/gown", folders);
     }
 
     [Fact]
@@ -143,4 +158,91 @@ public sealed class IpcContractTests : IDisposable
         Assert.Equal("error", reply["status"]!.GetValue<string>());
         Assert.Equal("unknown_command", reply["error"]!.GetValue<string>());
     }
+    [Fact]
+    public void VoiceInfoFixtureAnswersWithSimulatedStamp()
+    {
+        SendCommand(new JsonObject { ["id"] = "1", ["cmd"] = "login" });
+        var reply = SendCommand(new JsonObject { ["id"] = "2", ["cmd"] = "voice_info" });
+        Assert.Equal("ok", reply["status"]!.GetValue<string>());
+        var result = reply["result"]!;
+        Assert.True(result["available"]!.GetValue<bool>());
+        Assert.True(result["simulated"]!.GetValue<bool>());
+        Assert.Equal("webrtc", result["voice_server_type"]!.GetValue<string>());
+        Assert.True(result["caps"]!["ParcelVoiceInfoRequest"]!.GetValue<bool>());
+        Assert.True(result["caps"]!["ProvisionVoiceAccountRequest"]!.GetValue<bool>());
+        Assert.True(result["caps"]!["VoiceSignalingRequest"]!.GetValue<bool>());
+        Assert.True(result["parcel"]!["allow_voice_chat"]!.GetValue<bool>());
+        Assert.True(result["region_allow_voice"]!.GetValue<bool>());
+    }
+
+    [Fact]
+    public void VoiceInfoBeforeLoginIsHonest()
+    {
+        var reply = SendCommand(new JsonObject { ["id"] = "1", ["cmd"] = "voice_info" });
+        Assert.Equal("ok", reply["status"]!.GetValue<string>());
+        Assert.False(reply["result"]!["available"]!.GetValue<bool>());
+        Assert.Equal("not_logged_in", reply["result"]!["error"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public void WalkToMovesAndStatusReportsTheNewPosition()
+    {
+        SendCommand(new JsonObject { ["id"] = "1", ["cmd"] = "login" });
+        var walk = SendCommand(new JsonObject
+        {
+            ["id"] = "2", ["cmd"] = "walk_to", ["x"] = 140.0, ["y"] = 150.0, ["z"] = 24.0,
+        });
+        Assert.Equal("ok", walk["status"]!.GetValue<string>());
+        Assert.True(walk["result"]!["arrived"]!.GetValue<bool>());
+        Assert.False(walk["result"]!["timed_out"]!.GetValue<bool>());
+        var status = SendCommand(new JsonObject { ["id"] = "3", ["cmd"] = "status" });
+        var pos = status["result"]!["position"]!.AsArray();
+        Assert.Equal(140.0, pos[0]!.GetValue<double>());
+        Assert.Equal(150.0, pos[1]!.GetValue<double>());
+        Assert.Equal("idle", status["result"]!["movement_state"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public void WalkToBeforeLoginIsAnError()
+    {
+        var reply = SendCommand(new JsonObject
+        {
+            ["id"] = "1", ["cmd"] = "walk_to", ["x"] = 10.0, ["y"] = 10.0, ["z"] = 25.0,
+        });
+        Assert.Equal("error", reply["status"]!.GetValue<string>());
+        Assert.Equal("not_logged_in", reply["error"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public void FollowThenStopMoveRoundTrips()
+    {
+        SendCommand(new JsonObject { ["id"] = "1", ["cmd"] = "login" });
+        var follow = SendCommand(new JsonObject
+        {
+            ["id"] = "2", ["cmd"] = "follow",
+            ["to_uuid"] = "00000000-0000-0000-0000-0000000000b1",
+        });
+        Assert.Equal("ok", follow["status"]!.GetValue<string>());
+        Assert.True(follow["result"]!["following"]!.GetValue<bool>());
+        var status = SendCommand(new JsonObject { ["id"] = "3", ["cmd"] = "status" });
+        Assert.Equal("following", status["result"]!["movement_state"]!.GetValue<string>());
+        var stop = SendCommand(new JsonObject { ["id"] = "4", ["cmd"] = "stop_move" });
+        Assert.Equal("ok", stop["status"]!.GetValue<string>());
+        Assert.True(stop["result"]!["stopped"]!.GetValue<bool>());
+        var after = SendCommand(new JsonObject { ["id"] = "5", ["cmd"] = "status" });
+        Assert.Equal("idle", after["result"]!["movement_state"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public void FollowWithABadUuidIsAnError()
+    {
+        SendCommand(new JsonObject { ["id"] = "1", ["cmd"] = "login" });
+        var reply = SendCommand(new JsonObject
+        {
+            ["id"] = "2", ["cmd"] = "follow", ["to_uuid"] = "not-a-uuid",
+        });
+        Assert.Equal("error", reply["status"]!.GetValue<string>());
+        Assert.Equal("invalid_uuid", reply["error"]!.GetValue<string>());
+    }
+
 }

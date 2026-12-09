@@ -1,0 +1,59 @@
+URL: https://wiki.firestormviewer.org/fs_area_search
+
+Phoenix Firestorm Project - Wiki
+ 
+ Log In
+Traceposeromnifilterpeople_nearby_tabcontact_setsfirestorm_classespreferences_chat_tabanimation_overriderfs_bridgefs_searchfs_area_search
+
+ area search searchfs_area_search
+
+List
+Find
+Filter
+Options
+Area Search: List Tab
+
+The Area Search window may be opened from the top menu bar, World → Area Search.
+
+It allows you to search for objects in the region. It is extremely flexible, and allows you not just to visually locate objects, but also to interact with them at a distance.
+
+When you open the Area Search window, you start with the list view, as yet unpopulated. To do a full scan of all objects right away, click the Refresh button at the bottom of the window. Otherwise, you may first narrow your search criteria on the other tabs. These are described below.
+
+If you want, you can filter out specific categories of objects; refer to Filter Tab for more on this.
+
+Once you have a list of objects displayed, you can right click any one for a menu, which allows “long distance” interaction with the selected object:
+
+Script Info: Shows current script information for the object; same asif you right-clicked it and select Script Info from the menu.
+Touch: Simulates a left click on the object, a “touch”.
+Sit: Sit on the selected item.
+Teleport To: As it suggests, you are teleported to the selected object.
+Zoom: Zoom to the selected item.
+Inspect: Brings up the Inspect window for the object, showing object details.
+Edit: Edits the selected object.
+Return: Returns the object to its owner.
+Delete: Deletes the objects.
+Blacklist: Adds the object to the Asset Blacklist - ie, it derenders it.
+Buy Object: allows you to buy the object - assuming it is for sale.
+Filter My Objects: Adds your name to the Owner field in the search criteria.
+Select All: Selects all the items in the list.
+Clear Selection: Deselects all items in the list.
+
+At the lower right of the window is Show Beacons; this displays a crosshair beacon on all of the objects in the list. Useful mainly if you first narrowed your search criteria.
+
+NOTE: If you have enabled any of the “Select Only” options in Build menu → Options, these will limit your ability to interact with objects in the list.
+
+NOTE: Area search will list objects that the viewer is aware of. There are many objects in your vicinity that the viewer may not be aware of. So in order to have those picked up, turn around, and move around, or cam around. as the viewer picks up more objects, they will be added to the list. Similarly, if you cam or move away some distance, objects can drop off the list as the viewer “forgets” them.
+The above is expected behavior, and not a bug.
+
+
+
+
+See this page for documentation on Firestorm 7.2.4 and earlier.
+ fs_area_search.txt Last modified: 2026/10/27 03:03by anastasia.horngold
+
+   
+
+Except where otherwise noted, content on this wiki is licensed under the following license:
+CC Attribution-Noncommercial-Share Alike 4.0 International
+
+    

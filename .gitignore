@@ -1,0 +1,8 @@
+
+# Heimdall build artifacts (added 2026-12-09 sync)
+bin/
+obj/
+venv/
+__pycache__/
+.pytest_cache/
+core-publish*/

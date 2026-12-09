@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Heimdall.SceneRenderer</RootNamespace>
+    <AssemblyName>Heimdall.SceneRenderer</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Mesher.cs" />
+    <Compile Include="Rasterizer.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="LibreMetaverse" Version="2.6.4" />
+  </ItemGroup>
+</Project>

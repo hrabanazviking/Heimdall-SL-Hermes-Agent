@@ -1,0 +1,109 @@
+SOURCE: https://wiki.secondlife.com/wiki/Linden_Lab_Official:New_Policy_Regarding_Inworld_Banks
+FETCHED_VIA: Wayback Machine snapshot 2011-10-28 (wiki blocks direct scripted fetch with Akamai 403; text verified against a live crawl read 2026-12-08 - the live page is the same policy, retitled Policy regarding inworld banks)
+
+Linden Lab Official:Policy regarding inworld banks - Second Life Wiki
+Linden Lab Official:Policy regarding inworld banks
+From Second Life Wiki
+Second Life Wiki > Official Policies > Policy regarding inworld banks (Redirected from Linden Lab Official:New Policy Regarding Inworld Banks )
+Jump to: navigation , search
+Official Linden Lab® Information : You may access and link to this page, but you may not copy, distribute, modify, adapt, or translate any content on this page. This content is subject to the Terms of Service and is not available under the Creative Commons or any other license. Have a suggestion to improve this page? Contact us .
+Template:Needs Translation/KB/de
+Template:Needs Translation/KB/es
+Template:Needs Translation/KB/el
+Template:Needs Translation/KB/fr
+Template:Needs Translation/KB/he
+Template:Needs Translation/KB/it
+Template:Needs Translation/KB/ja
+Template:Needs Translation/KB/ko
+Template:Needs Translation/KB/nl
+Template:Needs Translation/KB/hu
+Template:Needs Translation/KB/no
+Template:Needs Translation/KB/da
+Template:Needs Translation/KB/sv
+Template:Needs Translation/KB/tr
+Template:Needs Translation/KB/pl
+Template:Needs Translation/KB/pt
+Template:Needs Translation/KB/ru
+Template:Needs Translation/KB/uk
+Template:Needs Translation/KB/zh-Hans
+Template:Needs Translation/KB/zh-Hant
+/KB add versioning
+Official Policies
+Bot policy
+Destination Guide FAQ
+Snapshot and machinima policy
+Ageplay policy
+Policy regarding inworld banks
+Wagering and Gaming:
+Wagering policy
+Wagering Games FAQ
+Skill Game Compliance
+Other:
+Suggesting a policy change
+Contents
+1 Policy
+2 FAQs
+2.1 What is the reason for this policy?
+2.2 By "legal risks," do you mean virtual "banks" may be illegal?
+2.3 Are any of these "banks" really banks? Who runs them?
+2.4 Why not "virtually regulate" these "banks," instead of banning them?
+2.5 Are any other inworld businesses, such as stock exchanges, covered by this policy?
+Policy
+The Second Life Terms of Service prohibit offering interest or any direct return on investment (whether in L$ or other currency) from any object, such as an ATM, located in Second Life, without proof of an applicable government registration statement or financial institution charter. This applies to inworld investment funds, stock offerings, and banking services and the like.
+Linden Lab will remove any virtual ATMs or other objects that facilitate inworld "banking," that is, that offer interest or a rate of return on Linden dollars invested or deposited. Those who continue to offer these services may be sanctioned with suspension, termination of accounts, and loss of land.
+Usually, Linden Lab lets Residents decide how to act, live, or play in Second Life, but unregulated inworld "banks" brought substantial ecomonic risks to Second Life. Offering unsustainably high interest rates, they are in most cases doomed to collapse, leaving depositors with nothing to show for their investment.
+This prohibition does not apply to companies that submit a registration statement, charter, or other applicable license from a governing regulatory authority; or those merely conducting marketing or education, but not accepting payments.
+To report a violation of this policy:
+Choose Help > Report Abuse in the Second Life Viewer.
+Select Fraud > L$ .
+Follow the instructions. IMPORTANT : Be sure to include the word "bank" in your description.
+FAQs
+What is the reason for this policy?
+There are several reasons that an inworld banking policy is necessary:
+Legal risks raised by such activity.
+Before this policy was enacted, several of these "banks" defaulted on their obligations.
+Unsustainably high interest rates offered by many of these banks make it likely that others will default as well, which will have a negative effect on Second Life's virtual economy.
+By "legal risks," do you mean virtual "banks" may be illegal?
+There's no known guiding law or precedent that tells us whether these practices are legal. Depending on what statements each "bank" makes, and what depositors' expectations are, banking or securities laws may apply. If so, they would need to be chartered or registered with applicable real world regulators.
+Are any of these "banks" really banks? Who runs them?
+We're aware of no chartered banks doing banking business in Second Life at this time. Most of the ATMs into which L$ are transferred are merely run by other Residents. This is usually apparent to Residents when they conduct a L$ transfer, usually to the owner of the ATM at issue. A bank "deposit" thus operates no differently from other transfers of L$ inworld - it's just a transfer of L$ from one Resident to another. And as in the real world, if you do not know or trust another person, you should not ask that person to safeguard your L$.
+Why not "virtually regulate" these "banks," instead of banning them?
+Linden Lab can't and won't become a virtual banking regulator. Banking regulation, whether in the real or virtual world, is complex and intensive, and is a government activity. Linden Lab is not empowered to regulate the businesses of banking or securities. We can and will take steps, however, to ensure the stability of the Second Life economy, and that is what we are doing.
+Are any other inworld businesses, such as stock exchanges, covered by this policy?
+This policy is focused on objects and schemes that involve real-time transfers of L$ and payment of interest or rates of return. Exchanges may or may not do this, so they may or may not be covered. In addition, we reserve the right to remove any objects and take action against any Residents who are violating U.S. or other laws. If you are unsure whether a business you're operating abides by applicable laws (for example banking or securities laws), you should get a formal legal opinion, from a lawyer acting on your behalf.
+Copyright Linden Research, Inc. All rights reserved.
+Retrieved from " http://wiki.secondlife.com/wiki/Linden_Lab_Official:Policy_regarding_inworld_banks "
+Categories :  Linden Lab Official Information | Policies Hidden categories:  Needs Translation/KB/de | Needs Translation/KB/es | Needs Translation/KB/el | Needs Translation/KB/fr | Needs Translation/KB/he | Needs Translation/KB/it | Needs Translation/KB/ja | Needs Translation/KB/ko | Needs Translation/KB/nl | Needs Translation/KB/hu | Needs Translation/KB/no | Needs Translation/KB/da | Needs Translation/KB/sv | Needs Translation/KB/tr | Needs Translation/KB/pl | Needs Translation/KB/pt | Needs Translation/KB/ru | Needs Translation/KB/uk | Needs Translation/KB/zh-Hans | Needs Translation/KB/zh-Hant | Articles in need of version number/KB
+Views
+Linden Lab Official
+Discussion
+View source
+History
+Personal tools
+Log in
+Navigation
+About & Help
+Editing Guidelines
+Main Page
+Recent Changes
+Advanced Search
+other sites
+Knowledge Base
+Blogs & Forums
+secondlife.com
+Bug Tracker
+Support Portal
+Search
+Toolbox
+What links here
+Related changes
+Special pages
+Printable version Permanent link Cite this page
+In other languages
+English
+This page was last modified on 10 May 2011, at 16:05.
+This page has been accessed 39,972 times.
+Copyright © 2009 Linden Research, Inc. Licensed under Creative Commons Attribution-Share Alike 3.0 unless otherwise noted.
+Privacy policy
+About Second Life Wiki
+Terms of Use

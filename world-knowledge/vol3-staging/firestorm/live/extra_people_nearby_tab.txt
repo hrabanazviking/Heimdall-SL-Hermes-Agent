@@ -1,0 +1,100 @@
+URL: https://wiki.firestormviewer.org/people_nearby_tab
+TITLE: people_nearby_tab [Phoenix Firestorm Project - Wiki]
+
+Phoenix Firestorm Project - Wiki
+ 
+ Log In
+Traceanimation_overriderfs_bridgepreferences_firestorm_tabdownloadsfile_a_jirastartposeromnifilterpeople_nearby_tab
+
+ people nearby radarpeople_nearby_tab
+
+Nearby
+Friends
+Groups
+Recent
+Blocked
+Contact Sets
+People Panel
+
+There is a helpful tutorial video here.
+
+Nearby (Radar)
+
+Radar is presently sortable by name, age, seen and range. Just click on the appropriate button.
+
+Bold name indicates a friend, italics indicates the person is muted.
+The untitled column to the right of Name shows whether the person is speaking on voice
+The next column will display a green square if the person is in the same region as you, yellow if in the same parcel (ie, yellow and green, usually, for both same parcel and same region).
+The next shows if the person is typing.
+This column indicates is the person is sitting.
+The next column will show a $ sign if the person has payment info on file, and a $$ for payment info used.
+Then comes Avatar has notes, which will contain an N if you put notes on that person's profile.
+Age indicates the avatar's age in days.
+Seen is the length of time the person has been within radar range.
+Range shows their current distance, in meters. Use of color on some skins distinguishes chat range, shout range, and beyond.
+Bold range indicates the avatar is within draw distance.
+
+When you right click on a person's name you get the following options:
+
+View Profile: Opens a window showing the person's profile.
+Add Friend: This option is only shown if the person is not already on your friends list. It will send a friendship request.
+Remove Friend: This option is only shown if the person is on your friends list. Clicking it will dissolve the friendship. Currently, the other person is not informed, but one copy of your calling card will be removed from the person's Calling Cards folder (a second copy will remain there until/unless they choose to delete it; if the person is logged in at the time, the removed copy will appear in their Trash).
+IM: Opens an IM to the person.
+Voice Call: Initiates a private voice conversation with the other person. Naturally, both need to have voice enabled and functioning.
+Map: If your friend gave you map rights, this item will be enabled. If clicked, it will open the world map and show the person's current location.
+Track: shows a beacon allowing to you locate the person and track their movement. (Versions after 3.2.2 only.)
+Face towards avatar
+Share: If you click this entry, an IM window opens; you can then drag and drop inventory items into it, to give them to the other person.
+Pay: Opens a window, which you can use to pay the other person L$. Some default values are shown, or you can type the number in manually.
+Offer Teleport: Click this if you wish to offer to teleport the person to your present location.
+Teleport To: Teleports you to the other person's location.
+Zoom In: If enabled, moves your camera to view the other person.
+Invite to group: allows you to invite the person to a group you belong to; opens the Groups selector window.
+Get Script Info: Displays the script info for the avatar; requires that the Firestorm bridge be enabled and worn.
+Block/Unblock: aka Mute/Unmute. This mutes the other person, completely blocking them from contacting you. You will not see anything they type in local chat or receive any IMs they might send, and all inventory offers made will be automatically declined. Use with caution; muting a person can also mute their objects, which means that if you make a purchase from them, you are likely to not receive what you paid for.
+Report: Allows you to file an abuse report against the selected avatar. This should not be done lightly and never be misused. Click here for more information on what an abuse report is.
+Freeze: Estate managers/owners can use this to freeze an avatar's movements. This is a tool to be used in cases of griefing and not to be used frivolously.
+Parcel Eject/Ban: If selected, this will eject and ban the avatar from the parcel you are in. You must have the appropriate rights in that parcel or this will not work.
+Estate Kick/Ban: Similar to the above, but operates at the estate level. Therefore, this is only available to estate managers or owners.
+Estate Teleport Home: Selecting this will teleport the avatar to his/her home location. This does not ban them, however, and may fail if they have no home location set or if that location is not accessible (eg, the region is down).
+Derender: Temporarily derenders the avatar.
+Derender + Blacklist: Derenders and blacklists the avatar. This derender is permanent - unless you remove the person from the blacklist; see this page.
+Render Settings: Fly-out menu offers options to Render Normally (default), Do Not Render, Render Fully.
+
+The Sprocket/Gear icon at the top of the Nearby tab has the same functions as the right click menu for individual avatar names.
+
+The List icon, to the right of the gear, has the following radar functions:
+
+Show Minimap above Radar: If enabled, the panel expands upward to show a minimap of the current area.
+Limit Results to Specific Radius: If selected, a slider will appear at the bottom of the window, to the right of the sprocket/gear. Here you may change the range at which the radar is active. This allows you to monitor smaller areas than the radar normally can report. Useful if you only are interested in a parcel rather than an entire region and those adjoining. If you wish to have radar report at max range all the time, it is more efficient to just disable this option.
+Show blocked and blacklisted Avatars: If enabled, radar will list people you have muted and/or derendered.
+Radar Name Format: Allows you to select how you want names to be displayed in the radar. Available options depend on how you have preferences set for display names and user names.
+Displayed Columns: You can enable or disable specific columns in the list. Handy if you want to reduce the overall width.
+Color names based on distance: same as the option in Preferences → Colors -> Name tags.
+Report To: allows you to select whether to show radar notifications to chat or as notification toasts.
+Local chat distance ring in Minimap: Show chat range on the minimap. Same as the option in Preferences → Colors -> Minimap.
+Report Entering Draw Range: If enabled, this will report to chat when someone enters your draw distance range.
+Report Leaving Draw Range: If enabled, this will report to chat when someone leaves your draw distance range.
+Report Entering Chat Range: If enabled, this reports to chat whenever someone enters chat range (20m).
+Report Leaving Chat Range: If enabled, this reports to chat whenever someone leaves chat range (20m).
+Report Entering your Region: Enable this to have the radar report people entering the region you are currently in.
+Report Leaving your Region: Enable this to have the radar report people leaving the region you are currently in.
+Report Enter Alerts to Scripts: If enabled, the radar will send an avatar UUID to scripts. For more information, please refer to this page.
+Report Exit Alerts to Scripts: If this is enabled, the radar will send an avatar UUID to scripts. For more information, please refer to this page.
+Enhance Radar with LSL Bridge: Enhance radar functionality via the Bridge. Used to improve distance calculations.
+Open Blocked Residents & Objects: This displays the list of people and objects you have blocked (muted).
+
+The '+' icon, to the right of the list (radar) icon, when clicked, will give the following message: “Friends can give permissions to track each other on the map and receive online status updates.” And it will ask you if you want to offer friendship to an Avatar that you highlighted. If they are already on your friends list, the '+' sign will be greyed out.
+
+
+
+
+See this page for documentation on Firestorm 7.2.4 and earlier.
+ people_nearby_tab.txt Last modified: 2026/10/29 19:56by anastasia.horngold
+
+   
+
+Except where otherwise noted, content on this wiki is licensed under the following license:
+CC Attribution-Noncommercial-Share Alike 4.0 International
+
+    

@@ -1,0 +1,22 @@
+page 11: examined=20 filed=18 skipped=2 reviews=7 filt={'astronomy_space (Space Sunday series)': 2}
+page 12: examined=40 filed=36 skipped=4 reviews=13 filt={'astronomy_space (Space Sunday series)': 4}
+page 13: examined=60 filed=54 skipped=6 reviews=18 filt={'astronomy_space (Space Sunday series)': 6}
+page 14: examined=80 filed=72 skipped=8 reviews=20 filt={'astronomy_space (Space Sunday series)': 8}
+page 15: examined=100 filed=90 skipped=10 reviews=25 filt={'astronomy_space (Space Sunday series)': 10}
+page 16: examined=120 filed=106 skipped=14 reviews=27 filt={'astronomy_space (Space Sunday series)': 14}
+page 17: examined=140 filed=122 skipped=18 reviews=30 filt={'astronomy_space (Space Sunday series)': 17, 'other_non_sl': 1}
+page 18: examined=160 filed=139 skipped=21 reviews=35 filt={'astronomy_space (Space Sunday series)': 20, 'other_non_sl': 1}
+page 19: examined=180 filed=156 skipped=24 reviews=39 filt={'astronomy_space (Space Sunday series)': 23, 'other_non_sl': 1}
+page 20: examined=200 filed=170 skipped=30 reviews=44 filt={'astronomy_space (Space Sunday series)': 28, 'other_non_sl': 2}
+page 21: examined=220 filed=188 skipped=32 reviews=54 filt={'astronomy_space (Space Sunday series)': 30, 'other_non_sl': 2}
+page 22: examined=240 filed=205 skipped=35 reviews=60 filt={'astronomy_space (Space Sunday series)': 32, 'other_non_sl': 3}
+page 23: examined=260 filed=222 skipped=38 reviews=63 filt={'astronomy_space (Space Sunday series)': 35, 'other_non_sl': 3}
+page 24: examined=280 filed=240 skipped=40 reviews=71 filt={'astronomy_space (Space Sunday series)': 36, 'other_non_sl': 4}
+page 25: examined=300 filed=259 skipped=41 reviews=77 filt={'astronomy_space (Space Sunday series)': 37, 'other_non_sl': 4}
+page 26: examined=320 filed=276 skipped=44 reviews=83 filt={'astronomy_space (Space Sunday series)': 40, 'other_non_sl': 4}
+page 27: examined=340 filed=294 skipped=46 reviews=89 filt={'astronomy_space (Space Sunday series)': 42, 'other_non_sl': 4}
+page 28: examined=360 filed=313 skipped=47 reviews=98 filt={'astronomy_space (Space Sunday series)': 43, 'other_non_sl': 4}
+page 29: examined=380 filed=331 skipped=49 reviews=102 filt={'astronomy_space (Space Sunday series)': 45, 'other_non_sl': 4}
+page 30: examined=400 filed=348 skipped=52 reviews=107 filt={'astronomy_space (Space Sunday series)': 48, 'other_non_sl': 4}
+DONE examined=400 filed=348 filtered_out=52 location_reviews=107 filt={'astronomy_space (Space Sunday series)': 48, 'other_non_sl': 4}
+DATES first= Fri, 17 Jul 2026 09:35:42 +0000  last= Sun, 25 May 2025 22:41:46 +0000

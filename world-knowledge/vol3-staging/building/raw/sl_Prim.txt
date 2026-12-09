@@ -1,0 +1,18 @@
+#REDIRECT[[Primitive]]
+{{R from shortcut}}
+
+{{Help
+|BugFixes=
+|Avatar=
+|Object=
+|LandSim=
+|Community=
+|Viewer=
+|Communication=
+|Multimedia=
+|Navigation=
+|Misc=
+|Description=
+|Wiki=
+|Glossary=*
+}}

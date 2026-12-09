@@ -1,0 +1,76 @@
+2026-12-09T04:27:48Z stored=2764 enum=2764
+2026-12-09T04:27:50Z seed categories from home: 120
+2026-12-09T04:32:12Z bubbles discovered: 69
+2026-12-09T04:32:12Z canonical subcategory paths: 69
+2026-12-09T04:32:14Z crawled /destinations/adult/adult-arts: pages=1 slugs_total=18
+2026-12-09T04:32:16Z crawled /destinations/adult/adultbeaches: pages=1 slugs_total=86
+2026-12-09T04:32:20Z crawled /destinations/adult/clubs: pages=2 slugs_total=187
+2026-12-09T04:32:22Z crawled /destinations/adult/fashions: pages=1 slugs_total=208
+2026-12-09T04:32:23Z crawled /destinations/adult/newcomer: pages=1 slugs_total=215
+2026-12-09T04:32:25Z crawled /destinations/adult/roleplaying: pages=1 slugs_total=260
+2026-12-09T04:32:27Z crawled /destinations/art/exhibits-installations: pages=1 slugs_total=334
+2026-12-09T04:32:32Z crawled /destinations/art/galleries: pages=1 slugs_total=421
+2026-12-09T04:32:34Z crawled /destinations/art/photostudios: pages=1 slugs_total=428
+2026-12-09T04:32:36Z crawled /destinations/art/theaters: pages=1 slugs_total=445
+2026-12-09T04:32:37Z crawled /destinations/fashion/animations: pages=1 slugs_total=472
+2026-12-09T04:32:43Z crawled /destinations/fashion/clothing: pages=2 slugs_total=631
+2026-12-09T04:32:44Z crawled /destinations/fashion/gadgets: pages=1 slugs_total=661
+2026-12-09T04:32:46Z crawled /destinations/fashion/hair: pages=1 slugs_total=686
+2026-12-09T04:32:49Z crawled /destinations/fashion/jewelry: pages=1 slugs_total=705
+2026-12-09T04:32:51Z crawled /destinations/fashion/mesh: pages=1 slugs_total=729
+2026-12-09T04:32:52Z crawled /destinations/fashion/shoes: pages=1 slugs_total=737
+2026-12-09T04:32:54Z crawled /destinations/fashion/skins: pages=1 slugs_total=760
+2026-12-09T04:32:57Z crawled /destinations/fashion/tattoos: pages=1 slugs_total=778
+2026-12-09T04:32:58Z crawled /destinations/games/generalgames: pages=1 slugs_total=848
+2026-12-09T04:33:00Z crawled /destinations/games/rpggames: pages=1 slugs_total=865
+2026-12-09T04:33:03Z crawled /destinations/games/skillgaming: pages=1 slugs_total=951
+2026-12-09T04:33:07Z crawled /destinations/home/furnishings: pages=2 slugs_total=1041
+2026-12-09T04:33:09Z crawled /destinations/home/gardens: pages=1 slugs_total=1067
+2026-12-09T04:33:11Z crawled /destinations/home/homes: pages=1 slugs_total=1082
+2026-12-09T04:33:12Z crawled /destinations/international/arabic: pages=1 slugs_total=1087
+2026-12-09T04:33:14Z crawled /destinations/international/french: pages=1 slugs_total=1106
+2026-12-09T04:33:16Z crawled /destinations/international/german: pages=1 slugs_total=1124
+2026-12-09T04:33:19Z crawled /destinations/international/italian: pages=1 slugs_total=1142
+2026-12-09T04:33:21Z crawled /destinations/international/japanese: pages=1 slugs_total=1184
+2026-12-09T04:33:23Z crawled /destinations/international/otherlanguages: pages=1 slugs_total=1207
+2026-12-09T04:33:24Z crawled /destinations/international/portuguese: pages=1 slugs_total=1215
+2026-12-09T04:33:26Z crawled /destinations/international/spanish: pages=1 slugs_total=1234
+2026-12-09T04:33:28Z crawled /destinations/learning/learningexperiences: pages=1 slugs_total=1268
+2026-12-09T04:33:31Z crawled /destinations/learning/museums: pages=1 slugs_total=1294
+2026-12-09T04:33:33Z crawled /destinations/learning/nonprofits: pages=1 slugs_total=1303
+2026-12-09T04:33:34Z crawled /destinations/learning/universities: pages=1 slugs_total=1310
+2026-12-09T04:33:36Z crawled /destinations/music/cabarets: pages=1 slugs_total=1314
+2026-12-09T04:33:37Z crawled /destinations/music/countryfolk: pages=1 slugs_total=1333
+2026-12-09T04:33:42Z crawled /destinations/music/djs: pages=2 slugs_total=1459
+2026-12-09T04:33:43Z crawled /destinations/music/duranduran: pages=1 slugs_total=1475
+2026-12-09T04:33:45Z crawled /destinations/music/electronicdance: pages=1 slugs_total=1496
+2026-12-09T04:33:47Z crawled /destinations/music/hiphopsoulreggae: pages=1 slugs_total=1508
+2026-12-09T04:33:49Z crawled /destinations/music/indiealternative: pages=1 slugs_total=1514
+2026-12-09T04:33:51Z crawled /destinations/music/jazzblues: pages=1 slugs_total=1541
+2026-12-09T04:33:53Z crawled /destinations/music/popmusic: pages=1 slugs_total=1547
+2026-12-09T04:33:54Z crawled /destinations/music/rockmetal: pages=1 slugs_total=1566
+2026-12-09T04:33:56Z crawled /destinations/premium/flightzones: pages=1 slugs_total=1568
+2026-12-09T04:33:57Z crawled /destinations/premium/gifts: pages=1 slugs_total=1573
+2026-12-09T04:33:59Z crawled /destinations/premium/racersgulch: pages=1 slugs_total=1577
+2026-12-09T04:34:00Z crawled /destinations/premium/sandboxes: pages=1 slugs_total=1598
+2026-12-09T04:34:02Z crawled /destinations/roleplay/family: pages=1 slugs_total=1629
+2026-12-09T04:34:04Z crawled /destinations/roleplay/fantasy: pages=1 slugs_total=1657
+2026-12-09T04:34:06Z crawled /destinations/roleplay/historical: pages=1 slugs_total=1678
+2026-12-09T04:34:10Z crawled /destinations/roleplay/medieval: pages=1 slugs_total=1680
+2026-12-09T04:34:12Z crawled /destinations/roleplay/scifi: pages=1 slugs_total=1704
+2026-12-09T04:34:14Z crawled /destinations/roleplay/steampunk: pages=1 slugs_total=1710
+2026-12-09T04:34:16Z crawled /destinations/roleplay/supernatural: pages=1 slugs_total=1728
+2026-12-09T04:34:18Z crawled /destinations/roleplay/urbannoir: pages=1 slugs_total=1748
+2026-12-09T04:34:21Z crawled /destinations/romance/romance-spots: pages=1 slugs_total=1795
+2026-12-09T04:34:25Z crawled /destinations/romance/wedding: pages=1 slugs_total=1804
+2026-12-09T04:34:26Z crawled /destinations/sports/airplanes: pages=1 slugs_total=1820
+2026-12-09T04:34:28Z crawled /destinations/sports/ballsports: pages=1 slugs_total=1836
+2026-12-09T04:34:32Z crawled /destinations/sports/bikers: pages=1 slugs_total=1856
+2026-12-09T04:34:33Z crawled /destinations/sports/contactsports: pages=1 slugs_total=1869
+2026-12-09T04:34:35Z crawled /destinations/sports/racing: pages=1 slugs_total=1882
+2026-12-09T04:34:37Z crawled /destinations/sports/sailing: pages=1 slugs_total=1906
+2026-12-09T04:34:38Z crawled /destinations/sports/surfing: pages=1 slugs_total=1915
+2026-12-09T04:34:40Z crawled /destinations/sports/trains: pages=1 slugs_total=1922
+2026-12-09T04:34:40Z subcategory slugs total=1922 already_stored=1922 new_vs_stored_and_enum=0
+NEW_SLUGS:[]
+2026-12-09T04:34:40Z DONE

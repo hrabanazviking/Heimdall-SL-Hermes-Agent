@@ -1,0 +1,95 @@
+URL: https://wiki.firestormviewer.org/fs_quick_preferences
+
+Phoenix Firestorm Project - Wiki
+ 
+ Log In
+Tracecontact_setsfirestorm_classespreferences_chat_tabanimation_overriderfs_bridgefs_searchfs_area_searchfs_preprocessorpreferences_firestorm_tabfs_quick_preferences
+
+ quickprefs quick preferences preferences particles lod windlight hover height tag lookat color under cursor complexity bandwidthfs_quick_preferences
+
+ Table of Contents 
+Quick Preferences Panel
+Panel Layout
+Adding/Removing Settings
+Quick Preferences Panel
+
+The Quick Preferences Panel provides fast access to commonly used settings and is accessed via a button on the bottom bar.
+
+Activate it by clicking the button with the Firestorm logo shown on the image on the left. To close it, press the button again.
+
+NOTE: There is a video tutorial about Quick Preferences here.
+
+Panel Layout
+Draw Distance: Change your draw distance.
+(Also set in Preferences → Graphics -> General. See additional info.)
+Max Particles: Amount of particles to render.
+(Also set in Preferences → Graphics -> General.)
+Avatar Physics LOD: Set to 1 to enable full support of avatar physics; 0 to disable entirely.
+(Also set in Preferences → Graphics -> General.)
+LOD Factor: Controls level of detail of primitives (multiplier for current screen area when calculated level of detail). Ideal setting is between 2.0 and 3.0.
+(Also set in Preferences → Graphics -> General.)
+Max Avatars: How many Avatars to fully render on screen. Lowering this greatly improves FPS in crowded situations. Requires Avatar Imposters to be on. The default is 3 for low graphics and 12 for Mid/High/Ultra.
+(Also set in Preferences → Graphics -> General.)
+Tags Offset: Allows you to adjust the height of your name tag above your avatar. Handy for non human avatars, from tinies to large dragons, so the name isn't embedded in the avatar, or floating way above.
+Name Tags: quick toggle to enable/disable displaying tags over people's heads.
+LookAt Target: Enables showing crosshair to indicate where people have their camera focused.
+(Also set in Preferences → Privacy -> LookAt.
+Color Under Cursor: If enabled, shows something like this:
+Pixel <615, 436> R:52 G:48 B:48 A:51
+in white on the lower right of the screen. “Pixel” is the on-screen position of the cursor; R, G and B are the RGB values on the pixel under the cursor; in ALM mode the 4th value is the overall brightness (luminosity), while in non-ALM mode it is the value in the post-process buffer (glow strength). In other words, with ALM off, the A value will be zero unless the object has glow applied. With ALM on, the A value shows a luminosity value that represents the interaction of the object's color (hue, saturation, AND luminosity) and glow with the environmental lighting hitting it.
+Hover Height: This allows “on-the-fly” adjustments to be made to your avatar’s z-axis position without having to use the Edit Appearance Hover slider. As of Firestorm 7.2.2, the slider allows for +/- 3 meters.
+Max Bandwidth: Set your network bandwidth in Kbps (see here for best setting).
+(Also set in Preferences → Network & Files -> Connection.)
+Max Complexity: Controls at what point a visually complex avatar is shown as a jellydoll. 1)
+Sky: Sky settings. Use the < and > arrows to quickly scroll. Includes ALL sky settings in inventory, not just the Library.
+Water: Water settings. Use the < and > arrows to quickly scroll. Includes ALL water settings in inventory, not just the Library.
+Day Cycle: Allows for a quick selection of a day cycle to use. Includes ALL day cycle settings in inventory, not just the Library.
+Personal Lighting: Opens the Personal Lighting window, which allows you to make quick TEMPORARY changes to the existing lighting in your current location.
+Only you will see the changes. The changes revert on logout.
+Not the same as choosing a setting from inventory and applying it to yourself.
+X button: Removes lighting you have applied to yourself, so that you will be using the Shared Environment (your current location's lighting).
+Wrench icon: Opens up the customization window. See below.
+Adding/Removing Settings
+
+It is possible to add or remove settings from the QuickPrefs window by clicking the wrench icon in the lower right corner. The window will change, and appear as shown to the right. This edit panel overlays the lower portion of the QuickPrefs window.
+
+Adding Settings
+To add a new setting, click the + button. A new “blank” control is added to the QuickPrefs window. Now it needs to be associated with a setting.
+Click on Choose and a long drop down list will appear; these are all the viewer debug settings; the list of Firestorm debug settings is given here for reference.
+Select the setting you wish to add.
+In the space to the left of the drop down, give the setting a name that you find meaningful, for what the setting does.
+The Type field is automatically filled in based on the type of setting.
+If the setting accepts only whole numbers, then click the Integer checkbox.
+For some settings, you can alter the minimum, maximum and increment values; do not do this unless you know exactly what they represent.
+
+To add more settings, click the + button again, and repeat.
+
+Editing Existing Settings
+
+Simply highlight the setting by clicking on the name in the upper portion of the QuickPrefs window. You can then change the name of it to something you prefer, if you wish. Or you can replace it with a totally different setting, which may be faster than deleting the setting and then adding a new one.
+
+Removing Settings
+
+To the left of each of the existing settings in the window, a trashcan icon now is shown; clicking this will remove the associated setting from the window.
+
+Finished Making changes
+
+When you have completed making changes, click the 'x' button in the lower edit panel. It is then best to relog to ensure that changes “stick'.
+
+Reverting Changes
+
+If for any reason you need or want to revert to the default layout of the Quick Preferences panel, then click the Reset button at the bottom. Note that this cannot be reversed.
+
+
+
+
+See this page for documentation on Firestorm 7.1.13 and earlier.
+1) Refer to this SL wiki page for information on avatar complexity and jellydolls.
+ fs_quick_preferences.txt Last modified: 2025/11/12 01:51by anastasia.horngold
+
+   
+
+Except where otherwise noted, content on this wiki is licensed under the following license:
+CC Attribution-Noncommercial-Share Alike 4.0 International
+
+    

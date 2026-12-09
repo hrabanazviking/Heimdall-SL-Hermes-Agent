@@ -1,0 +1,4 @@
+  Determining projects to restore...
+  Restored /home/volmarr/heimdall/heimdall-core/Heimdall.Core.csproj (in 2.13 sec).
+  Heimdall.Core -> /home/volmarr/heimdall/heimdall-core/bin/Release/net8.0/Heimdall.Core.dll
+  Heimdall.Core -> /home/volmarr/heimdall/core-publish/

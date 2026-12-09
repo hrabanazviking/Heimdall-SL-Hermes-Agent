@@ -1,0 +1,141 @@
+SOURCE: https://wiki.secondlife.com/wiki/Linden_Lab_Official:Policy_Regarding_Wagering_in_Second_Life
+FETCHED_VIA: Wayback Machine snapshot (id_ raw) https://web.archive.org/web/20251210203824id_/https://wiki.secondlife.com/wiki/Linden_Lab_Official:Policy_Regarding_Wagering_in_Second_Life
+NOTE: wiki.secondlife.com returns Akamai 403 to direct scripted fetch from the laptop; archived copy of the official page used.
+
+Linden Lab Official:Policy Regarding Wagering in Second Life - Second Life Wiki
+Linden Lab Official : Policy Regarding Wagering in Second Life
+From Second Life Wiki
+Jump to navigation
+Jump to search
+Template:Needs Translation/KB/de
+Template:Needs Translation/KB/es
+Template:Needs Translation/KB/el
+Template:Needs Translation/KB/fr
+Template:Needs Translation/KB/he
+Template:Needs Translation/KB/it
+Template:Needs Translation/KB/ja
+Template:Needs Translation/KB/ko
+Template:Needs Translation/KB/nl
+Template:Needs Translation/KB/hu
+Template:Needs Translation/KB/no
+Template:Needs Translation/KB/da
+Template:Needs Translation/KB/sv
+Template:Needs Translation/KB/tr
+Template:Needs Translation/KB/pl
+Template:Needs Translation/KB/pt
+Template:Needs Translation/KB/ru
+Template:Needs Translation/KB/th
+Template:Needs Translation/KB/uk
+Template:Needs Translation/KB/zh-Hans
+Template:Needs Translation/KB/zh-Hant
+/KB add versioning
+Official Policies
+Scripted Agent Policy
+Snapshot and machinima policy
+Ageplay policy
+Policy regarding inworld banks
+Second Life Blogger Network Terms and Conditions
+Gacha policy
+Billing issues:
+VAT questions
+Delinquency policy
+Account and tax documentation FAQs:
+Required Tax Documentation FAQ
+Required Account Documentation FAQ
+Other:
+Suggesting a policy change
+Contents
+1 Policy
+2 Frequently asked questions
+2.1 Is all simulated gambling in Second Life is illegal?
+2.2 What does "wagering" mean according to this policy?
+2.3 Is this a blanket ban?
+2.4 Does the policy apply to all games based on real-life sports activities?
+2.5 Does this policy apply to "skill contests?"
+2.6 Are legal promotional sweepstakes permitted?
+2.7 What if no Linden dollars or other "consideration" are accepted or paid out?
+2.8 How will you enforce this measure? How can you detect these games?
+2.9 What will the consequences be for those who continue to play or operate games that fall under this policy?
+2.10 I live somewhere where online gambling is not illegal. Does this policy apply to me?
+2.11 Will this take effect immediately? Will there be reimbursement involved for virtual casino owners?
+Policy
+It is a violation of this policy to wager in games in the Second Life® environment operated on Linden Lab servers if such games:
+Rely on chance or random number generation to determine a winner,
+OR
+Rely on the outcome of real-life organized sporting events,
+AND provide a payout in
+Linden Dollars (L$)
+OR
+Any real-world currency or thing of value.
+This includes (but is not limited to), for example, Casino Games such as:
+Baccarat
+Blackjack
+Craps
+Faro
+Keno
+Pachinko
+Pai Gow
+Poker
+Roulette
+Sic Bo
+Slot machines
+This policy also includes sports books or sports betting, including the placing of bets on actual sporting events against a book-maker or through a betting exchange.
+Linden Lab will actively enforce this policy. If we discover gambling activities that violate the policy, we will remove all related objects from the inworld environment, may suspend or terminate the accounts of residents involved without refund or payment, and may report any relevant details, including user information, to authorities and financial institutions.
+Error creating thumbnail: Unable to save thumbnail to destination
+Note: See also Second Life Skill Gaming Policy
+Frequently asked questions
+Is all simulated gambling in Second Life is illegal?
+This policy is not designed to provide you with legal advice regarding the legality of specific gambling activities in your jurisdiction. It is not a substitute for legal advice, either. Rather, to ensure that Residents comply with generally applicable laws, which do not permit wagering on games of chance or sports betting, and to comply with the rules of credit card associations, Second Life's policy is to prohibit inworld gambling activities.
+Have I broken the law by gambling in Second Life ?
+It always has been a basic tenet of Second Life that all Residents are legally responsible for their own activities and for complying with the laws of the local jurisdiction in which they reside. If you are violating our policy, or if you are otherwise concerned that you may be engaging in illegal gambling, you should stop.
+What does "wagering" mean according to this policy?
+The term "wagering" applies to any covered game or activity (i.e. game of chance, sports betting) in which a user contributes Linden dollars (or real-world money or things of value), whether into a pot, at a table game, at a house game, for purchase of a card (such as Bingo), or in any way risks Linden dollars based on whether an event may or may not occur, such as whether a team will win a sporting event, or whether Barack Obama will win the Democratic primary.
+Is this a blanket ban?
+The ban applies to all games of chance, wagering, or sports betting, where Linden dollars or their equivalents are collected and paid out. The list of games in the policy are only examples. The policy applies to objects and games whether or not they are in a building that you may call an inworld "casino."
+Does the policy apply to all games based on real-life sports activities?
+The policy prohibits Sports Books or Sports Betting, including the placement or acceptance of bets on actual sporting events (or other real-world events) against a book-maker or through a betting exchange. However, the policy does not prohibit "fantasy sports" leagues if the rules and operation of those games comply with all applicable laws.
+Does this policy apply to "skill contests?"
+This policy only applies to wagering games that involve an element of chance. This includes, for instance, any game involving random number generation, simulated dice, cards, poker, lotteries, bingo, or any other "chance" game. Games of pure intellectual or physical skill, such as puzzles or other skill contests, may not fall under this definition.
+If your game or contest does not meet the above criteria, it is not restricted under this policy, but other applicable laws and local practice may apply, and you are expected to conduct your activities in Second Life in a legal way.
+Please note that this policy does not give you guidance on what your legal obligations are — as noted above, that is your responsibility to determine.
+Are legal promotional sweepstakes permitted?
+If you are conducting a genuine promotional sweepstakes, that complies with all applicable laws, and can demonstrate that compliance, that activity will likely be permitted.
+What if no Linden dollars or other "consideration" are accepted or paid out?
+If entry is truly "free" (as with a promotional sweepstakes), and the game's operator requires no "consideration" or payment from other players or entrants, then that activity will likely be permitted, assuming compliance with all other applicable laws.
+If the "payout" involves objects that are more akin to novelty objects that cannot readily be converted into Linden dollars, real-world currency or value, then that activity will likely be permitted.
+How will you enforce this measure? How can you detect these games?
+Our staff will review, investigate and respond to appropriate notices. When we discover objects or games within Second Life that meet the policy's definition, we will remove them from Second Life. We reserve the right to suspend or terminate your account, and repeat offenders will be suspended or terminated.
+What will the consequences be for those who continue to play or operate games that fall under this policy?
+Any Resident who violates the policy or our Terms of Service more than once will be suspended, and may be terminated. Linden Lab will also comply with validly issued subpoenas in connection with law enforcement investigations and legal actions.
+I live somewhere where online gambling is not illegal. Does this policy apply to me?
+This policy applies to all users of Second Life. However, it isn't intended to necessarily describe what is or isn't legal for any particular resident or in any particular place. Rather, it describes what Linden Lab believes is must do in order to maintain an atmosphere in which all applicable laws are respected, as well as U.S. credit card association and other relevant rules and guidelines.
+Will this take effect immediately? Will there be reimbursement involved for virtual casino owners?
+It will take effect immediately.
+Second Life Residents are responsible for their own behavior and compliance with the policy.
+There will be no reimbursement if Linden Lab removes objects or activities that violate this policy.
+These FAQs are intended to be helpful to you. They supplement but do not alter or amend the policy itself or our Terms of Service. We reserve the right to revisit this policy and any other of our policies.
+Retrieved from " https://wiki.secondlife.com/w/index.php?title=Linden_Lab_Official:Policy_Regarding_Wagering_in_Second_Life&oldid=1191903 "
+Categories : Needs Translation/KB/th Linden Lab Official Information Policies Hidden categories: Needs Translation/KB/de Needs Translation/KB/es Needs Translation/KB/el Needs Translation/KB/fr Needs Translation/KB/he Needs Translation/KB/it Needs Translation/KB/ja Needs Translation/KB/ko Needs Translation/KB/nl Needs Translation/KB/hu Needs Translation/KB/no Needs Translation/KB/da Needs Translation/KB/sv Needs Translation/KB/tr Needs Translation/KB/pl Needs Translation/KB/pt Needs Translation/KB/ru Needs Translation/KB/uk Needs Translation/KB/zh-Hans Needs Translation/KB/zh-Hant Articles in need of version number/KB
+Navigation menu
+Personal tools
+Log in
+Namespaces
+Linden Lab Official Discussion
+English
+Views
+Read View source View history
+More
+Search
+Navigation
+About & Help Editing Guidelines Main Page Recent Changes Advanced Search
+other sites
+Knowledge Base Blogs & Forums secondlife.com Feedback Portal Support Portal
+Tools
+What links here Related changes Special pages Printable version Permanent link Page information
+In other languages
+English
+This page was last edited on 9 July 2014, at 08:55.
+Copyright © 2025 Linden Research, Inc. Licensed under Creative Commons Attribution-Share Alike 3.0 unless otherwise noted.
+Privacy policy
+About Second Life Wiki
+Terms of Use

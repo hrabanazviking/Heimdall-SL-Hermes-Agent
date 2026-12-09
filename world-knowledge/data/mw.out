@@ -1,0 +1,11 @@
+page 1: examined=20 filed=20 skipped=0 reviews=8
+page 2: examined=40 filed=37 skipped=3 reviews=13
+page 3: examined=60 filed=54 skipped=6 reviews=16
+page 4: examined=80 filed=74 skipped=6 reviews=25
+page 5: examined=100 filed=93 skipped=7 reviews=36
+page 6: examined=120 filed=111 skipped=9 reviews=43
+page 7: examined=140 filed=129 skipped=11 reviews=52
+page 8: examined=160 filed=147 skipped=13 reviews=60
+page 9: examined=180 filed=166 skipped=14 reviews=68
+page 10: examined=200 filed=184 skipped=16 reviews=77
+DONE examined=200 filed=184 filtered_out=16 location_reviews=77

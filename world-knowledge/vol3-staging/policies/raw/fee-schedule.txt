@@ -1,0 +1,100 @@
+SOURCE: https://wiki.secondlife.com/wiki/Linden_Lab_Official:Usage_Fees_&_U.S._Dollar_Charges
+FETCHED_VIA: Wayback Machine snapshot 2010-09-14 (last pre-redirect content; current wiki page redirects to the KB Billing article)
+
+Linden Lab Official:Usage Fees & U.S. Dollar Charges - Second Life Wiki
+Linden Lab Official:Usage Fees & U.S. Dollar Charges
+From Second Life Wiki
+Second Life Wiki > Knowledge Base > Usage Fees & U.S. Dollar Charges
+Jump to: navigation , search
+Official Linden Lab® Information : This article is part of the Second Life® Knowledge Base . You may access and link to this page, but you may not copy, distribute, modify, adapt, or translate any content on this page. This content is subject to the Terms of Service and is not available under the Creative Commons or any other license. Have a suggestion to improve this page? Contact us .
+Template:Needs Translation/KB/es
+Template:Needs Translation/KB/el
+Template:Needs Translation/KB/fr
+Template:Needs Translation/KB/he
+Template:Needs Translation/KB/it
+Template:Needs Translation/KB/ja
+Template:Needs Translation/KB/ko
+Template:Needs Translation/KB/nl
+Template:Needs Translation/KB/hu
+Template:Needs Translation/KB/no
+Template:Needs Translation/KB/da
+Template:Needs Translation/KB/sv
+Template:Needs Translation/KB/tr
+Template:Needs Translation/KB/pl
+Template:Needs Translation/KB/pt
+Template:Needs Translation/KB/ru
+Template:Needs Translation/KB/uk
+Template:Needs Translation/KB/zh-Hans
+Template:Needs Translation/KB/zh-Hant
+/KB change version number
+Linden Lab® will only bill your account under very specific circumstances. All charges are deducted from your U.S. Dollars (USD) balance first, and then from your credit card or PayPal account if your USD balance is insufficient. Here is an exhaustive list of the different types of charges you may incur:
+Contents
+1 Premium Membership
+2 Land Use Fee
+3 Private Region Fee
+4 Auctions
+5 Region Rental
+6 Linden Dollar Exchange
+Premium Membership
+Premium account holders are charged according to the payment plan they have selected. Depending on the plan, charges may occur monthly, quarterly, or yearly. You can check your Account Summary to find out your current billing rate. If you wish to change your billing rate, you may do so on the Upgrade/Downgrade Membership page.
+Land Use Fee
+The Land Use Fee (also known as Tier) is a variable monthly charge that increases incrementally with the amount of land you own in Second Life. For more information about Land Use Fees, check out the Land Pricing & Use Fees page . Land Use Fees are separate from Private Region Fees.
+Private Region Fee
+In addition to the initial charge to buy a Private Region, owners of Private Regions pay a monthly fee to Linden Lab. Private Region Fees are charged directly to your credit card or PayPal account, and are separate from other Land Use Fees.
+Full sized Region Initial Setup: $1000
+Full sized Region Monthly Fee: $295
+Full sized Educational Region Initial Setup: $700
+Full sized Educational Region Monthly Fee: $147.50
+Homestead Region Initial Setup: $375
+Homestead Region Monthly Fee: $125
+Educational Homestead Region Initial Setup: $262
+Educational Homestead Monthly Fee: $66.50
+Openspace Initial Setup: $250
+Openspace Monthly Fee: $75
+Note: Private Region fees exclude VAT .
+Visit the Land Portal for more information about land types and pricing, including access to the Land Store and Auction site.
+Auctions
+Some land auctions are denominated in U.S. Dollars. Winning an auction incurs a one-time payment, but can cause an increase in your monthly Land Use Fees if the additional land moves you to the next Land Tier. For more information about land auctions in Second Life, see the Auction FAQ .
+Region Rental
+It is possible to rent an entire Region for a short period of time. The cost of renting a Region is L$4000 per day, paid in full on the first day of the rental. Note that this price is listed in Linden dollars (L$) instead of U.S. dollars. For more information on Region rental, visit the Land Portal .
+Linden Dollar Exchange
+All Residents have the option of trading U.S. Dollars for Linden Dollars (L$) on the Linden Dollar Exchange (LindeX). LindeX charges are generated on a per-transaction basis; you will only be charged if and when you decide to make an exchange. You may also purchase Linden Dollars inworld by clicking the blue L$ button next to your inworld Linden Dollar balance. For additional information on LindeX transaction fees, see the LindeX: Fees page.
+Warning: If you find any suspicious or unexpected charges on your credit card or PayPal statement that appear to be from Linden Lab, gather all available information and submit a Support ticket to Billing for investigation.
+Tip: Some credit card issuers charge a small fee if the payment settles in a currency that is not native to the card. If you're in the United States and are being charged a foreign transaction fee with your current credit card, try deleting and re-entering your payment method. This should resolve your foreign transaction fees; if it does not, consult your financial institution for details on their schedule of fees.
+Copyright Linden Research, Inc. All rights reserved.
+Retrieved from " http://wiki.secondlife.com/wiki/Linden_Lab_Official:Usage_Fees_%26_U.S._Dollar_Charges "
+Categories :  Knowledge Base | Billing | My Account | Billing Issues | Information for Landowners | Landowners | Business Owners Hidden categories:  Pages with translation/de | Needs Translation/KB/es | Needs Translation/KB/el | Needs Translation/KB/fr | Needs Translation/KB/he | Needs Translation/KB/it | Needs Translation/KB/ja | Needs Translation/KB/ko | Needs Translation/KB/nl | Needs Translation/KB/hu | Needs Translation/KB/no | Needs Translation/KB/da | Needs Translation/KB/sv | Needs Translation/KB/tr | Needs Translation/KB/pl | Needs Translation/KB/pt | Needs Translation/KB/ru | Needs Translation/KB/uk | Needs Translation/KB/zh-Hans | Needs Translation/KB/zh-Hant
+Views
+Linden Lab Official
+Discussion
+View source
+History
+Personal tools
+Log in
+Navigation
+Main Page
+Knowledge Base
+Recent Changes
+Advanced search
+Editing Guidelines
+Help
+other sites
+Second Life Website
+Issue Tracker
+Second Life Blog
+Support
+Search
+Toolbox
+What links here
+Related changes
+Special pages
+Printable version Permanent link Cite this page
+In other languages
+English
+Deutsch
+This page was last modified on 4 May 2010, at 14:40.
+This page has been accessed 5,481 times.
+Copyright © 2009 Linden Research, Inc. Licensed under Creative Commons Attribution-Share Alike 3.0 unless otherwise noted.
+Privacy policy
+About Second Life Wiki
+Terms of Use

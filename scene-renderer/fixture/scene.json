@@ -1,0 +1,159 @@
+{
+  "camera": {
+    "position": [
+      6.5,
+      -7.5,
+      4.2
+    ],
+    "target": [
+      0,
+      0,
+      0.6
+    ],
+    "fov_deg": 55,
+    "width": 640,
+    "height": 480
+  },
+  "prims": [
+    {
+      "name": "ground",
+      "position": [
+        0,
+        0,
+        -0.1
+      ],
+      "scale": [
+        24,
+        24,
+        0.2
+      ],
+      "profile_curve": "Square",
+      "path_curve": "Line",
+      "path_begin": 0,
+      "path_end": 1,
+      "profile_begin": 0,
+      "profile_end": 1,
+      "faces": {
+        "default": {
+          "color": [
+            0.25,
+            0.5,
+            0.2,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "red-box",
+      "position": [
+        1.5,
+        0.5,
+        0.6
+      ],
+      "scale": [
+        1.2,
+        1.2,
+        1.2
+      ],
+      "profile_curve": "Square",
+      "path_curve": "Line",
+      "path_begin": 0,
+      "path_end": 1,
+      "profile_begin": 0,
+      "profile_end": 1,
+      "faces": {
+        "default": {
+          "color": [
+            0.8,
+            0.15,
+            0.1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "blue-cylinder",
+      "position": [
+        -1.6,
+        0.8,
+        0.8
+      ],
+      "scale": [
+        1,
+        1,
+        1.6
+      ],
+      "profile_curve": "Circle",
+      "path_curve": "Line",
+      "path_begin": 0,
+      "path_end": 1,
+      "profile_begin": 0,
+      "profile_end": 1,
+      "faces": {
+        "default": {
+          "color": [
+            0.15,
+            0.3,
+            0.85,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "gold-sphere",
+      "position": [
+        0.2,
+        -1.8,
+        0.9
+      ],
+      "scale": [
+        1.8,
+        1.8,
+        1.8
+      ],
+      "profile_curve": "HalfCircle",
+      "path_curve": "Line",
+      "path_begin": 0,
+      "path_end": 1,
+      "profile_begin": 0,
+      "profile_end": 1,
+      "faces": {
+        "default": {
+          "color": [
+            0.9,
+            0.75,
+            0.2,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "textured-crate",
+      "position": [
+        -0.6,
+        2.4,
+        0.55
+      ],
+      "scale": [
+        1.1,
+        1.1,
+        1.1
+      ],
+      "profile_curve": "Square",
+      "path_curve": "Line",
+      "path_begin": 0,
+      "path_end": 1,
+      "profile_begin": 0,
+      "profile_end": 1,
+      "faces": {
+        "default": {
+          "texture_file": "/home/volmarr/.nuget/packages/libremetaverse/2.6.4/content/linden/character/lowerbody_color.tga"
+        }
+      }
+    }
+  ]
+}

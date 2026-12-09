@@ -1,0 +1,6 @@
+PASS status not_logged_in (libremetaverse=2.5.0.0, runtime=.NET 8.0.33)
+PASS login without env credentials fails closed (credentials_unavailable, no login attempt)
+PASS say before login returns not_logged_in (never fake success)
+PASS unknown command fails closed (unknown_command)
+PASS simulated chat event emerged on event socket, normalised ChatReceived -> chat
+INTEGRATION OK: 5/5 checks passed

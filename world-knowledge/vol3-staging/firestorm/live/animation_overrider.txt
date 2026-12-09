@@ -1,0 +1,59 @@
+URL: https://wiki.firestormviewer.org/animation_overrider
+TITLE: animation_overrider [Phoenix Firestorm Project - Wiki]
+
+Phoenix Firestorm Project - Wiki
+ 
+ Log In
+Tracestartanimation_overrider
+
+ ao client ao animation overrider animation zhaoanimation_overrider
+
+Firestorm Client AO
+Video tutorials are available here.
+Introduction
+Using the AO
+Loading a Notecard
+Loading Manually
+Animation Groups and Tracks
+Introduction
+
+The Firestorm viewer has a built-in AO (Animation Overrider). This makes the use of most scripted AOs unnecessary, which in turn reduces the amount of scripts you wear, and so reduces server-side lag.
+
+As of Firestorm 7.2.5, the AO can play multiple animations at the same time, such as Bento ears & tails moving while walking, standing, etc. See the Animation Groups and Tracks tab.
+
+The AO is accessed via a button on the bottom button bar. If the button is not there, right click on the bottom bar → toolbar buttons → drag the button from the list to the bar.
+
+On most skins the AO is toggled on and off by clicking the checkbox in the upper right corner of the toolbar button; to open the AO window for adjusting and configuring the AO, click “AO.”
+
+On Vintage skin, clicking “AO” will toggle the AO on and off, and clicking the small up arrow opens the AO window.
+
+
+
+
+
+The small window, the mini AO view, gives quick and easy access to a few basic functions, such as moving from one stand animation to another, toggling sit overrides and loading a new set of animations.
+
+This small window has a screwdriver-wrench icon; clicking that opens the AO window to its largest size, allowing full control of the AO.
+
+Terms Used
+
+A brief glossary of terms as they are used here.
+
+AO: Animation Override or Animation Overrider. Generally, a scripted attachment worn as an HUD, containing animations and notecards which, along with the scripts, animate the avatars while it is in certain states, such as standing, walking, flying, etc. Absent an AO, the avatar will use basic default Linden-defined animations. The Firestorm client AO replaces the usual scripted AO by duplicating its functions, without the script overhead.
+Animation Set: The collection of animations which, taken together, make up any given AO.
+Animation Group: One or more animations which serve to replace a single animation state. Examples of animation groups include stands, sits, walks, etc. All of the animation groups, together, make up an animation set.
+
+
+
+
+See this page for documentation on Firestorm 7.2.4 and earlier.
+1) Note: Animation priority will always have precedence; if the animation in the furniture has higher priority than the one in your animation set, it will be used regardless of how you have this checkbox set. Animation priority is set at upload and cannot be changed afterward, not even by the creator - unless the creator uploads again, and sets a different priority.
+2) Therefore, avoid dragging items into it. Should you do so by mistake, please refer to this page to see how to fix this.
+ animation_overrider.txt Last modified: 2026/11/03 02:25by anastasia.horngold
+
+   
+
+Except where otherwise noted, content on this wiki is licensed under the following license:
+CC Attribution-Noncommercial-Share Alike 4.0 International
+
+    

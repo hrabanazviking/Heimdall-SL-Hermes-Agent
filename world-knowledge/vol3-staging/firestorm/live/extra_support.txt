@@ -1,0 +1,128 @@
+URL: https://www.firestormviewer.org/support/
+TITLE: Firestorm Viewer Support - Firestorm Viewer - The Phoenix Firestorm Project Inc.
+
+Skip to content
+menu
+Home
+/
+Firestorm Viewer Support
+Firestorm Viewer Support
+Support for Firestorm Viewer
+Need help? No problem! There are many different ways to contact our support people. The main avenues for help are the following:
+Visit our Wiki, which is loaded with troubleshooting tips. This is where we archive all the reliable and tested fixes we know for common problems, so it’s the best place to start.
+Join one of our 24/7 inworld support groups, linked below. Best option for help if you can’t find the answer on the Wiki and you can log in to Second Life. There are no fixed shifts or guaranteed times of availability, but with over 30,000 members in our largest group, there will usually be a team member or helpful peer to answer your question. If you do catch us at an off-time, though, please try again later.
+File a support ticket or bug report on our JIRA. Best option for help if your issue isn’t time-sensitive (response times may be slow), if you can’t log in or stay logged in to Second Life, or if your issue may be a bug in the viewer’s code that can only be fixed by a developer. If you need immediate assistance and can log in, even if it’s only on an alt or a different viewer, then the inworld support groups below are a better choice.
+More tips for getting help are on our “How to get help” page.
+—Or join one of our support groups.
+Please observe our group tips, rules, and guidelines here.
+English – Official Support for the Phoenix-Firestorm Viewer
+Deutsch – Offizielle Gruppe für Phoenix-Firestorm Viewer Support
+Español – Grupo Oficial en Castellano del Visor Phoenix-Firestorm
+Francophone – Support Officiel Francophone Phoenix-Firestorm.
+Italiano -Sito ufficiale di supporto per il Viewer Phoenix-Firestorm
+Magyar – A Phoenix-Firestorm Viewer Hivatalos Magyar nyelvu Supportja
+Nederlands – Phoenix Steungroep Phoenix-Firestorm
+Polska – Oficjalna grupa wsparcia dla przeglądarki Phoenix-Firestorm
+Português – Grupo oficial para suporte do Phoenix-Firestorm
+Русский – официальная группа поддержки Phoenix-Firestorm
+Support Management
+Anastasia Horngold – Mac, Support Team Manager, Firestorm Support English Lead, Wiki Queen
+Enigma Conundrum – Language Teams Liaison, mega nerd
+Nisa Maverick – Windows, Support Team Mom, Scheduler, Organizer, Reminderer and keeper of everyone on the same page
+Whirly Fizzle – Windows, JIRA Queen, Quality Assurance, Organizer of All Things, Release Coordinator, UI developer, assistant everything!
+Willow Wilder – Windows, Quality Assurance Lead, Jira Administrator
+Language Group Leads
+Kitty Beery and Angela Kwak – Dutch Group Leads
+Anastasia Horngold – English Group Lead
+Mickeala Praga – French Group Lead
+Elke Wylie and Tanja Levenque – German Group Leads
+Atthosz Amiot – Hungarian Group Lead
+Spartaco Zemenis – Italian Group Lead
+Panterapolnocy Resident – Polish Group Lead
+Marybeth Oceanlane – Portuguese Group Lead
+Ilia Shim – Russian Support Liaison
+Cordoba Cluny – Spanish Group Lead
+English Support Staff
+Anastasia Horngold – Mac, English Group Lead, Wiki Queen
+AzulAngelwings (Azul) – Windows
+Enigma Conundrum – Windows
+Mei (Deemi Wylder) – Windows
+DJ Setzer – Windows
+Kimberly Covfefe – Windows
+JustinOld Goat – Linux, Firestorm Classes Instructor
+Tinker Pixels – Windows
+Nisa Maverick – Windows, Support Team Mom, Scheduler, Organizer, Reminderer and keeper of everyone on the same page
+Robo™ (robert0.siamendes) – Windows
+Toy (Toy Wylie) – Linux
+Whirly Fizzle – Windows, JIRA Queen, Quality Assurance, Organizer of All Things, Release Coordinator, UI developer, assistant everything!
+Willow Wilder – Windows, JIRA Duchess, Quality Assurance
+German Support Staff
+Angie Jacobus – Windows
+Elke Wylie – German Group Lead; Windows & Linux
+Fiona Nova
+JogiTE Clip – Windows
+Nicoletta Schnute – Linux
+NogarDrevlis Lectar – Windows
+Sabah Back – Windows
+Tabu Blackburn
+Tanja Levenque – German Group Lead; Windows
+Wolfspirit Magic – Windows
+Italian Support Staff
+Spartaco Zemenis – Italian Group Lead
+LadyUrania
+Russian Support Staff
+Ilia Shim – Russian Support Liaison
+foksy – Co-Lead
+Spanish Support Staff
+damian zhaoying– Assistant Lead; Linux
+hinaichigo xaris – Spanish Group Lead; Windows
+karla22dic – Mac
+lilith carstensz – Mac, Windows
+maximodecimomeridio zarco – Windows
+tonytonyzoro – Windows
+CURRENT VERSIONS
+
+Release: 7.2.5 (81788)
+
+Preview: 7.4.0 (83274)
+
+Nightly: 7.4.0 (83361)
+
+DISPLAY SETTINGS
+Dark Mode
+High Contrast
+Larger Fonts
+JOIN SECOND LIFE!
+person_add
+
+Create your identity in the most expansive virtual universe.
+
+GET STARTED
+SOCIAL MEDIA
+image
+play_circle
+chat
+rss_feed
+link
+DEVELOPMENT
+Wiki - knowledge base
+JIRA - bug reporting
+GitHub code repository
+Nightly Builds
+INFORMATION
+About Firestorm
+Privacy Policy
+Create Second Life account
+Second Life ToS
+CONTACT
+Contact page
+Support team
+Viewer developers
+Inworld group
+
+COPYRIGHT © 2026, FIRESTORM VIEWER - THE PHOENIX FIRESTORM PROJECT INC.
+
+We use cookies on our website to give you the most relevant experience by remembering your preferences and repeat visits. By clicking “Accept All”, you consent to the use of ALL the cookies. However, you may visit "Settings" to provide a controlled consent.
+Privacy policy
+Settings
+Accept All

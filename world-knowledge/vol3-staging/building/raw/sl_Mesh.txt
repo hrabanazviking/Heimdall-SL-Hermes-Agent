@@ -1,0 +1,33 @@
+{{Multi-lang}}
+{{Navbox/Mesh-all}}
+__NOTOC__
+'''Mesh''' is the capability to bring 3D models, known as ''meshes'', created in third-party tools into Second Life. [[Mesh background information]] explains in detail.
+
+== Prerequisites ==
+
+=== Viewer ===
+To upload and render mesh content, you need a ''mesh-enabled viewer'', such as the official Second Life Viewer.[http://secondlife.com/support/downloads/ http://secondlife.com/support/downloads/].  If you are using a [[Third Party Viewer Directory|third-party viewer]], check its documentation to see if it supports mesh.
+
+If you don't already have a mesh-enabled viewer:
+# Download the '''Second Life Viewer''' from Second Life's [http://secondlife.com/support/downloads/ Downloads page].
+# Install and run the Viewer.
+
+=== Mesh tutorial ===
+
+To upload mesh content you must accept the IP terms and have payment info on file.
+
+* [https://secondlife.aditi.lindenlab.com/my/account/ip/accept.php IP terms for the beta grid (Aditi).  You do not need payment information on file for the beta grid.]
+* [https://secondlife.com/my/account/ip/accept.php IP terms for the Main Grid (Agni)]
+
+{{:Mesh/Getting_started}}
+
+== Related Resources ==
+* '''[http://community.secondlife.com/t5/Mesh/Prims-Prim-Equivalent-Land-Impact-a-too-long-guide/td-p/1293579 Prims, Prim Equivalent, Land Impact... a too long guide]''' An in-depth exploration of ''land impact'', originally posted by Jenni Darkwatch in the Mesh forum.
+* [http://www.flickr.com/groups/secondlife3dmesh/ Resident-run Mesh images group on Flickr], also [http://www.flickr.com/search/?w=all&q=slmesh&m=tags search Flickr for the "slmesh" tag]
+* [[Depth of Field]] An optional graphical effect, particularly useful for enhancing screenshots.
+* [http://blog.machinimatrix.org/optimizing-meshes/ Mesh Optimizations] A tutorial covering the transition from sculpted prims to mesh models.
+* [http://blogs.secondlife.com/community/answers/mesh SL Answers Page] Answers to common Mesh questions on the Second Life community website.
+* [https://wiki.secondlife.com/wiki/Mesh_Upload_Enablement Mesh Enablement]  How to enable mesh upload abilities on your Second Life account.
+* [https://wiki.secondlife.com/wiki/Mesh/Maya_Basic_Intro_Tutorial Basic Intro to Maya Tutorials] A series of tutorials for learning Autodesk Maya, an external 3D software program for making mesh for Second Life.
+
+[[Category:Mesh]]

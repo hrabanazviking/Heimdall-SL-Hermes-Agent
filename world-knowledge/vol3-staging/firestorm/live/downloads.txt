@@ -1,0 +1,137 @@
+URL: https://wiki.firestormviewer.org/downloads
+TITLE: downloads [Phoenix Firestorm Project - Wiki]
+
+Phoenix Firestorm Project - Wiki
+ 
+ Log In
+Traceanimation_overriderfs_bridgestartpreferences_firestorm_tabdownloads
+
+ downloadsdownloads
+
+ Table of Contents 
+Firestorm Viewer Downloads For Second Life
+Current Release for Second Life
+Current Release for OpenSim
+Supported Operating Systems
+Additional Downloads to Fix Problems
+Additional Downloads to Enhance User Experience
+Video Drivers
+Source code
+Current Release
+Older Releases
+Firestorm Viewer Downloads For Second Life
+IMPORTANT:
+How to update Firestorm:
+Backup your settings
+Copy/move your chat files
+UNINSTALL the old viewer – important!
+Update the viewer
+Firestorm Viewer is certified to be free of viruses and malware.
+If your web browser will not let you download Firestorm, try with a different browser.
+
+
+
+
+
+Current Release for Second Life
+Firestorm 7.2.5.(81788) Release
+
+Firestorm Release Notes 7.2.5.81788
+
+“n/a” in the table below means “not available”; see the boxed note above.
+
+Windows
+Mac
+Linux
+Windows
+
+If you see errors like “missing vcruntime.dll”, “missing msvcp.dll” or the application is not starting at all, then please download and install Visual C++ Redistributable for Visual Studio for 64-bit operating systems or 32-bit operating systems.
+
+Version	32/64-bit	AVX2	Grids	Havok	Level of Support	Download
+Windows
+64-bit	64-bit only	✓	SL only	✓	Full Release	Firestorm Release 7.2.5.81788 AVX2 64 bit Windows Setup.exe
+MD5 Checksum: 3210c5f4e5b2a4e0e60c98624b601506
+Windows
+64-bit	64-bit only		SL only	✓	Full Release	Firestorm Release 7.2.5.81788 64 bit Windows Setup.exe
+MD5 Checksum: 9d77d3b2c55435e23a860ee10ab455df
+
+More information about the 64-bit builds can be found here.
+
+
+
+Current Release for OpenSim
+OpenSim versions of Firestorm do not have Havok. That only matters if you're uploading mesh objects and need to specify the mesh physics properties, or if you need to manipulate the region navmesh for pathfinding. The terms of the Havok license prohibit its use anywhere but Second Life, so it's not present in OpenSim versions.
+In order to be able to login to grids other than Second Life, you need to enable a setting. From the login screen, go to
+Viewer Menu → Preferences → Advanced → Allow login to other grids. Also see Grid Selector
+Firestorm 7.2.5.(81788) Release
+
+Firestorm Release Notes 7.2.5.81788
+
+“n/a” in the table below means “not available”; see the boxed note above.
+
+Windows
+Mac
+Linux
+Windows
+Version	32/64-bit	AVX2	Grids	Havok	Level of Support	Download
+Windows
+64-bit OS	64-bit only	✔	SL & OpenSim		Full Release	Firestorm Release 7.2.5.81788OS AVX2 64 bit Windows Setup.exe
+MD5 Checksum: 7742298ae95ee4ef2cb4befe986ca486
+Windows
+64-bit OS	64-bit only		SL & OpenSim		Full Release	Firestorm Release 7.2.5.81788OS 64 bit Windows Setup.exe
+MD5 Checksum: d21b81d4daf52244de7943e991e713fb
+Supported Operating Systems
+Windows
+Mac
+Linux
+Windows
+
+Windows 10 and 11 64bit, are supported.
+Earlier versions of Windows and 32bit are not supported.
+Windows 10 & 11 - Firestorm 6.0.2 and later are compatible with Windows 10 and 11.
+However, if you are running Windows on a system with an older Intel graphics card which does not support Windows 10 or 11 - Intel HD 2000, Intel HD 3000 or anything marked as “No” for Windows 10 or 11 on this list,
+you will only be able to run the 32bit versions of Firestorm 6.0.2 to 6.6.17, even if you have a 64bit version of Windows 10 or 11.
+Please see the “Graphics Issues After Win10 Update” section on this page for detailed instructions if you are running Windows 10 or 11 on an older unsupported Intel card and have problems running Firestorm 6.0.2 to 6.6.17.
+Firestorm 7.1.9 and later will not run on Windows 32bit.
+
+Additional Downloads to Fix Problems
+Windows
+SLURLs not working in your browser, or choose to open with a different viewer (Windows)
+SLURL Proxy.zip
+Instructions are included, but can also be seen on the Wiki here.
+Additional Downloads to Enhance User Experience
+Quicktime
+Windows - Quicktime does not need to be installed to play media on Firestorm 5.0.1 or later.
+Mac - Quicktime to play streaming videos. (iTunes is not needed)
+GStreamer
+Linux - Info for download to play streaming videos. (Please read page for info on installing GStreamer for your particular distribution.)
+Growl
+Windows - As of November 2018 the Growl for Windows site is dead. Users who already have Growl installed can continue to use it for the time being. Users may be able to download a copy from its github release page.
+Mac - Mac - This site will lead you to the Mac App Store for downloading. Please note the reviews and the update status of Growl before purchasing; Firestorm cannot guarantee its functionality.
+Linux - Growl is implicit in the libnotify package, which is preinstalled in most distros.
+Video Drivers
+
+Mac drivers are included with OS upgrades. However, to determine what card you have, select “About this Mac” from the Apple menu, then click “More Info”. Under Hardware select Graphics/Displays.
+
+If you are not sure what type of video card you have, use GPU-Z found (Windows only) here. For Linux, in a console use:
+lspci | grep VGA
+
+Nvidia Video Driver
+Latest driver Last checked 26/10/2026 - Windows: 621.01 (Oct 21, 2026) - Linux: 595.112.07 (Oct 22, 2026)
+ATI Video Driver
+Latest driver Last checked 26/10/2026 - Windows: Adrenalin 26.10.1 WHQL (Recommended) (2026-10-20 ) - Linux: 26.16 (2026-10-05 )
+
+Intel Video Driver
+Intel driver download page Intel does not have a universal driver set. Please go to Intel's site and use the auto-detect feature.
+Source code
+
+https://github.com/FirestormViewer/phoenix-firestorm/
+
+ downloads.txt Last modified: 2026/10/26 22:05by whirly_fizzle
+
+   
+
+Except where otherwise noted, content on this wiki is licensed under the following license:
+CC Attribution-Noncommercial-Share Alike 4.0 International
+
+    

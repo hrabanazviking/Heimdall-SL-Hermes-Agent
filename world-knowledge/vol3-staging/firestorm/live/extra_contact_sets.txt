@@ -1,0 +1,131 @@
+URL: https://wiki.firestormviewer.org/contact_sets
+TITLE: contact_sets [Phoenix Firestorm Project - Wiki]
+
+Phoenix Firestorm Project - Wiki
+ 
+ Log In
+Traceanimation_overriderfs_bridgepreferences_firestorm_tabdownloadsfile_a_jirastartposeromnifilterpeople_nearby_tabcontact_sets
+
+ contact setscontact_sets
+
+ Table of Contents 
+Contact Sets
+The Contact Sets Window Overview
+Settings
+How to Define a New Set
+The List
+Using a Set
+Using Multiple Sets
+Contact Sets
+
+A tutorial video is available here.
+
+Firestorm provides a way to organize your friends - and other people - into sets or categories, using your own criteria. Thus you can create sets of friends, colleagues, business contacts, and so on.
+
+Such sets can be color-coded, and those colors can then be applied to chat, mini map, and so on.
+
+Avatars can belong to one or more sets - or none at all.
+
+Contact Sets allow you to add new contacts to your list, even if they are not on your friends list.
+
+Adding contacts this way does not grant any rights or abilities that you would not already have. Anyone added this way who is not on your friends list will not be treated as a friend.
+
+Adding people this way is merely a convenience for listing and easily accessing names and for having them stand out with the use of color.
+
+The Contact Sets window is accessed from the top menu bar, Comm > Contact Sets, by pressing Ctrl-Alt-Shift-C, or by opening your Conversations window, Contacts tab, Contact Sets sub-tab. There is a Contact Sets button available for the Toolbar and it is also available as a tab in the People panel.
+
+Your contact sets are stored locally in your per-account settings folder. Be sure to back them up before updating the viewer.
+The Contact Sets Window Overview
+
+A sample of the Contact Sets window is shown here (names have been redacted for privacy).
+
+Set dropdown: Shows the name of the currently selected contact set, if any.
+Gear/sprocket Icon: This will only be accessible when a set is selected. Clicking it will open a window with the options for that set; see below.
++ Icon: Click this to create a new set of contacts. A window will open, simply type the set name in then click “Create”.
+Trash can Icon: Clicking this will delete the currently selected set. You cannot restore a deleted set, you would have to make it all over again.
+Add button: Clicking this with a set selected will open a resident chooser that you can use to add people to that set.
+Settings
+
+This window allows you to customize the behavior of the contact list window, and how colors are applied. access it by clicking the small gear/sprocket icon to the right of the displayed set name.
+
+Set Color: Clicking this brings up a color picker, from which you can select a color to assign to the set. This color will be used, optionally in other parts of the viewer like IMs, and so on.
+Show notifications: This check-box will show online/offline notifications for members of the set.
+Note that this is is in addition to the global settings in Preferences → Notifications -> People → Notify me when my friends log in or out: As toasts / In nearby chat and console / In nearby chat only. If any of those are enabled, you will still get notifications for all friends; if disabled, then the settings here take precedence. You will choose whether to view the notifications as toast and/or chat in the settings below.
+Sort by online status: This check-box will sort the given set by their online status, if known.
+Global Settings
+Contact Sets in profile: Determines where you will see contact sets shown in profiles, or whether they are shown/hidden.
+Default Set Color: The color used when you have not defined a custom color.
+Custom Offline Contact Color:
+Online notifications:
+Show Online Notices for ALL friends as toasts (uncheck to only show for certain Sets): Corresponds to Preferences → Notifications → People → Notify me when my friends log in or out.
+Show Online Notices for ALL friends in nearby chat (uncheck to only show for certain Sets): Corresponds to Preferences > Notifications tab > People sub tab > Notify me when my friends log in or out … Log to nearby chat and console/In nearby chat only.
+Note that these are the same settings as in preferences. Changing it here also changes it in preferences.
+Show Online Notices for certain Sets as toast.
+Show Online Notices for certain Sets in nearby chat.
+These two will specify how you want to see notifications for this Set.
+Custom colors
+Color a friend's mini map icon based on their Contact Set: If enabled, this will use the color of the set the person belongs to for their mini map icon.
+Color a friend's name tag based on their Contact Set: If enabled, this will use the color of the set the person belongs to for their on-screen name tag.
+Color radar and nearby people lists based on their Contact Set: If enabled, this will use the color of the set the person belongs to for the radar view.
+Color chat based on their Contact Set: If enabled, this will use the color of the set the person belongs to for their local chat and IMs.
+Color friends list entries based on their Contact Set.
+
+If someone is assigned to more than one set, then the color of the smallest (ie most unique) set is used in the affected functions.
+
+How to Define a New Set
+
+Click on the + icon at the top, then type in the name of the set and click Create in the window that opens. Select the set from the dropdown list.
+
+Now, go through your list of contacts and check each of those whom you wish to add to the new set. Note that you need to hold down CTRL while selecting multiple people for the same set. Then right-click any of those selected, and from the menu, select “Add to Set”, this opens a window where you can select a Set to add the contacts to.
+
+The List
+
+If you select a name on the list the other buttons to the right will become active:
+
+Remove: Will remove that contact from the Set.
+Profile: Opens that contacts profile.
+IM: Opens an IM to that contact.
+Teleport: Offers a teleport to that contact.
+Set Alias: Allows you to set a “nickname” for that contact, visible only to you. This replaces their display name, only in your view.
+Rem Alias: If you removed a contact's display name (see below) or gave them an Alias (as described above), this option restores it.
+Rem DN: Selecting this will “remove” the contact's display name - for you only. In other words, this affects what you see, not the contact's actual display name. Nor will anyone else notice the change.
+
+If you right-click on any name, you get a menu with several options.
+
+View Profile: Opens the contact's profile.
+IM: Opens an IM window for the contact.
+Offer Teleport: Offers a teleport to the selected contact.
+Request Teleport: Requests a teleport from the selected contact.
+View chat transcripts: This is presently not functional.
+Add Friend: If you right click on a name that is not on your friends list this option will show, allowing you to offer friendship.
+Add to Set: Opens a window where you can select a Set to add the contact to.
+Remove Friend: Will remove that contact from your friends list.
+Invite to group: Opens a window where you can select a group to invite the contact to.
+Map: If your friend gave you map rights, this item will be enabled. If clicked, it will open the world map and show the person's current location.
+Share: If you click this entry, an IM window opens; you can then drag and drop inventory items into it, to give them to the other person.
+Pay: Opens a window, which you can use to pay the other person L$.
+Block/Unblock: This mutes the other person, completely blocking them from contacting you. You will not see anything they type in local chat, nor get any IMs they might send, and all inventory offers made will be automatically declined.
+Using a Set
+
+Once you have one or more sets created, and contacts assigned to them, you can put them to use. If you select a set from the drop down at the top, you can then select all members of set (right click any contact then press Ctrl-A). At this point if you right click again, you have the options to start a conference call, and do a mass teleport.
+
+NOTE: Using the contact sets features just described does not allow you to get around built-in SL limitations. Therefore, no matter how large a set, you cannot send a mass TP to more than 20 people at a time.
+
+Contact Sets have drag-and-drop ability. You can add people to a Contact Set by drag-drop from the Friends list and calling cards. For example, you can have your Friends list open via Comm → People → Friends and Contact Sets open via Comm → Contact sets and drag-drop easily.
+
+Using Multiple Sets
+
+It is possible to assign friends to more than one set. Simply right click on their name and add to as many sets as apply.
+
+
+
+
+See this page for documentation on Firestorm 7.2.4 and earlier.
+ contact_sets.txt Last modified: 2026/10/28 02:29by anastasia.horngold
+
+   
+
+Except where otherwise noted, content on this wiki is licensed under the following license:
+CC Attribution-Noncommercial-Share Alike 4.0 International
+
+    

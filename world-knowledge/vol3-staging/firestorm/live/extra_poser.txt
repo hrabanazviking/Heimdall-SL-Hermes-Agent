@@ -1,0 +1,222 @@
+URL: https://wiki.firestormviewer.org/poser
+TITLE: poser [Phoenix Firestorm Project - Wiki]
+
+Phoenix Firestorm Project - Wiki
+ 
+ Log In
+Traceanimation_overriderfs_bridgepreferences_firestorm_tabdownloadsfile_a_jirastartposer
+
+poser
+
+ Table of Contents 
+Avatar and Animesh Poser
+Avatar and Animesh Poser
+Where Is It?
+Avatar > Poser (Near the bottom).
+It's also a Toolbar Button.
+What Is It?
+It's a tool for freezing then editing the current pose of your avatar.
+It's useful for photos, and it can make static poses for uploading.
+It can also edit the pose of an Animesh you own (including Animesh attachments).
+Typical Things You Can Use It For
+I bought a pose to use for a photo, but I want to change where my head is looking or move my leg a bit (and way, way more).
+I am making a photo with a friend, and I want to fix the pose because my arm is going through their neck.
+I already have an in-world poser, but I want to get the position of a limb perfect.
+I want to make a static pose to upload (BVH Export link).
+How Do I Use It?
+Open the Poser tool. Your avatar should freeze. Note that others in-world will still see you animate (they still see your AO or whatever is animating you).
+Select and adjust body parts using:
+the in-world Manipulator (red/green/blue circles, just like editing a prim)
+the track-pad
+the spinners or sliders
+Close the Poser window when you've finished.
+Important Notes
+Only you can see what you are doing with Poser (that includes Animeshes).
+You can't pose other people.
+The changes are not permanent (you can't modify in-world assets).
+Most of the controls have tool tips if you don't want to read all this.
+While using the in-world Manipulator (the red/green/blue circles), you can't click things like your HUDs. Just turn the Manipulator off a moment with the  button.
+When you close the Poser, you stop posing (by default, changeable in Settings).
+Some actions, like editing a prim, will turn the Manipulator off. You can turn it back on again with the  button.
+What You Cannot Do
+Pose other people.
+Make animations (yet).
+Have other people see your pose-edits in-world.
+See what other people are doing with their Poser.
+The UI
+The Manipulator
+
+Similar to editing prims in-world: click and drag the coloured rings to rotate.
+The orange ring rotates the limb in the plane of the screen.
+The 'sensitivity' increases the closer your mouse-pointer is to the Manipulator when you are moving it
+The if the mouse is far from the Manipulator when you are moving it, you get smaller changes (more precision)
+Clicking an orange dot moves the Manipulator to there (or you can click the name of a limb on the UI)
+Some body parts don't have Orange-dots (Eyes, for example) use the UI to select a name, and the Manipulator will move there
+While the Manipulator is active:
+You can use Ctrl-Z and Ctrl-Y to undo/redo changes
+Mirror, Copy and Rotation-Lock are applied during edit, if active
+You can't click attached HUDs while Manipulator is active. Temporarily turn Manipulator off with its  icon to use HUDs.
+Depth of Field is disabled by default. To enable it with Manipulator, go to the Settings tab (or in Preferences > Graphics > Depth of Field, and select “Enable Depth of Field” and “Enable while in edit mode”).
+The Trackpad
+
+Similar to the Sun/Moon control in sky settings files.
+Click and drag the dot for the first two axes; roll the mousewheel to change the third axis.
+You can roll the mousewheel anytime your cursor is over the trackpad.
+Hold Control on your keyboard, while moving, to go slower.
+Hold Shift or Alt to swap which axes move when you move the mouse.
+Shift and Alt swap different axes (allowing you access to all three combinations: yaw/roll, pitch/roll, and yaw/pitch).
+Move/Body/Face/Misc Tabs
+Shows the parts of your avatar you can move.
+Click a body part, then use the manipulator, trackpad, sliders or spinners to change that joint's rotation.
+You can select many body parts by holding Ctrl or Shift and clicking
+This edits them all at the same time
+Ctrl-A will select all the joints on a list.
+When editing many body parts the little Pyramid button is very important:
+When off, all selected body parts get the same value (an 'absolute' change)
+When on, all body parts get moved by the same amount from where they are (a 'relative' change)
+You can adjust the position and scale of a joint using sliders in the Move/Scale tab.
+Hands Tab
+
+The hands tab has a “Presets” tab, where you'll find some hand-pose presets. Choose a pose from the list, then click “Set Left” and/or “Set Right.”
+
+The hand poses are free for you to use in any way you like, without attribution.
+
+You can make your own hand poses like this:
+
+Set to t-pose.
+Optionally set an existing hand pose.
+Enable the mirror option while editing if you want a mirrored outcome.
+Edit your hands.
+Save the pose.
+Move the pose you saved (it is an .XML file) to the hand_presets subdirectory of your pose-save directory
+The “Own Poses” > folder button is a fast way to navigate there
+Close and re-open the Poser to refresh the list.
+Physics Tab
+Displays the “Collision Volumes” for editing: these include what you might be used to seeing your physics layers changing, as well and many more body parts
+Change the rotation, position and scale of these to produce interesting distortions to limbs, which can help make difficult photo poses
+You will note that there are joints here with the same name as in other tabs; they are not the same thing
+Model Tab
+Start/Stop posing model(s) or Animeshes
+Change who you are modeling—yourself or your animesh.
+Set a model to t-pose (all joint rotations go to zero, needed for saving to BVH).
+Settings Tab
+Trackpad sensitivity: helpful if you use the UI-widget to adjust limbs.
+Stop posing when closed: helpful if you are prone to accidentally closing windows.
+Write BVH when saving: also writes a BVH file when you save a pose.
+Confirm Overwrite: when you save XML or BVH, optionally stop to ask.
+Use natural alignment: changes presentation of the Manipulator axes.
+Show joint markers: when Manipulator is active, highlights where other joints are (you can click them and change joint).
+Enable DoF in Edit Mode: by default Depth-of-Field disables in edit mode. This changes the global setting so you keep Depth-of-Field when you are using the Manip to edit. This is the same setting as when you edit prims, too.
+Buttons & Controls
+
+Mirror pose: flips everything left-right.
+Left-Right arrow: flips the selected joint(s) left-right. If the joint has an opposite, swaps the rotation between the two. Use this to mirror selected joints.
+Recap: If a body part has been turned off (its text is dark grey), clicking this recaptures what it is doing right now. This is a handy way to “catch” an animation or emote for the selected joint(s).
+Part(s) On/Off: starts or stops posing the selected body part(s). If a joint is off, it animates within the world again (with your AO or poseball, etc.).
+
+Undo/Redo: Undoes or redoes changes to rotation, position or scale that you made to the selected joint(s). Each joint has its own “undo memory”: undo is specific only to the selected body part(s). If Mirror/Copy is enabled, it affects the opposite joint too (if there is one). Each undo queue goes to about 20 changes deep.
+Trash: reset the joint back to when you first started.
+Pyramid: when you edit several joints, they all change by the same amount instead of to the same rotation/position/scale. Very useful for changing opposite joints in a natural-looking way, rather than looking like changes in a mirror. Also has the effect of breaking a gimbal lock.
+Lock: 'World locks' the rotation of the selected joints. A locked joint won't change rotation when you adjust its parent. Example: lock your eyes, then turn your head and your eyes keep looking (mostly) in the same direction. This little control is excellent for adjusting your body while keeping your arms and legs in mostly the same position. This also affects what happens to the 'Body' tab if you have Legs and Torso locked.
+Mirror: when you edit a limb, its opposite joint changes in a mirrored way. This works for position and scale, too.
+Copy: when you edit a limb, its opposite joint changes in the same way. Also works for position and scale.
+Copy L > R / Copy R > L : copies rotations from left limb to matching right limb or vice versa.
+Own Poses: Load & save your work; also manage your pose directory.
+Loading and Saving
+
+Toggle the Own Poses button to show and hide the pose load/save panel
+Enter a name to save, and save (you do not have to add a file-extension)
+You can also click an existing pose to fill in that name (then you can edit it, if you like)
+There's an option in the settings tab if you'd like to enable/disable overwrite confirmation
+Click the Save button to save
+if it worked the button-icon will momentarily turn into a green check-mark
+if it did not save (for any reason), you'll get a red '!' icon on the save button
+Disk full? Write Permission? File name illegal?
+Poser can save a diff or a pose
+diffs got a major upgrade in 79439, they now save your playing poses
+You should be able to save and restart work, or perform reshoots more easily
+If you are playing a pose you own (or played on you by a thing you own.. like your chair)
+It saves the animation UUID (as seen in Animation Explorer or Debug setting)
+It does not save animation information from poses/assets you don't own
+It saves the 'time' at which the animation was frozen when you started/recaptured
+It saves the 'layering' information: so what animation was playing on top of what else
+yes, it store recaptures, allowing you to mix up your face-hud expressions!
+We save no rotation/frame data in the diff: just its ID and time
+You will note it may take a second to load a diff now: it now involves loading assets
+A “pose” is when you start from T-Pose (button on the Models tab)
+If you start from a T-pose, your save will save all the edits you make
+When you reload a pose, everything restores
+The folder-button opens your OS's file-explorer on the save-directory so you can manage your poses
+Closing and Opening 'Own Poses' again will refresh the list of poses
+sub-directories are not shown
+the hand_presets directory is where hand poses are stored for Hands > Presets
+Loading gives you several options:
+
+Load: Just load it
+Load - Rotations only: Load only rotations, not limb Position or Scales
+This is useful if you made a pose for one avatar-shape and want to load the pose to another avatar-shape
+Load Selective: Load only to joints are currently turned off (and the load turns them back on)
+This a way to 'merge' your current pose with another from a file
+Turn the body parts off you want to load out of the file, load-selective, and those body parts are now from the file
+
+The save format is XML, and you can open these files in a plain-text editor.
+
+BVH Export
+BVH is a format you can upload: Build > Upload > Animation
+a BVH file is written when you save your pose (Own Poses button). The BVH has the same name and saves in the same place (just has a .bvh file name extension)
+It's the way others can see, or play your pose.
+You can't make animations (at the time of this writing).
+BVHs can play “on top of” other animations if their priority is high enough: it's possible to make a functional edit to other people's poses this way.
+How to create a pose that will write a BVH
+
+Before you start work, do this:
+
+You should notice that joints on Body, Face, Hands and Misc tabs have coloured squares:
+
+Colours indicate what will be saved to a BVH file.
+
+Red: This joint will save with zero rotation: that means the joint will NOT be posed by your BVH. This means other animations/poses are free to animate this joint while your animation is playing.
+Yellow: This joint will save as near-zero-rotation: that means it will be animated by your pose, to something not-quite-zero.
+Green: This joint has a rotation you set: it will be animated by your pose.
+
+You're now ready to start, and the colours are your guide to what to expect on upload.
+
+When you start posing, everything is Red
+When you edit a joint 'enough' it will eventually turn Green
+If you set to T-Pose (Model tab), everything on the Body tab turns Yellow
+That means you'll get something closer to what you see in Poser from the BVH, but it's not exactly the same, unless you turn it green
+in general, yellow can mean unpredictable positions in BVH, so if you require accuracy, ensure the joint and all its parents are green
+First time you edit a joint that is Red, you may notice it 'jumps'
+this is the 'base rotation' resetting to zero (base rotation being those from any playing poses)
+it is normal
+it ensures what you save to BVH is the rotation you see in Poser
+If you 'reset' (the trash icon) a joint, it turns Red
+Even from T-Pose
+Allows you to 'unlock' things
+Undo/Redo can affect Red/Yellow/Green state
+The Body tab has a checkbox “Unlock Pelvis in BVH”
+This is direct control over whether Pelvis saves to BVH as zero or not
+'Unlock' means it saves to BVH as zero
+That means it is free to move (same as Red means)
+Pelvis free means your entire avatar can move/rotate freely with your AO (etc)
+The Physics tab has grey 'X', they don't save to BVH, yet; but soon, then you can make your own personal Deformer, I hope.
+When you upload, it would be common to select “Loop” and “Priority 4” Try a preview.
+Interesting Notes
+Some parts of your avatar might not move with the Poser when you expect them to. Attachments need to be rigged, which is something their creator does. When a thing is rigged, there's no telling which body parts it is rigged to, if at all: sometimes you just have to try everything (Ctrl-A and go! Undo!).
+Commonly things like jewelry and hair aren't rigged in a way that can be animated, so you can't often move anything to make your hair look like it's blowing in the wind.
+Some parts of your avatar might rigged in interesting ways:
+Test moving body parts in the Misc tab: try the tail or hind limbs.
+Certain limbs appear again in the Physics tab (like head); it's not the same thing and it's fun to see what happens. These are very good for achieving hard poses for photos.
+Certain limbs “gimbal lock” if you rotated them too far.
+This is when using the sliders, or trackpad, moving up/down or left/right both do the same thing: the joint won't go left or right or up or down, it just rolls and won't go where it should.
+Fix 1: Use the in-world Manipulator (red/green/blue circles).
+Fix 2: Turn on the little pyramid icon.
+Wikipedia article on gimbal lock if you'd like to know more.
+ poser.txt Last modified: 2026/10/24 03:15by miro.collas
+
+   
+
+Except where otherwise noted, content on this wiki is licensed under the following license:
+CC Attribution-Noncommercial-Share Alike 4.0 International
+
+    

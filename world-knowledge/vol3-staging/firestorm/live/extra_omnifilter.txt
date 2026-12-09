@@ -1,0 +1,104 @@
+URL: https://wiki.firestormviewer.org/omnifilter
+TITLE: omnifilter [Phoenix Firestorm Project - Wiki]
+
+Phoenix Firestorm Project - Wiki
+ 
+ Log In
+Traceanimation_overriderfs_bridgepreferences_firestorm_tabdownloadsfile_a_jirastartposeromnifilter
+
+omnifilter
+
+ Table of Contents 
+Omnifilter
+What Omnifilter does
+Matching criteria
+Actions on match
+Rule processing behaviour
+Typical use cases
+Notes and limitations
+Omnifilter
+
+Omnifilter is a flexible, client-side message filtering and response helper built into the Firestorm viewer. It allows you to define custom rules that inspect incoming messages and, when a match is found, provide predefined actions such as text replacement or automated script dialog replies. Omnifilter operates entirely on the viewer side and does not affect server-side behaviour.
+
+What Omnifilter does
+
+Omnifilter lets you:
+
+Create, edit, enable, disable and remove filtering rules
+Match incoming messages based on who sent them, what they contain, where they originate, and what type of message they are
+Use different matching modes, including exact text, partial matches, or regular expressions
+Provide automatic script dialog responses, such as simulating a button click or simply ignoring the dialog
+
+All matching and processing happens locally inside the viewer.
+
+Matching criteria
+
+Each rule can define one or more of the following match conditions:
+
+Sender name - The avatar or object name the message comes from
+Message content - The actual text of the message
+Region name - The region in which the message originated
+Message type - The category of message being received
+
+Supported message types include:
+
+Nearby chat
+Group chat
+Group notices and invitations
+Instant messages
+Object chat and object instant messages
+Script errors and script dialogs
+Teleport requests and location offers
+Inventory offers and friendship offers
+URL requests
+
+For sender name and message content fields, you can choose one of three match modes:
+
+Exact - The text must match exactly
+Substring - The text must appear anywhere within the target string
+Regex - The text is treated as a regular expression
+
+Each text-based match can also be set to be case sensitive or case insensitive.
+
+If a rule has an empty message content field, it will match based on the remaining enabled criteria, such as sender, region or message type.
+
+Actions on match
+
+When an incoming message matches a rule, Omnifilter can provide one or more of the following actions:
+
+Chat replace - Replacement text that can be used to alter how the message is displayed
+Button reply - The label of a button to “click” on the scripted dialog, including “Ignore”
+Text box reply - A reply text, as if it had been typed manually into the scripted dialog text box
+
+Omnifilter itself determines *which* rule matches and supplies the associated action data.
+
+How those actions are presented or applied depends on the part of the viewer that uses the Omnifilter engine.
+
+Rule processing behaviour
+Only enabled rules are evaluated
+A rule must pass all of its defined match conditions to be considered a match
+Matching stops at the first enabled rule that fully matches the incoming message
+Rule order therefore matters if multiple rules could match the same message
+
+Each successful match is logged with a timestamp and the rule's name.
+
+Changes made in the windows immediately affect how Omnifilter processes incoming messages.
+
+Typical use cases
+Automatically handling repetitive or unwanted messages
+Filtering messages from scripted objects
+Matching messages only in specific regions
+Creating broad rules that react to any message from a particular sender
+Automatically answering scripted dialogs
+Notes and limitations
+Omnifilter does not block messages at the server level; it only affects how messages are processed and presented in the viewer
+Care should be taken when using regular expressions, as invalid patterns may not behave as expected
+Because the first matching rule is used, carefully consider rule order when creating overlapping rules
+ omnifilter.txt Last modified: 2026/02/09 17:17by ziree
+
+   
+
+Except where otherwise noted, content on this wiki is licensed under the following license:
+CC Attribution-Noncommercial-Share Alike 4.0 International
+
+    

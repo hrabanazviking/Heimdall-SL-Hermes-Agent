@@ -1,0 +1,56 @@
+URL: https://wiki.firestormviewer.org/fs_bridge
+TITLE: fs_bridge [Phoenix Firestorm Project - Wiki]
+
+Phoenix Firestorm Project - Wiki
+ 
+ Log In
+Tracestartanimation_overriderfs_bridge
+
+ bridge movelock script script info radar flight assistfs_bridge
+
+The Firestorm LSL Bridge
+
+The Firestorm client bridge is a scripted object that serves to enhance the user experience in ways that a viewer could not do otherwise.
+
+If you are logging in with Firestorm for the first time, the bridge will be created automatically, and placed in a special folder in your inventory, called #Firestorm. The bridge will be named something like #Firestorm LSL Bridge v2.25 (the last numbers are the current version).
+
+You do not need to log in to a parcel where you have build rights, in order for the bridge to be created. However, the parcel must be script enabled for you or the bridge script will not be able to initialize.
+
+If for any reason you need or wish to detach the bridge, you may do so; it will not reattach automatically. To get it back on, you may rewear it, or, using the top menu bar, go to Avatar → Avatar Health → Recreate LSL Bridge. This will “clean up” any old bridges and make a new one.
+
+Note: The bridge will not detach when using wear or Replace Outfit.
+
+The bridge uses HTTP to communicate, which is inherently more secure than listens.
+
+The bridge is created using an object from the SL standard library, which is part of your default inventory. For this reason, hiding the library is disabled.
+
+The bridge can be disabled and then detached if you have no interest in any of the functions it provides (see list just below). To do so, go to Preferences → Firestorm → Extras, and turn off Enable LSL-Client Bridge.
+
+Functions
+
+Currently, the Firestorm bridge supports the following functions:
+
+Flight Assist: The Firestorm bridge has a built-in flight assist. This may be enabled in Preferences → Firestorm -> Extras → Enable Bridge Flight Assist. Note that if you enable this, you should not wear any scripted flight assist; using both will cause them to conflict, with undesired results. The flight assist allows flight above 5,000 meters and provides a speed boost. The amount of boost can be selected in Preferences → Firestorm -> Extras.
+Script Count: If you right click you avatar, or any object, and select “Script Info” from the context menu, Firestorm will output a line of information similar to this:
+[17:16] Script info: '[avatar name]': [22/22] running scripts. 1408Kb consumed for 0.015702ms of cpu time.
+This indicates how many scripts the object contains, how much memory they are using, and the script time.
+Additional details will appear if you enable Preferences → Firestorm -> Build 2 → Enable extended script info details.
+Radar: Radar functions are assisted by the bridge, particularly when people are beyond your draw distance. Enable in Preferences → Chat -> Radar → Enhance radar with LSL-client bridge.
+Movelock: This function (in top menu, Avatar → Movement → Movelock) requires the bridge for it to function.
+Additional Movelock functions: Firestorm -> [[:fs_preferences_move_tab#movement|Move & View -> Movement]] Always re-lock position after region change, and Lock and unlock position after stopping or starting movement.
+AO Support for Objects: Allows collars or other scripted items to enable/disable the built-in animation overrider. This can be enabled/disabled in Preferences → Firestorm -> Avatar.
+
+Other features are planned, but not yet implemented.
+
+For known issues with the Firestorm bridge, and how to deal with them, please refer to this page.
+
+For transparency, the LSL Bridge source code can be found here.
+
+ fs_bridge.txt Last modified: 2024/08/12 07:44by miro.collas
+
+   
+
+Except where otherwise noted, content on this wiki is licensed under the following license:
+CC Attribution-Noncommercial-Share Alike 4.0 International
+
+    

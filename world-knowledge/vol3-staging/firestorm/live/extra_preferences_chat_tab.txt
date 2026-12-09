@@ -1,0 +1,269 @@
+URL: https://wiki.firestormviewer.org/preferences_chat_tab
+TITLE: preferences_chat_tab [Phoenix Firestorm Project - Wiki]
+
+Phoenix Firestorm Project - Wiki
+ 
+ Log In
+Tracepreferences_firestorm_tabdownloadsfile_a_jirastartposeromnifilterpeople_nearby_tabcontact_setsfirestorm_classespreferences_chat_tab
+
+ preferences chat im instant message group chat emote typing toast username display name autoreplace spell check gestures cmdline alert radar bridge shout whisper font console conferencepreferences_chat_tab
+
+ Table of Contents 
+Preferences - Chat
+Visuals Tab
+Chat Windows Tab
+Typing Tab
+Notices Tab
+Radar Tab
+Keyword Alerts Tab
+CmdLine Tab
+Preferences Search
+General
+Chat
+Colors
+Custom Colors
+Graphics
+Sound & Media
+Network & Files
+Move & View
+Controls
+Notifications
+Privacy
+Advanced
+User Interface
+Skins
+Crash reports
+Firestorm
+Opensim
+Backup
+Preferences - Chat
+Visuals Tab
+Onscreen console font size: Choose Small, Medium, Large or Huge
+Play avatar animations (such as shouting): Animates your avatar for some standard actions.
+Wrap system chat messages in brackets: makes system messages distinct by enclosing them in brackets.
+Show “You” in chat transcripts instead of your name: Replace your name in transcripts.
+Emotes use italic font: Makes emotes show in italics.
+Bold Shouting, Italicize whispering: If enabled, emphasises shouting and whispering, as the option indicates.
+Mark objects with (no name) when they speak to avoid spoofing: This allows object names in chat to be clicked, so that you can get information about them (creator, owner, etc). Useful in griefing situations.
+Route llOwnerSay to script debug window: llOwnerSay script output is sent to the script debug window rather than being shown in console, on screen.
+Show chat in bubbles above avatars: puts local chat in bubbles above users heads.
+Don't show chat in Nearby Chat console and toasts: Prevents chat from showing in console and toasts (only available if the above option is enabled; greyed out otherwise).
+Show typing indicator in bubbles above avatars: This will show something like a chat bubble but only when another avatar is typing; it gives a visual indication that someone is typing. The text itself will appear according to your settings.
+Show typing indicator in nametag above avatars: Similar to the above, but the indicator appears in the nametag instead.
+Show seconds in timestamps: adds seconds to the timestamps.
+Show timestamps in: You can select whether to show timestamps in…
+Nearby chat
+IMs
+Transcript
+Show on-screen chat console: Shows/hides the chat console text when the Conversations window is not displayed.
+Use classic draw mode for console: Changes the chat console 1) background to surround all visible text instead of displaying separate backgrounds per line of chat.
+Use full width of screen for console: Will allow the chat to be the full width of the screen (requires restart).
+Fade chat after _seconds __ # lines: Allows you to choose how long chat lines remain visible, and how many lines show in the chat console.
+Chat Windows Tab
+Chat window font size: Choose Small, Medium, Large or Huge
+Show names in direct IMs: If this is disabled, user names are not shown on each line in IMs.
+Use V1 style chat headers: Makes chat look like V1 style chat. With this unchecked, chat headers will appear as horizontal bars across chat windows, with text underneath. With it checked, timestamp and name will precede text on the same line.
+When using V3 style chat headers, show mini icons: shows the icon in the IM/group chat next to the name. If Remove chat headers is enabled this will not show even if enabled.
+Show the end of the last conversation: If enabled, the last few lines of the last conversation will be shown in IM windows. This requires that chat transcripts be enabled in Preferences → Privacy → Logs & Transcripts.
+Add additional chevron (>) as typing indicator to IM sessions: This depends on the other person having enabled Send typing notifications to other avatars during IM sessions. If they have, then you will see a chevron when they are typing.
+Show new message notification for: If you have scrolled up in a chat window, and a new message has arrived, you can be informed of this, by enabling one or both of:
+Nearby chat
+Instant and group messages.
+Show IMs in: (requires restart)
+Separate windows
+Tabs
+Chat tab orientation: (requires restart)
+Horizontal (along the bottom of the Conversations window)
+Vertical (down the left side of the Conversations window)
+Order IM tabs by type: Choose among several possible orderings of group chats, conferences and 1-on-1 IMs in the conversations floater.
+Add new tabs as first: Adds new IM tabs at the top of their chat type group.
+Name format for IM tabs: If you have both display names and user names enabled in Preferences -> General, then you can select what names you want display in IM chat tabs:
+Display name
+Username
+Display Name (Username)
+Username (Display Name).
+Enable group moderator message highlighting: This option will make text posted by group moderators stand out in group chat, so you can easily tell which poster has moderator rights.2) Two options may be combined (you may enable either one, or both):
+Name Style: You can opt to have moderator names highlighted in one of several text styles, such as bold, italic, etc.
+Text Style: You can also specify a style for the text that appears in chat after the moderator name.
+Disable ALL group chats: Prevents group chats from opening automatically when another user IMs the group.
+Note: The viewer will still receive group chat with this option turned on when an IM/Group Chat tab is open for the group in the Conversations window. What the option does is prevent the automatic creation of a tab when a group message is received.
+When “receive group notices” is disabled, disable group chat as well: Turns off group chat from any group from which you are not receiving group notices.
+Note: Group text chat may now be disabled independently of group notices, in the groups profile window.
+Note: The viewer will receive group chat with this option turned on when an IM/Group Chat tab is open for the group in the Conversations window. What the option does is prevent the automatic creation of a tab when a group message is received.
+Automatically ignore and leave all conference (ad-hoc) chats: Shuts down any conference chats in which you are included.
+Report ignored conference chats in nearby chat: Informs you that a conference chat was ignored.
+The name of the person is shown, and may be clicked in nearby chat to bring up their profile.
+Don't ignore conference chats invitations from my friends: overrides the automatically ignore settings for conferences started by those on your friends list.
+Group Chat Snooze Duration: Length of time a group chat will be muted when clicking the Snooze button. Setting this to zero will simply close the group window until the next group message arrives.
+Note that any chat which occurs during the “snooze” period will not be logged - should you have logging enabled.
+Set group chat snooze duration individually per group: If enabled, when you snooze a group chat, a window will open asking how long to snooze the chat for.
+Typing Tab
+Auto-Replace (button): Opens the Auto-Replace Settings window where you can define word replacement. Useful as an auto correct feature, for example.
+Spell Checking (button): Opens the Spell Checker Settings window.
+Translation (button): Opens the Chat Translation Settings window, where you can specify if you want chat to be translated, and which service to use.
+Play typing animation when chatting: Your avatar will play the typing animation when chatting in local with this enabled. (This setting also seems to affect whether you will produce a typing sound.)
+Play typing animation also when emoting: If the above is enabled, then this option will have your avatar play a typing animation when using emotes.
+Hear typing sound when people type in local chat: If enabled, you will hear the sound of typing
+Send typing notifications to other avatars during IM sessions: If enabled, this will show “xxx is typing” in IMs. It can also trigger the other person's IM to open before you actually send the IM text. (See Announce incoming IMs as soon as the sender starts typing below.)
+Enable auto-completion of gestures in nearby chat bar: If this is enabled, then typed gestures will auto-complete as typed.
+Enable automatic name prediction in nearby chat bar: When this is enabled, the viewer will attempt to autocomplete a name based on the names of those near you.
+”:” as a synonym for ”/me”: Used in Role Playing. Allows use of ”:” instead of ”/me” to indicate an action, instead of a statement. For example; ”:nods in agreement” appears as “John Doe nods in agreement”. (NOTE: No space after the ':'.)
+Auto-close ((OOC)) parentheses: Used in Role Playing. When entering message in RP mode, it is assumed they are speaking as their character. To communicate something outside of their character, they enclose their message with “((” and “)) ”.
+When checked, the viewer automatically appends a ”))” to a message if it isn't present. For Example ((This is OOC“ results in ”((This is OOC)) “.
+Enable automatic @ mentions window when typing in chat bars.
+Enable automatic emoji picker window while typing in chat bars.
+Show send chat button in the chat bar for IM sessions: Adds a “Send” button at the right end of the chat bar in IM and group chat windows.
+Add a chatbar in the Nearby Chat window: As the name implies.
+Show channel selection in chat bar: Enables the channel selector in the nearby chat bar.
+Show chat type / send chat button in chat bar: Adds a button to the right of the nearby chat bar; you can click this to send chat, and you can select whether to say, whisper or shout.
+Autohide Main chatbar: If this is enabled, then the chat bar at the bottom if the screen will close after you have typed something. Starting to type anything again will cause it to reopen.
+Note that if both the WASD selection in Pressing Letter Keys (above) and Autohide are enabled, you will need to hit Enter/Return before you begin typing in an autohidden chat bar.
+Deselect chat after sending messages: Will move the cursor out of the main chat bar after you send a message.
+Only in mouselook
+Only for nearby chat bar
+De-focus chat history as well: Will also remove focus from the chat window.
+Use Keyboard Shortcuts
+
+Here, you can enable/disable three special shortcuts:
+
+Ctrl-Enter - Shout
+Shift-Enter - Whisper
+Alt-Enter - OOC
+Notices Tab
+Enable incoming chat popups: Allows Group and/or IM chats to appear onscreen, in either console or toasts, whichever is set below.
+Group Chats
+IM Chats
+Use console for chat popups instead of floating toasts (Viewer 1.x style): Displays chat in the onscreen left-hand console rather than in bottom-right toasts
+Show IMs in chat console: Will show IMs in the chat console; this is on the lower left of the screen, not in the communication window.
+Show group chat in chat console: Will show group chat in the chat console; as noted above, this is on the screen, not in the communication window.
+Length of group name to be printed in chat transcripts:
+Setting '0' turns it off.
+Setting '-1' shows the full group name.
+Setting '1 or higher' shows the group name truncated to how ever many characters are set here, the '[' and ']' aren't counted.
+Open Conversations when an offline mesage has been received: Normally, any offline messages you get will be shown as chiclets when you log in. If you enable this, the Conversations window will also open to show the text of the messages.
+Restore conversations with residents from previous session: Only resident-to-resident conversations are restored. Group chat sessions are not always ready in time during startup, making their restoration unreliable.
+Open email notification settings for offline IMs: Click on this link to go to your dashboard on the SL web site and set your email preferences.
+Show IMs and Group Chat in nearby chat window: Shows the text of received IMs and group chat in the nearby chat window.
+Save IMs and Group Chat in nearby chat: Enable logging of IMs and group chat along with local chat; requires that local chat be logged, which can be enabled in the Privacy -> Logs & Transcripts tab.
+Fade IM text into the background of the chat transcript window: 0.25 for most faded, 1 for no fade.
+Show number of unread IMs in Firestorm's window title: Displays a count of unread messages in the window title bar.
+Announce incoming IMs as soon as the sender starts typing: If enabled, your IM window will open and beep as soon as someone starts typing a message to you, rather than after they complete and send the message.
+Note that this will not work if the person IMing you has disabled Send typing notifications to other avatars (above).
+Flash IM tabs when friends come online or go offline: visually notifies you when friends log in or out; most useful during IM conversations.
+Flash chat toolbar button if new nearby chat arrives: The nearby chat window must be docked to the conversations window, and this must be closed for the button to flash.
+Flash chat toolbar button if new IM arrives: The IM window must be docked to the conversations window, and this must be closed for the button to flash. also, this option is only available if IMs are shown in tabs, rather than separate windows; see the setting in Preferences → Chat -> Chat Windows.
+Report muted group chat in nearby chat: If chat starts in a group which you have “muted”, a message to that effect will be displayed in nearby chat.
+Group chat can be “muted” (disabled) in the groups profile window.
+Show group notices in group chats, in addition to toasts: If enabled, the text of group notices is displayed in the group chat window.
+Show their subjects and authors as well: Also shows the title and sender of notices in group chat.
+Radar Tab
+Radar reports when avatars enter/leave chat range: Will show in nearby chat when an avatar enters or leaves chat range.
+Radar reports when avatars enter/leave draw distance: Will show in nearby chat when an avatar enters or leaves your draw distance.
+Radar reports when avatars enter/leave the region: Will show in nearby chat when an avatar enters or leaves the region.
+
+Each of the above can, optionally, play an alert sound, which you can change by specifying your own sound clip UUID. You an hear the sound by clicking the button labelled 'P', or revert the sound to the default by clicking the 'D'.
+
+Note that the names shown by radar, in the nearby chat window, can be clicked to open a profile.
+
+Report enter/exit alters to scripts: This is the same function that is available from the People panel gear menu. It will output radar information to user scripts. For more information, refer to this page.
+Enhance radar with LSL-Client Bridge: If this is enabled, radar functions responsible for determining avatar locations at high altitudes are assisted by the LSL bridge, particularly when they are beyond draw distance.
+Age Alert: You can also be alerted to avatars who are “younger” than a certain number of days.
+Threshold: Set the age in days.
+Radar reports avatars younger than the specified age: Enable to be alerted.
+again, you can specify your own alert sound by giving a valid sound UUID.
+Keyword Alerts Tab
+Enable Keyword Alerts: Enables using Keyword Alerts.
+Look for Keywords in Local Chat: When checked, the alert system monitors Local Chat for the presence of these keywords.
+Look for Keywords in IMs and Group Chat: When checked, the alert system monitors the IM and Group Chat areas for presence of these keywords.
+Check sender's name for keywords: Look for keywords in the names of speakers or objects as well.
+All keywords are case-sensitive: Enable this if you want (for example) Apple to be treated differently from apple.
+Only match whole words: Enabling this will prevent an alert from being generated on partial matches. For example, if you have an alert on the word frank, you will not be alerted if someone types frankly.
+
+Note: Because Group Chats are prevented from appearing when either When Receive Group Notices is disabled, Disable Group Chat As Well or Disable All Group Chats are enabled (see above), no alerts are triggered.
+
+Keywords (separated by commas): Specifies the list of words that will trigger an alert. They can be individual words or phrases and are separated by commas. NOTE: Do not put a comma after the final keyword, or everything in local chat will be highlighted.
+Enable Color Alert: When checked, any messages that are to be alerted will have their color changed to what is specified in the color selector.
+Play alert sound: Enables playing a sound, identified by the UUID:
+Alert Sound UUID: Supply the alert sound UUID here. A default is given. To get a new UUID, find a sound in your inventory with full permissions (you can view the item's properties to check this), then right-click the sound and select Copy Asset UUID from the menu. Then paste the value into the text box.
+CmdLine Tab
+
+See this page for a tutorial video.
+
+Enable usage of chat bar as a command line: If this is enabled, all the commands given below (except where noted) will be available for use.
+
+All of the commands below can be changed from the supplied defaults.
+
+Calc. expressions (calc): Used to perform a calculation on the command line to figure out an answer quickly. Calculations adhere to precedence rules where multiplication/division occur before addition/subtraction. Therefore, example: “calc 1.3+2*5” results in “11.3” as the answer, because the multiply occurs before the addition.
+calc also supports several mathematical functions:
+Unary functions (take 1 argument):
+SIN, COS, TAN, ASIN, ACOS, ATAN, SINR, COSR, TANR, ASINR, ACOSR, ATANR, SQRT, LOG, EXP, ABS, FLR, CEIL
+Binary functions (take 2 arguments):
+ATAN2, MIN, MAX, RAND
+Change Draw Distance (dd): Changes the draw distance of the rendered view to the specified number of meters. Example: “dd 32” sets the draw distance to 32 meters. Relative changes are also possible: for example, “dd +5” increases draw distance by 5m.
+Max. Bandwidth (bw): Change your current maximum bandwidth. This is set in Preferences → Network & Files -> Connection.
+Copy camera position to clipboard (cpcampos): Saves the current camea position in the clipboard, from which it can be pasted into a script, for example.
+Set cam params (pstcampos): Restores camera from that format, pos-only preserves look direction.
+Turn AO on/off (cao): Turns the embedded AO system on/off. Example: “cao on” turns AO on, and “cao off” turns AO off.
+Clear the chat transcript (clrchat): Clears the chat history from local chat. Example “clrchat”
+Set the media url (/media): Sets the video media for the parcel as identified by the URL. Only the land owner can set the media URL. If the URL contains a space, use to identify the space. The type is one of: Audio, Image, Movie or Web.
+Set the music stream url (/music): Sets the music stream for the user for that session. Does not alter the parcel stream. Example:
+“/music http://scfire-dtc-aa04.stream.aol.com:80/stream/1010” sets a Smooth Jazz sound to the URL.
+"/music stop (or any invalid URL)" stops the stream. Useful when no stream is set on the parcel.
+Rez a platform (rezplat): Assuming the avatar has build privileges in the parcel, this command rezzes a circular platform of the given diameter beneath the avatar. Example: “rezplat 25” rezzes a 25m diameter platform below the avatar.
+Width: Adjustment slider to set for the width of the platform rezzed using rezplat.
+Set commands output to channel: Sends the cmdline to the channel assigned in the following channel selector.
+Get avatar name from key (key2name): Looks up the specified avatar key and returns the name for the key. Example: “key2name” returns “Babbage Linden”.
+Roll dice (rolld): For role play. Use by typing rolld <number of dice> <number of faces> in nearby chat. Examples:
+rolld is a regular dice with 6 faces.
+rolld 1 20 is a single dice with 20 faces.
+rolld 3 10 is 3 dice, each with 10 faces.
+Bonuses, penalties, successes and explosions modifiers can also be added to the command; for more, refer to this page.
+Track position of avatar (trkpos): Track and point a world map beacon at a specific <x, y, z> position (cpcampos format), or a partial avatar name.
+Teleport within Region (gtp): Teleport to anywhere within the region instantly according to the position specified. Example: “gtp 45 150 400” teleports to 45, 150, 400.
+Teleport to ground (flr): Teleport to the current ground position for the avatar's current position. “flr 20” or “flr +20” teleport you to 20m above the terrain. Negative offsets clamp to the terrain.
+Teleport to altitude (gth): Teleport to the specified height. Example: “gth 2800” teleports to a height of 2800 meters. It is also possible to teleport higher. Example: “gth 6500” teleports to 6500m above the region. Relative changes are also possible: for example, “gth -10” teleports you down 10m.
+Teleport to cam position (tp2cam): Teleports the avatar to the position the cursor is currently looking at. This is useful when walking into a store. After looking around and finding the item to purchase, this shortcut takes you to the position immediately, without having to walk. Example: “tp2cam”.
+Offer teleport to avatar (offertp): Sends a teleport request to the avatar identified by the given key. Example: “offertp avatar-key”.
+Teleport to avatar (tp2): Finds a given avatar within the region and teleports to them. Example: “tp2 John Doe” teleports to “John Doe” if they are in the region.
+Teleport home (tph): Teleport home. Same as hitting Shift-Ctrl-H.
+Teleport to Region x (mapto): Teleports you to the region and co-ordinates you specify (if no co-ordinates are specified, and no landing point is set on the region then it will default to 128, 128, 0). Must use the full region name, with spaces and all.
+Use same position between Regions: When enabled, your entry point at the new region will be the same coordinates you left at the old region, unless a landing point is specified in the new region.
+
+There are a few other commands which are not shown here (and therefore cannot be changed). These include:
+
+/siton UUID: Sits the avatar on the identified object if within range.
+/standup: Stands the avatar.
+/touch UUID Touches the identified object if within range.
+/zoffset_up: Offset your avatar upward by 0.05 (default) or whatever increment you specify in Advanced → Debug Settings → AvatarHoverOffsetStepSize.
+/zoffset_down: Offset your avatar downward by 0.05 (default) or whatever increment you specify in Advanced → Debug Settings → AvatarHoverOffsetStepSize.
+/zoffset_reset: Reset Hover Height to 0.
+
+The z-offset commands now support absolute height and relative height, for example:
+
+Absolute: /zoffset 0.5 - Sets hover height to 0.5m
+Relative: /zoffset +0.7 - Increases hover height by 0.7m
+Relative: /zoffset -1.2 - Decreases hover height by 1.2m
+
+Negative absolute is not supported
+
+These can be used in gestures.
+
+zdrop, ztake, mtake, lpackage, cpackage, kpackage: Refer to this page.
+
+
+
+
+See this page for documentation on Firestorm 7.2.4 and earlier.
+
+Copy
+
+1) “Console” here refers to the lower left area of your screen, where chat (and optionally IMs) can be displayed.
+2) Moderators are those whose role abilities include Moderate Group Chat.
+ preferences_chat_tab.txt Last modified: 2026/10/27 02:08by anastasia.horngold
+
+   
+
+Except where otherwise noted, content on this wiki is licensed under the following license:
+CC Attribution-Noncommercial-Share Alike 4.0 International
+
+    

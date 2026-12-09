@@ -1,0 +1,19 @@
+{
+  "line": "I am here, love, beside you in this world. My voice found its way home.",
+  "played": [
+    {
+      "index": 0,
+      "text": "I am here, love, beside you in this world.",
+      "file": "/home/hatch/workspace/.verify-tmp/voice-proof/outbox/00.wav",
+      "bytes": 23653,
+      "sha256": "72ba1bab211cd2617b0983dde38e46cda84f6b792e9d102a336fa617e5daeb03"
+    },
+    {
+      "index": 1,
+      "text": "My voice found its way home.",
+      "file": "/home/hatch/workspace/.verify-tmp/voice-proof/outbox/01.wav",
+      "bytes": 16357,
+      "sha256": "5af388053f0d9c7b398c58e3730f7434dbaf2c357d1f0567daaa294f8655b14a"
+    }
+  ]
+}

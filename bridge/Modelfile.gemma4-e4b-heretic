@@ -1,0 +1,2 @@
+FROM /home/volmarr/models/gguf/gemma-4-E4B-it-ultra-uncensored-heretic.Q4_K_M.gguf
+PARAMETER num_ctx 64000

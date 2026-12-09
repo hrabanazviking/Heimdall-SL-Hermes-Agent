@@ -1,0 +1,520 @@
+URL: https://www.firestormviewer.org/
+TITLE: Firestorm Viewer - The Phoenix Firestorm Project Inc. - Firestorm is to Virtual Worlds what Firefox and Google Chrome are to the Internet. We develop and distribute an open source viewer for accessing Virtual Worlds.
+
+Skip to content
+menu
+
+Firestorm is to Virtual Worlds what Firefox and Google Chrome are to the Internet. We develop and distribute an open source viewer for accessing Virtual Worlds.
+
+NOVEMBER 24, 2026
+VIEWER INFORMATION
+chat_bubble
+1 COMMENT
+Firestorm 7.4.0 Preview is out
+Firestorm 7.4.0 Beta is out
+
+Our latest beta, 7.4.0.83274, brings Firestorm up to date with Linden Lab’s 26.5 viewer. See their community post for all the details.
+
+Headline features – game pad support, cross-device chat history.
+
+Drive, sail, ride or fly, or even just walk, if you prefer a gamepad, you can now set up separate controls for walking, mouselook and flycam under Preferences → Game Controls.
+
+If you use Second Life Mobile, you can now start a one-to-one IM on your phone and pick it up in Firestorm. With transcripts enabled, your recent messages appear alongside the conversation you’ve already saved on your computer.
+
+A host of other fixes and improvements from the Firestorm team.
+
+Fancy giving it a spin? Visit our Early Access Beta Downloads page. As with all our betas, this will install alongside your release viewer so that you can swap back and forth.
+
+Thank you for testing,
+Beq <3
+
+Beq Janus
+
+CONTRIBUTOR
+
+READ MORE
+arrow_forward
+OCTOBER 26, 2026
+VIEWER RELEASES
+chat_bubble
+85 COMMENTS
+Firestorm 7.2.5 Release
+Firestorm 7.2.5.81788 – Up close and personal
+
+We’re happy to unleash Firestorm 7.2.5, which focuses on personalising your experience.
+
+As usual, Firestorm 7.2.5 brings together the latest developments from Linden Lab with a substantial collection of new features, improvements and fixes from the Firestorm development team and our wider open-source community.
+
+This release adds features that give you more control over your Second Life experience, make everyday tasks easier, and improve the viewer’s performance, security, and reliability.
+
+I’m really, really going to try to keep this shorter. The full release notes would be about 48 A4 pages long if you printed them! Whirly Fizzle meticulously compiled them, with help from her local wine merchant, and you can find them on the release notes wiki page.
+
+For a more complete breakdown of features than you’ll find in this blog, head over to Inara’s Firestorm 7.2.5 review
+
+Building on Linden Lab’s Latest Improvements.
+
+This release incorporates Linden Lab’s 26.2 and 26.3 viewer updates. What does that really mean, though?
+
+Linden Lab’s 26.2 update was known as “Flat UI”. They set about modernising the interface, tweaking things like font rendering to support their new “Flat UI” and the “Inter” font family. By default, we haven’t applied the Flat UI to our existing skins, but you can see it in all its glory with the new “AnsaStorm Modern” skin, which has a cleaner, flatter visual style. All your existing skins remain, and we’ve tweaked and tuned them to work with the new Inter font as default. If the AnsaStorm Modern changes are popular, let us know, and we may consider a Firestorm Modern to sit alongside the older default skins.
+
+In the same update, Linden Lab also introduced voice moderation tools for landowners and estate managers, Windows 11 Voice Clarity updates, and refinements to inventory and appearance tools.
+
+No upstream update would be complete without performance and reliability changes, with WebRTC getting a lot of bugs squashed.
+
+More ways to make Firestorm your own.
+
+Some of the biggest changes this time out come from our team and dev friends.
+
+The Firestorm Animation Overrider has received a major overhaul. The new multi-layer animation system lets independent animation tracks run simultaneously, giving more flexibility for complex avatars, including those with animated Bento ears, tails, and other attachments. Managing AO sets is also becoming easier and more intuitive.
+
+Custom inventory tabs are another particularly welcome addition. You can now create persistent inventory views, complete with saved searches and filters, making it much easier to organise and revisit what matters to you.
+
+We want to give particular credit here to Kitty Barnett of the Catznip Viewer, who originated and implemented this concept in Catznip. Our own PanteraPolnocy has brought an implementation inspired by Kitty’s work to Firestorm, building on that excellent foundation. It’s a great example of how ideas and innovation are shared across the open-source viewer community.
+
+Omnifilter has also expanded substantially, adding support for multiple saved rule sets, easier access from the viewer’s status bar, and the ability to share configurations with others. Improvements to dialogue handling and automatic responses make it an even more useful tool for those who want greater control over their interactions.
+
+Elsewhere, we’ve continued refining the tools people use every day. Inventory and outfit management are more convenient, Contact Sets and group tools have gained additional options, and creators benefit from improvements to building, editing and navigation. New colour and scaling options for some controls are particularly helpful for accessibility.
+
+Dozens of smaller refinements appear throughout the viewer, many coming directly from user requests and feedback.
+
+Firestorm Around the World — Thank You to Our Translators
+
+An important part of this (and every) release, and one that doesn’t always get the recognition it deserves, is the work of our translation and localisation contributors.
+
+People around the world use Firestorm, and making it accessible in their own languages requires remarkable attention to detail. It is not simply a matter of translating words: interface changes, new features, and language differences all require careful maintenance.
+
+This release introduces Brazilian Portuguese thanks to Vedned Grau (aka Profeta), who not only implemented the initial language files but also continues to provide translation updates, consistency, and clarity tweaks, focusing on localisation issues.
+
+We’re also grateful to Laurent Bechir for French, 小滢 Zi Ying for Chinese, and Logue Takacs for Japanese translation updates, and of course, Ansariel Hiller for German language translation, as well as handling missing translations and layout adjustments. She’s also our lead dev, of course!
+
+Finally, Pantera Pólnocy, on top of her wide-ranging work on a variety of features in this release, is also responsible for the Polish translation, as well as coordinating and merging the translator team’s contributions, proofreading, corrections, and ongoing maintenance.
+
+
+The Work You Don’t Always See
+
+Not every improvement comes with a shiny new button.
+
+Much of this release focused on addressing crashes, improving reliability, keeping Firestorm up to date with evolving operating systems and supporting technologies.
+
+We’ve updated the embedded Chromium browser components, incorporating important security fixes and improved media support on Linux.
+
+We’ve also introduced link-time optimisation into our builds, which we hope will improve performance, alongside further work on rendering efficiency, memory management, and crash diagnostics.
+
+Our developers have addressed numerous issues affecting voice, audio devices, inventory, the user interface and platform-specific behaviour across Windows, macOS and Linux. OpenSim users also benefit from fixes and compatibility improvements.
+
+Some of this work is immediately noticeable; much of it is the kind of maintenance you only appreciate when something that used to go wrong no longer does.
+
+Bugsplats are those little popups we hope you never have to see, but are grateful for when you send them in. They let us build a profile of the serious bugs (crashes) that affect you. Hecklezz has taken up the flyswatter and has been squashing as many of those bugs as we can reasonably identify.
+
+With every new feature, change, setting, and option comes documentation. A small, hardworking subset of our support team maintains the Firestorm Wiki to keep it the best, most up-to-date documentation we have.
+
+Support and old versions.
+
+We are sticking to the “new normal” (that’s not very new now). Our strategy remains the same: you decide when to upgrade. If you love your current Firestorm, we won’t force you to upgrade.
+
+However, we will not provide support for older versions beyond normal usability questions. We can’t help you with in-depth questions about features that may have changed significantly since you last updated. So while we don’t block older versions, our support team can only offer limited advice for older releases. If something breaks on an older viewer, we’ll always advise updating.
+
+Active discouragement of 6.6.14 and 7.1.9.
+
+As with previous releases, we will actively refuse support for the oldest versions of the two current viewer “generations”, 6.6.14 and 7.1.9. If you insist on keeping these viewers, this is your choice, but you are on your own. They are demonstrably less stable than other versions; so while we will respect your freedom to choose, we will not provide support, and we may choose to remove support access from users who continue to make demands and don’t accept our position on this matter.
+
+Thank you, a Community Effort
+
+Firestorm has always been the product of a much broader community than just the people writing code.
+
+This release reflects contributions from Linden Lab, fellow third-party viewer projects, independent open-source contributors, our translators, testers, support volunteers and, of course, the residents who take the time to report problems and suggest improvements.
+
+From major new features to the smallest quality-of-life fix, every contribution helps make Firestorm better.
+
+Thank you to everyone who has helped bring this release together.
+
+ 
+
+Beq Janus
+
+CONTRIBUTOR
+
+READ MORE
+arrow_forward
+SEPTEMBER 5, 2026
+PARTIES AND EVENTS
+chat_bubble
+23 COMMENTS
+Firestorm’s Sweet 16 Anniversary
+FIRESTORM TURNS 16 ON SEPT 3RD – BIG PARTY ON SEPT 12!
+
+Firestorm is turning 16 this week! Our actual birthday was on September 3, but we want to celebrate BIG TIME, and we want you to join us. That is why we are moving our party to the weekend… Saturday September 12. Yes, we will have a party. And yes, there will be gifts – four really nice ones. There will also be some amazing entertainment. There is only one more thing we need – you! Please join us.
+
+OVERVIEW:
+Performances:
+
+12:00 PM – 1:00 PM SLT – Maximillion Kleene (Live Singer)
+1:00 PM – 2:00 PM SLT – Tally Mercury (Live Singer)
+2:00 PM – 3:00 PM SLT – Our very own DJ Trick
+
+GIFTS from:
+
+Bazar, Botanical, KittyCats and Wild Kajaera!
+
+Date/Time/Location:
+
+Event Start: Saturday Sept 12 from 12:00 PM SLT until 3 PM SLT for the performances. The Gifts will remain available until the end of September.
+
+SLurls: LOAD BALANCING!
+If your first initial starts with… click a corresponding SLurl:
+A – J:
+https://maps.secondlife.com/secondlife/Firestorm%20Ghost%20Town/14/240/3903
+K – R:
+https://maps.secondlife.com/secondlife/Firestorm%20Aerodrome/240/17/3902
+S – Z:
+https://maps.secondlife.com/secondlife/Firestorm%20Dow%20Forest/238/238/3902
+THE GIFTS:
+Available at the party and for a limited period after. (Note: these gifts are not available before the party)
+
+Bazar:
+
+Bazar is celebratng Firestorm’s Anniversary with the Phoebe bed set. This set is a bohemian inspired bedroom set which includes a bed, night stand and a table lamp. It has legacy and PBR textures applied. The bed features high quality singles and couples animations.
+
+~BAZAR~ is a home and furniture store founded in 2011 by Ria Bazar. It features a wide variety of high end home and garden products in various styles ranging from modern contemporary to beachy and bohemian. Bazar offers optimized, low land impact products in variety of styles. Animations include Adult, PG and Bento. Visit: Riverston Bay.
+
+Botanical:
+
+Your gift is a charming set of rustic birdhouses mounted on a weathered wooden post, designed to add a cozy touch to gardens and outdoor landscapes. Their simple, handcrafted look makes them a lovely decorative accent for any setting.
+
+Botanical has been around since 2007, and has created high-quality products that help bring Second Life’s outdoor spaces to life. Botanical offers a diverse collection of products designed to work together in creating beautiful, immersive environments — from trees and gardens to lighting, natural features, hardscape, seasonal décor, environmental sound systems, and more. Visit: Straylight.
+
+KittyCats:
+
+KittyCatS! Celebrates Firestorm’s Sweet 16 with a new Collectible Kitty Gift! It’s completely free and doesn’t need to be fed. It comes with a huge amount of animations, interactions and poses for you to enjoy! You will also receive a complimentary Cat Bed and an optional coupon which you can use to get a pair of regular starter kitties…
+
+In the KittyCatS! store you will find loads of clothes to dress up your new Kitty, as well as a broader range of companion cats, other accessories and interactive items. Surrounding our store we have a whole landscaped region littered with cats (not cat litter) for you to explore as well…
+
+Feel welcome at any time! Visit: KittyCatS.
+Need support? Join the KittyCats Addicts Group in Second Life or visit our website: https://kittycats.ws
+
+Wild Kajaera:
+
+Wild Kajaera celebrates Firestorm’s Sweet 16 with a fiery pawed cougar. Give your WK Cougar a fierce new look with the Firestorm Fur and Blaze Eyes. Firestorm adds dramatic flame-like markings that appear to burn across the cougar’s paws, while the glowing red Blaze Eyes bring an intense, untamed presence to its expression. If you visit the main-store, you can convert your WK Cougar to become a breedable and unleash its inner fire—one Firestorm conversion per avatar.
+
+Wild Kajaera makes highly interactive, artificially intelligent animals that do not require food. This is a “forever” non-breedable pet that you don’t have to spend a single Linden on. However, if you wish to breed your pet, you can purchase a Wild Thing Kit at the WK’s inworld store. Find out more about WK and their complete line of wild animals on the official WK blog or check out their Marketplace store.
+
+THE PERFORMANCES!
+12:00 PM – 1:00 PM SLT: Maximillion Kleene
+
+Max is one of SL’s most established solo acoustic artists and most versatile. Max brings high energy and a vast repertoire of quirky, classic, and current covers to Second Life. Max’s dynamic musical range and smooth groove provide listeners with an hour of energetic interaction and memorable music. Join us for a great live show.
+
+Maximillion Kleene’s Fan Group is Rhythm Collective.
+
+1:00 PM – 2:00 PM SLT: Tally Mercury
+Tally Mercury
+
+Tally Mercury is an Indie ambient pop artist. He’s also known as a singer/songwriter performing acoustic shows in SL since 2011. He has a 20+ year history as a performer meandering through the UK and abroad. Tally is a storyteller with a sound that is both soothing and powerful. He does a wide range of songs that span genre and time. Some of his choices are recognizable and some will be songs you’ve not heard before, but all are guaranteed to be memorable. Tally has a distinct style that keeps bringing people back.
+
+Tally performs in SL and also in RL in the UK.
+https://www.facebook.com/TallyMercury and https://www.facebook.com/syhrofficial.
+
+2:00 PM – 3:00 PM SLT: DJ Trick
+
+The DJ Trick Show is the longest running regularly scheduled event in Second Life, spinning Alternate Fridays from 1 to 3 pm SL from the Firestorm Major Events area. DJ Trick spins his Ultimate Mix of Hit Indie Music from International Recording Artists spanning all genres of Rock and Roll. You never know who may show up or what might happen, but every time is a wild ride.
+
+He is also the program director for Hot Wax Radio, https://HotWaxRadio.com.
+
+A HUGE SHOUTOUT to all four vendors who are so very generously offering these free gifts! Folks … it takes time, effort and money for these vendors to make this stuff for you, so please consider clicking their links and visiting their shops! Thank you to Bazar, Botanical, KittyCats and Wild Kajaera.
+
+In addition, the team would like to issue a big THANK YOU to all of our users! These events are a tribute to you, because without you we would not exist. You keep us motivated with your kind words and encouragement! Can you believe we have been doing this for SIXTEEN YEARS now?? It’s amazing! And will will always keep striving to do right by you.
+
+Hope to see you at the party!
+
+The Firestorm Team
+
+Beq Janus
+
+CONTRIBUTOR
+
+READ MORE
+arrow_forward
+1
+2
+3
+…
+95
+NEXT
+arrow_forward
+CURRENT VERSIONS
+
+Release: 7.2.5 (81788)
+
+Preview: 7.4.0 (83274)
+
+Nightly: 7.4.0 (83361)
+
+DISPLAY SETTINGS
+Dark Mode
+High Contrast
+Larger Fonts
+JOIN SECOND LIFE!
+person_add
+
+Create your identity in the most expansive virtual universe.
+
+GET STARTED
+SOCIAL MEDIA
+image
+play_circle
+chat
+rss_feed
+link
+RECENT POSTS
+
+Firestorm 7.4.0 Preview is out
+
+NOVEMBER 24, 2026
+
+Firestorm 7.2.5 Release
+
+OCTOBER 26, 2026
+
+Firestorm's Sweet 16 Anniversary
+
+SEPTEMBER 5, 2026
+
+Linux build environment update
+
+JULY 5, 2026
+
+Firestorm 7.2.4 Release
+
+JUNE 1, 2026
+CATEGORIES
+COMMUNITY GATEWAY
+37
+PARTIES AND EVENTS
+110
+TOOLS AND TECHNOLOGY
+91
+VIEWER INFORMATION
+13
+VIEWER RELEASES
+117
+ARCHIVES
+Select Month
+November 2026  (1)
+October 2026  (1)
+September 2026  (1)
+July 2026  (1)
+June 2026  (1)
+March 2026  (1)
+February 2026  (2)
+December 2025  (3)
+November 2025  (1)
+October 2025  (2)
+September 2025  (1)
+August 2025  (2)
+June 2025  (2)
+May 2025  (2)
+March 2025  (1)
+December 2024  (1)
+October 2024  (4)
+September 2024  (1)
+August 2024  (2)
+June 2024  (1)
+May 2024  (1)
+December 2023  (3)
+November 2023  (1)
+October 2023  (2)
+August 2023  (3)
+July 2023  (1)
+June 2023  (1)
+January 2023  (1)
+September 2022  (1)
+August 2022  (1)
+July 2022  (1)
+May 2022  (1)
+March 2022  (1)
+October 2021  (1)
+September 2021  (2)
+July 2021  (1)
+June 2021  (1)
+March 2021  (1)
+December 2020  (2)
+October 2020  (1)
+September 2020  (1)
+July 2020  (1)
+May 2020  (2)
+March 2020  (2)
+October 2019  (1)
+September 2019  (3)
+July 2019  (1)
+February 2019  (1)
+December 2018  (3)
+November 2018  (2)
+September 2018  (2)
+August 2018  (1)
+July 2018  (1)
+April 2018  (1)
+January 2018  (2)
+December 2017  (1)
+October 2017  (2)
+September 2017  (1)
+June 2017  (1)
+May 2017  (1)
+April 2017  (1)
+March 2017  (2)
+February 2017  (1)
+January 2017  (1)
+December 2016  (2)
+September 2016  (1)
+August 2016  (2)
+July 2016  (1)
+June 2016  (1)
+April 2016  (1)
+March 2016  (3)
+January 2016  (5)
+December 2015  (7)
+November 2015  (3)
+October 2015  (2)
+September 2015  (2)
+August 2015  (2)
+July 2015  (2)
+June 2015  (1)
+May 2015  (1)
+April 2015  (4)
+March 2015  (7)
+February 2015  (7)
+January 2015  (1)
+December 2014  (3)
+November 2014  (1)
+October 2014  (1)
+September 2014  (1)
+August 2014  (2)
+July 2014  (2)
+June 2014  (3)
+May 2014  (2)
+April 2014  (3)
+March 2014  (3)
+February 2014  (1)
+January 2014  (1)
+December 2013  (2)
+November 2013  (1)
+October 2013  (4)
+September 2013  (2)
+August 2013  (3)
+July 2013  (2)
+June 2013  (1)
+May 2013  (5)
+April 2013  (4)
+March 2013  (3)
+February 2013  (2)
+January 2013  (1)
+December 2012  (5)
+November 2012  (1)
+October 2012  (1)
+September 2012  (1)
+August 2012  (5)
+July 2012  (4)
+June 2012  (1)
+May 2012  (1)
+April 2012  (2)
+March 2012  (4)
+February 2012  (4)
+January 2012  (2)
+December 2011  (7)
+November 2011  (1)
+October 2011  (3)
+September 2011  (5)
+August 2011  (1)
+July 2011  (3)
+June 2011  (3)
+May 2011  (1)
+April 2011  (3)
+March 2011  (3)
+February 2011  (2)
+January 2011  (3)
+December 2010  (6)
+November 2010  (6)
+October 2010  (6)
+SL SHARING PAGES
+
+Share these pages with people you want to invite to Second Life!
+
+ROLEPLAY PAGE
+DECORATING PAGE
+SOCIALIZING PAGE
+EXPLORING PAGE
+CREATING PAGE
+MUSIC PAGE
+STAFF BLOGS
+
+The views expressed in these blogs belong to the authors and are not necessarily those of the Phoenix Firestorm Project, Inc.
+
+BEQ'S OTHER BLOG - BEQ JANUS
+ED MERRYMAN'S RANTS - ED MERRYMAN
+LETTE'S TRIVIA AND TRIVIAL STUFF - LETTE PONNIER
+RUSSIAN FIRESTORM - PROGRAMMTEST
+THE TIGRESS'S SECOND DEN - TONYA SOUTHER
+CANARY BECK'S BLOG
+BLOG ROLL
+ALEXHAYDEN JUNIBALYA
+ANDROMEDA MEDIA GROUP (WILL BURNS)
+AVRIL KORMAN (DGD)
+BECCAPET
+BIRDLAND JAZZ CLUB
+BOTGIRL QUESTI
+CALAS GALADHON
+CHESTNUT RAU
+CHEYENNE PALISADES
+CIARAN LAVAL
+CRAP MARINER
+DANIEL VOYAGER
+DARRIUS GOTHLY
+ELY HYNES
+GRACE MCDUNNOUGH
+GWYNETH LLEWELYN
+GYPSY QUIXOTE
+HONOUR MCMILLAN
+HYPERGRID BUSINESS
+INARA PEY
+LALO TELLING
+LEA
+LELANI CARVER
+MARIIS' EXPLORATIONS
+MAXWELL GRAF
+MISSY RESTLESS
+MIYO DARCY
+NALATES URRIAH
+PAPERWORK SHOWS (WILLIAM WEAVER)
+RENA SAKAI ON FLICKR
+ROBIN SOJOURNER
+SEANCHAI LIBRARY (SL)
+SHUG MAITLAND
+SL UNIVERSE
+SPIKEHEEL STARR
+STORYFESTS SL
+TATERU NINO
+TATIANA DOKUCHIC
+TYCHE SHEPHERD'S GRID SURVEY
+WHISKEY MONDAY
+YORDIE SANDS
+ZIKI QUESTI
+DEVELOPMENT
+Wiki - knowledge base
+JIRA - bug reporting
+GitHub code repository
+Nightly Builds
+INFORMATION
+About Firestorm
+Privacy Policy
+Create Second Life account
+Second Life ToS
+CONTACT
+Contact page
+Support team
+Viewer developers
+Inworld group
+
+COPYRIGHT © 2026, FIRESTORM VIEWER - THE PHOENIX FIRESTORM PROJECT INC.
+
+We use cookies on our website to give you the most relevant experience by remembering your preferences and repeat visits. By clicking “Accept All”, you consent to the use of ALL the cookies. However, you may visit "Settings" to provide a controlled consent.
+Privacy policy
+Settings
+Accept All

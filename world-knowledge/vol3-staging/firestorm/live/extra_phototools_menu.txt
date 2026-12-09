@@ -1,0 +1,60 @@
+Phoenix Firestorm Project - Wiki
+ 
+ Log In
+Tracefirestorm_classespreferences_chat_tabanimation_overriderfs_bridgefs_searchfs_area_searchfs_preprocessorpreferences_firestorm_tabfs_quick_preferencesphototools_menu_floater
+
+ phototools environment sky water depth of field glow light shadows ambient occlusion local lights draw distance particles vignette anisotropic filtering antialiasing camera 3d mouse joystick mousephototools_menu_floater
+
+Phototools
+
+This is a powerful set of tools for SL photographers and machinima makers. It combines a large number of settings from many places, into a single, multi-tabbed window.
+
+This is accessed via a button on the button bar. If you do not have the button visible, right click any button on the button bar, and select Toolbar Buttons; the Toolbar Buttons window opens. Locate the Phototools button there, and drag it onto any of the button bars (bottom, left or right). Alternately, you can access via top menu, World → Photo and Video → Phototools.
+
+NOTE: If an input field has a 'D' button to the right, click this to restore the default value.
+Env
+Shdw
+VFX
+Gen
+Aids
+Cam
+Environment
+
+This tab controls many environmental features.
+
+Environment Settings
+Sky: A drop down menu from which you can select a different sky preset. (It is similar to the one available in the QuickPrefs window.)
+Water: You can select a different preset to apply to water.
+Day Cycle: Here you can select from one of several different day cycles. These use settings that are different from the default.
+Personal Lighting: This opens the Personal Lighting window.
+Pause Clouds: This freezes the clouds in their current position. Useful for photography.
+Quick Environments: An easy way to select default time of day. Same as going to the top menu -> World → Environment.
+Shared Environment: Activates whatever sky and water environment is set for the current location.
+Reflection Settings
+Enable Transparent Water: If disabled, water will always be opaque.
+Enable Screen Space Reflections: Enables reflections based on screen's current view.
+Enable Mirrors: Enables real time mirror reflections.
+Enable Reflection Probe Selection: Enable to select and inspect reflection probes in the scene.
+—
+
+Reflection Detail: Determines the level of detail in reflections.
+Reflection Coverage: Controls how much of the scene is covered by reflections.
+Mirror Resolution: Sets the resolution for mirror reflections.
+Mirror Update Rate: Adjust how frequent mirror reflections are updated.
+Probe Resolution (Restart): Defines the resolution of reflection probes.
+—
+
+Reflect. Dist.: Controls the visibility range of reflections.
+
+
+
+
+See this page for documentation on Firestorm 7.1.11 and earlier.
+ phototools_menu_floater.txt Last modified: 2025/06/19 21:06by rsiamendes
+
+   
+
+Except where otherwise noted, content on this wiki is licensed under the following license:
+CC Attribution-Noncommercial-Share Alike 4.0 International
+
+    

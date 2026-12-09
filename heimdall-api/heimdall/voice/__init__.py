@@ -17,6 +17,10 @@ Contents, per design doc 05 §4:
 - :mod:`heimdall.voice.renderer` — catalog TTS renderer under the
   house voice law: straight from the catalog, voice id from config
   only, fail closed when unconfigured (§4.3).
+- :mod:`heimdall.voice.player` — system audio player on the
+  bridge host: real playback of each rendered sentence, honest
+  played-prefix reporting on cancel, fail closed when no player
+  binary or no audio file (§4.2, §4.4).
 - :mod:`heimdall.voice.pipeline` — the orchestrator: confirmed
   turns to the mind (``channel="voice"``), and speech only from the
   mind — reflex tiers never speak, the kill switch blocks speech.
@@ -38,6 +42,12 @@ from .ledger import (
     UtteranceLedger,
 )
 from .pipeline import SpeakResult, VoicePipeline
+from .player import (
+    FFPLAY_BINARY,
+    FFPROBE_BINARY,
+    SystemAudioPlayer,
+    VoicePlaybackError,
+)
 from .renderer import (
     TTS_BINARY,
     VOICE_ID_ENV,
@@ -49,6 +59,9 @@ from .turns import SpeculativePartial, Turn, TurnDetector
 __all__ = [
     "BACKCHANNEL",
     "BARGE_IN",
+    "FFPLAY_BINARY",
+    "FFPROBE_BINARY",
+    "SystemAudioPlayer",
     "TTS_BINARY",
     "VOICE_ID_ENV",
     "BackchannelClassifier",
@@ -64,5 +77,6 @@ __all__ = [
     "UtteranceLedger",
     "VoiceConfigError",
     "VoicePipeline",
+    "VoicePlaybackError",
     "chunk_text",
 ]

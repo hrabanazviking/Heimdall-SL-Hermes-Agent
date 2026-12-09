@@ -1,0 +1,138 @@
+{
+  "region": "Simulated Region",
+  "parcel": "Fixture Parcel",
+  "first_seen": "2026-12-09T02:46:54.0162867Z",
+  "last_visited": "2026-12-09T02:46:54.0488492Z",
+  "visit_count": 2,
+  "census_summary": {
+    "objects": 2,
+    "avatars": 0,
+    "landmarks": 1,
+    "sit_spots": 1,
+    "vehicles": 0
+  },
+  "objects": [
+    {
+      "uuid": "00000000-0000-0000-0000-0000000000e1",
+      "name": "Wooden Bench",
+      "kind": "sit_spot",
+      "position": [
+        142,
+        128,
+        24
+      ]
+    },
+    {
+      "uuid": "00000000-0000-0000-0000-0000000000e3",
+      "name": "Old Stone Tower",
+      "kind": "object",
+      "position": [
+        150,
+        160,
+        26
+      ]
+    }
+  ],
+  "landmarks": [
+    {
+      "name": "Old Stone Tower",
+      "uuid": "00000000-0000-0000-0000-0000000000e3",
+      "position": [
+        150,
+        160,
+        26
+      ],
+      "distance_m": 38.83
+    }
+  ],
+  "sit_spots": [
+    {
+      "name": "Wooden Bench",
+      "uuid": "00000000-0000-0000-0000-0000000000e1",
+      "position": [
+        142,
+        128,
+        24
+      ],
+      "distance_m": 14,
+      "sit_name": "sit",
+      "is_vehicle_seat": false
+    }
+  ],
+  "vehicles": [],
+  "walkable_destinations": [
+    {
+      "name": "Wooden Bench",
+      "position": [
+        142,
+        128,
+        24
+      ],
+      "kind": "sit_spot"
+    },
+    {
+      "name": "Old Stone Tower",
+      "position": [
+        150,
+        160,
+        26
+      ],
+      "kind": "landmark"
+    }
+  ],
+  "changes": [
+    {
+      "at": "2026-12-09T02:46:54.0162867Z",
+      "type": "initial_survey",
+      "new_objects": [
+        {
+          "uuid": "00000000-0000-0000-0000-0000000000e1",
+          "name": "Wooden Bench",
+          "kind": "sit_spot"
+        },
+        {
+          "uuid": "00000000-0000-0000-0000-0000000000e2",
+          "name": "Sailboat Windward",
+          "kind": "vehicle"
+        }
+      ],
+      "vanished_objects": [],
+      "moved_objects": []
+    },
+    {
+      "at": "2026-12-09T02:46:54.0488492Z",
+      "type": "update",
+      "new_objects": [
+        {
+          "uuid": "00000000-0000-0000-0000-0000000000e3",
+          "name": "Old Stone Tower",
+          "kind": "object"
+        }
+      ],
+      "vanished_objects": [
+        {
+          "uuid": "00000000-0000-0000-0000-0000000000e2",
+          "name": "Sailboat Windward",
+          "kind": "vehicle"
+        }
+      ],
+      "moved_objects": [
+        {
+          "uuid": "00000000-0000-0000-0000-0000000000e1",
+          "name": "Wooden Bench",
+          "kind": "sit_spot",
+          "from": [
+            132,
+            128,
+            24
+          ],
+          "to": [
+            142,
+            128,
+            24
+          ]
+        }
+      ]
+    }
+  ]
+}

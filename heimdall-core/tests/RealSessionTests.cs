@@ -92,4 +92,47 @@ public sealed class RealSessionTests : IDisposable
         Assert.Equal("ok", reply["status"]!.GetValue<string>());
         Assert.False(_session.LoggedIn);
     }
+    [Fact]
+    public void VoiceInfoBeforeLoginIsHonestAndOffline()
+    {
+        var reply = Handle("voice_info");
+        Assert.Equal("ok", reply["status"]!.GetValue<string>());
+        var result = reply["result"]!;
+        Assert.False(result["available"]!.GetValue<bool>());
+        Assert.Equal("not_logged_in", result["error"]!.GetValue<string>());
+        Assert.Null(result["voice_server_type"]);
+    }
+
+    [Fact]
+    public void WalkToBeforeLoginReturnsNotLoggedIn()
+    {
+        var reply = Handle("walk_to", ("x", 10.0), ("y", 10.0), ("z", 25.0));
+        Assert.Equal("error", reply["status"]!.GetValue<string>());
+        Assert.Equal("not_logged_in", reply["error"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public void StopMoveWhenIdleIsOk()
+    {
+        var reply = Handle("stop_move");
+        Assert.Equal("ok", reply["status"]!.GetValue<string>());
+        Assert.False(reply["result"]!["stopped"]!.GetValue<bool>());
+    }
+
+    [Fact]
+    public void RlvOutfitsAnswersPromptlyOffline()
+    {
+        // The hang fix: even with no login and no inventory, the
+        // command must answer inside the bound, from the cache
+        // path, instead of blocking on the inventory walk.
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        var reply = Handle("rlv_outfits");
+        watch.Stop();
+        Assert.Equal("ok", reply["status"]!.GetValue<string>());
+        Assert.NotNull(reply["result"]!["folders"]);
+        Assert.False(string.IsNullOrEmpty(reply["result"]!["source"]!.GetValue<string>()));
+        Assert.True(watch.Elapsed < TimeSpan.FromSeconds(5),
+            "rlv_outfits took " + watch.Elapsed);
+    }
+
 }

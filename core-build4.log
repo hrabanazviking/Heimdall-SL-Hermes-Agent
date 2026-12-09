@@ -1,0 +1,21 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Heimdall.Core -> /home/volmarr/heimdall/heimdall-core/bin/Release/net8.0/Heimdall.Core.dll
+  Heimdall.Core -> /home/volmarr/heimdall/core-publish/
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Heimdall.Core -> /home/volmarr/heimdall/heimdall-core/bin/Release/net8.0/Heimdall.Core.dll
+  Heimdall.Core.Tests -> /home/volmarr/heimdall/heimdall-core/tests/bin/Release/net8.0/Heimdall.Core.Tests.dll
+Test run for /home/volmarr/heimdall/heimdall-core/tests/bin/Release/net8.0/Heimdall.Core.Tests.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    12, Skipped:     0, Total:    12, Duration: 323 ms - Heimdall.Core.Tests.dll (net8.0)
+PASS status not_logged_in (libremetaverse=2.5.0.0, runtime=.NET 8.0.33)
+PASS login without env credentials fails closed (credentials_unavailable, no login attempt)
+PASS say before login returns not_logged_in (never fake success)
+PASS unknown command fails closed (unknown_command)
+PASS simulated chat event emerged on event socket, normalised ChatReceived -> chat
+INTEGRATION OK: 5/5 checks passed

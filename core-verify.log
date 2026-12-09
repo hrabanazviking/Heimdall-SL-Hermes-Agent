@@ -1,0 +1,6 @@
+heimdall-core: real session armed
+heimdall-core: commands on /tmp/heimdall.sock, events on /tmp/heimdall.sock.events
+heimdall-core: no credentials in environment — login will fail closed (credentials_unavailable)
+heimdall-core: shut down cleanly
+Default console logger initialized
+[ ] NetworkManager shutdown initiated for ClientInitiated due to ClientInitiated

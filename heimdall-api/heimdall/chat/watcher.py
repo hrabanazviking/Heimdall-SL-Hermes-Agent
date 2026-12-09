@@ -21,16 +21,6 @@ that nothing conversational falls on the floor unnoticed:
 - The mind asks :meth:`ChatWatcher.pending_interactions` for what
   is new; asking consumes, so an interaction is handed over once.
   Everything classified is also kept in ``history`` for audit.
-- Every drained line is stamped with its HR-005 addressed-to
-  classification (``direct`` / ``named`` / ``contextual`` /
-  ``ambient``; rules and the exchange-state machine live in
-  :mod:`heimdall.chat.classification`). The stamp is set here, at
-  classification time, from the line's arrival time.
-- HR-006: when an Aurelia plug is wired (``aurelia_feed``), every
-  classified interaction is *also* fed to Aurelia — after it has
-  landed in ``history``/inbox — under strict failure isolation:
-  a plug failure is logged and swallowed here as well as inside
-  the plug itself, so Aurelia can never block the mind feed.
 - Speakers are learned into :class:`KnownAvatars` as a side effect
   of observation — name <-> UUID pairs from real events only.
 - When the events socket drops, the watcher reconnects with
@@ -55,7 +45,6 @@ daemon thread for deployment. Standard library only.
 """
 from __future__ import annotations
 
-import logging
 import socket
 import threading
 import time
@@ -67,14 +56,6 @@ from typing import Any
 from ..core.ipc_client import DEFAULT_EVENT_SOCKET
 from ..core.models import SeamEvent, parse_ndjson_line
 from .channels import EVENT_CHANNELS, Interaction, KnownAvatars
-from .classification import (
-    DEFAULT_SELF_NAME,
-    EXCHANGE_INACTIVITY_WINDOW_S,
-    ExchangeTracker,
-)
-from .debt import find_settlement_candidate
-
-logger = logging.getLogger(__name__)
 
 # The check cadence Volmarr ordered: drain and classify every 5 s.
 CHECK_INTERVAL_S = 5.0
@@ -136,27 +117,9 @@ class ChatWatcher:
         socket_factory: Callable[[], Any] | None = None,
         clock: Callable[[], float] = time.monotonic,
         check_interval_s: float = CHECK_INTERVAL_S,
-        self_name: str = DEFAULT_SELF_NAME,
-        exchange_window_s: float = EXCHANGE_INACTIVITY_WINDOW_S,
-        aurelia_feed: Any = None,
     ) -> None:
         self.event_socket = event_socket
         self.check_interval_s = float(check_interval_s)
-        # HR-005 addressed-to classification configuration: whose
-        # name makes a line ``named``, and how long an exchange
-        # stays open without a refreshing line (see
-        # heimdall.chat.classification for the rules).
-        self.self_name = str(self_name)
-        self.exchange_window_s = float(exchange_window_s)
-        self.exchange_tracker = ExchangeTracker(
-            self_name=self.self_name, window_s=self.exchange_window_s
-        )
-        # HR-006 Aurelia dual feed (optional plug): an object with
-        # a ``feed(interaction)`` method — the AureliaFeed in
-        # heimdall.chat.aurelia — or any callable taking the
-        # interaction. None (the default) = no feed, and the
-        # watcher behaves exactly as before HR-006.
-        self.aurelia_feed = aurelia_feed
         self._clock = clock
         self._socket_factory = socket_factory or self._default_factory
 
@@ -165,12 +128,6 @@ class ChatWatcher:
         self._staged: list[tuple[SeamEvent, float]] = []
         self._inbox: list[Interaction] = []
         self.history: list[Interaction] = []
-        # HR-004: indices into ``history`` whose debt a
-        # Core-confirmed send has settled (see
-        # heimdall.chat.debt for the matching law). History itself
-        # is append-only, so an index is a stable identity — two
-        # textually identical interactions are two distinct debts.
-        self._settled: set[int] = set()
         self.known_avatars = KnownAvatars()
         self.gaps: list[GapRecord] = []
         # Fail-closed audit counters — nothing is silently dropped.
@@ -286,73 +243,18 @@ class ChatWatcher:
                 self.unattributed_events += 1
                 continue
             self.known_avatars.learn(name, uuid)
-            group_uuid = payload.get("group_uuid") or payload.get("group_id")
-            from_name = None if name is None else str(name)
-            from_uuid = None if uuid is None else str(uuid)
-            group_uuid = None if group_uuid is None else str(group_uuid)
-            # HR-005: stamp addressed-to at classification time.
-            # The tracker's clock is the line's arrival time, so
-            # exchange expiry follows when lines were said, not
-            # when this drain happened to run.
-            classification = self.exchange_tracker.classify(
-                channel=channel,
-                msg=str(text),
-                from_uuid=from_uuid,
-                from_name=from_name,
-                group_uuid=group_uuid,
-                now=arrived_at,
-            )
             entry = Interaction(
                 channel=channel,
-                from_name=from_name,
-                from_uuid=from_uuid,
+                from_name=None if name is None else str(name),
+                from_uuid=None if uuid is None else str(uuid),
                 msg=str(text),
                 timestamp=_payload_timestamp(payload),
                 received_at=arrived_at,
-                group_uuid=group_uuid,
-                classification=classification,
             )
             self.history.append(entry)
             self._inbox.append(entry)
             drained.append(entry)
-            # HR-006: the dual feed fires only after the entry
-            # has landed in the record, and is failure-isolated
-            # (see _feed_aurelia) — Aurelia is never a gate.
-            self._feed_aurelia(entry)
         return drained
-
-    def _feed_aurelia(self, entry: Interaction) -> None:
-        """Hand one classified interaction to the Aurelia plug.
-
-        Never raises, whatever the plug does: the plug's own law
-        (heimdall.chat.aurelia) is already to swallow its
-        failures, and this wrapper is the second layer, so even
-        a plug that violates that contract — or is not a plug at
-        all — is logged and swallowed instead of breaking the
-        drain for this or any later interaction.
-        """
-        plug = self.aurelia_feed
-        if plug is None:
-            return
-        try:
-            feed = getattr(plug, "feed", None)
-            if callable(feed):
-                feed(entry)
-            elif callable(plug):
-                plug(entry)
-            else:
-                logger.warning(
-                    "Aurelia feed: plug %r has no feed() and is not "
-                    "callable; interaction not posted",
-                    plug,
-                )
-        except Exception as exc:  # noqa: BLE001 — isolation law: Aurelia must never raise into the watcher
-            logger.warning(
-                "Aurelia feed: plug raised for %s interaction; "
-                "swallowed, mind feed unaffected: %s",
-                entry.channel,
-                exc,
-            )
 
     # -- state machine --------------------------------------------------
     def step(self) -> None:
@@ -375,61 +277,6 @@ class ChatWatcher:
     def peek_pending(self) -> list[Interaction]:
         """The pending interactions, without consuming them."""
         return list(self._inbox)
-
-    # -- the debt surface (HR-004) ---------------------------------------
-    def unanswered_interactions(
-        self, channel: str | None = None
-    ) -> list[Interaction]:
-        """What is owed, oldest first — asking settles/consumes nothing.
-
-        The first-class unanswered-set query (HR-004): derived from
-        the conversation record (``history``) minus the debts a
-        Core-confirmed send has settled. Unlike
-        :meth:`pending_interactions` (a consuming handoff), this can
-        be asked repeatedly and returns the same set until a verified
-        send settles part of it — handing an interaction to a mind
-        does not answer it, and consuming the inbox changes nothing
-        here.
-        """
-        return [
-            entry
-            for idx, entry in enumerate(self.history)
-            if idx not in self._settled
-            and (channel is None or entry.channel == channel)
-        ]
-
-    def record_send_result(self, result: Any) -> Interaction | None:
-        """Settle one debt from a send result; None when nothing settles.
-
-        The settlement door (HR-004, receipts law): ``result`` is a
-        :class:`~heimdall.chat.service.SendResult` (duck-typed: it
-        needs ``ok``, ``channel`` and ``target_uuid``). A result
-        with ``ok`` False — blocked, refused, governor-denied —
-        settles NOTHING and returns None. A confirmed send settles
-        exactly the oldest matching owed interaction under the
-        channel-exact, target-exact rules in
-        :mod:`heimdall.chat.debt`; when nothing matches, the send
-        settles nothing and earns no credit against future debt.
-        Wire it as ``ChatService(..., on_send=watcher.record_send_result)``
-        or call it with each result by hand.
-        """
-        if not getattr(result, "ok", False):
-            return None
-        owed = self.unanswered_interactions()
-        candidate = find_settlement_candidate(
-            owed,
-            channel=getattr(result, "channel", None),
-            target_uuid=getattr(result, "target_uuid", None),
-        )
-        if candidate is None:
-            return None
-        # Identity is position in the record, not text: settle the
-        # exact history slot the candidate came from.
-        for idx, entry in enumerate(self.history):
-            if idx not in self._settled and entry is candidate:
-                self._settled.add(idx)
-                return entry
-        return None  # pragma: no cover — candidate came from history
 
     @property
     def staged_count(self) -> int:

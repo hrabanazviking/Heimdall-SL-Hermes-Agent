@@ -1,0 +1,16 @@
+HTTP/2 404 
+server: nginx
+date: Wed, 09 Dec 2026 05:55:16 GMT
+content-type: text/html; charset=UTF-8
+vary: Accept-Encoding
+x-hacker: Want root?  Visit join.a8c.com/hacker and mention this header.
+host-header: WordPress.com
+link: <https://public-api.wordpress.com/wp-json/?rest_route=/sites/slshopomania.wordpress.com>; rel="https://api.w.org/"
+vary: accept, content-type, cookie
+expires: Wed, 11 Jan 1984 05:00:00 GMT
+cache-control: no-cache, must-revalidate, max-age=60, no-store, private
+x-ac: 31.mdw _dca MISS
+alt-svc: clear
+strict-transport-security: max-age=31536000
+server-timing: a8c-cdn, dc;desc=mdw, cache;desc=MISS;dur=238.0
+

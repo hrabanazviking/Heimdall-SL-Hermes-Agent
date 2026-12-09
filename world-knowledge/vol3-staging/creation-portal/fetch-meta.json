@@ -1,0 +1,114 @@
+{
+ "secondlife-home": {
+  "url": "https://secondlife.com/?lang=en-US",
+  "status": 200,
+  "final_url": "https://secondlife.com/?lang=en-US",
+  "bytes": 43894,
+  "text_chars": 2472
+ },
+ "secondlife-create": {
+  "url": "https://secondlife.com/create",
+  "status": 200,
+  "final_url": "https://secondlife.com/create",
+  "bytes": 50191,
+  "text_chars": 4179
+ },
+ "create-root-redirect": {
+  "url": "https://create.secondlife.com/",
+  "status": 200,
+  "final_url": "https://create.secondlife.com/",
+  "bytes": 304,
+  "text_chars": 55
+ },
+ "script-index": {
+  "url": "https://create.secondlife.com/script/",
+  "status": 200,
+  "final_url": "https://create.secondlife.com/script/",
+  "bytes": 585586,
+  "text_chars": 59681
+ },
+ "script-guides": {
+  "url": "https://create.secondlife.com/script/guides/",
+  "status": 200,
+  "final_url": "https://create.secondlife.com/script/guides/",
+  "bytes": 586437,
+  "text_chars": 59122
+ },
+ "script-recipes": {
+  "url": "https://create.secondlife.com/script/recipes/",
+  "status": 200,
+  "final_url": "https://create.secondlife.com/script/recipes/",
+  "bytes": 586031,
+  "text_chars": 59165
+ },
+ "learn-lua-index": {
+  "url": "https://create.secondlife.com/script/learn-lua/",
+  "status": 200,
+  "final_url": "https://create.secondlife.com/script/learn-lua/",
+  "bytes": 607335,
+  "text_chars": 61265
+ },
+ "learn-lua-events": {
+  "url": "https://create.secondlife.com/script/learn-lua/events/",
+  "status": 200,
+  "final_url": "https://create.secondlife.com/script/learn-lua/events/",
+  "bytes": 699631,
+  "text_chars": 69939
+ },
+ "learn-lua-from-lsl": {
+  "url": "https://create.secondlife.com/script/learn-lua/from-lsl/",
+  "status": 200,
+  "final_url": "https://create.secondlife.com/script/learn-lua/from-lsl/",
+  "bytes": 667531,
+  "text_chars": 66277
+ },
+ "learn-lua-json": {
+  "url": "https://create.secondlife.com/script/learn-lua/json/",
+  "status": 200,
+  "final_url": "https://create.secondlife.com/script/learn-lua/json/",
+  "bytes": 756976,
+  "text_chars": 72217
+ },
+ "learn-lua-timers": {
+  "url": "https://create.secondlife.com/script/learn-lua/timers/",
+  "status": 200,
+  "final_url": "https://create.secondlife.com/script/learn-lua/timers/",
+  "bytes": 728757,
+  "text_chars": 71972
+ },
+ "lsl-reference-index": {
+  "url": "https://create.secondlife.com/script/lsl-reference/",
+  "status": 200,
+  "final_url": "https://create.secondlife.com/script/lsl-reference/",
+  "bytes": 592146,
+  "text_chars": 60094
+ },
+ "lua-reference-index": {
+  "url": "https://create.secondlife.com/script/lua-reference/",
+  "status": 200,
+  "final_url": "https://create.secondlife.com/script/lua-reference/",
+  "bytes": 592197,
+  "text_chars": 60118
+ },
+ "build-guides-example": {
+  "url": "https://create.secondlife.com/build/guides/example/",
+  "status": 200,
+  "final_url": "https://create.secondlife.com/build/guides/example/",
+  "bytes": 574810,
+  "text_chars": 57943
+ },
+ "build-reference-example": {
+  "url": "https://create.secondlife.com/build/reference/example/",
+  "status": 200,
+  "final_url": "https://create.secondlife.com/build/reference/example/",
+  "bytes": 574884,
+  "text_chars": 57990
+ },
+ "sitemap-0": {
+  "url": "https://create.secondlife.com/sitemap-0.xml",
+  "status": 200,
+  "final_url": "https://create.secondlife.com/sitemap-0.xml",
+  "bytes": 318761,
+  "text_chars": 252234
+ }
+}

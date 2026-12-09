@@ -1,0 +1,22 @@
+{{OSWikiFeatureNav}}
+=== Feature Design Document ===
+(none)
+
+=== Functional Spec ===
+[[Build Tools Functional Spec]]
+
+=== Test scripts ===
+[http://secondlife.com/knowledgebase/article.php?id=248 Building Tools Test]
+
+=== Discussion for future improvements ===
+(none)
+
+=== Relationship to other features ===
+<b> List of features that need to be tested when this feature changes, and why. </b>
+
+[http://secondlife.com/knowledgebase/article.php?id=252 Shared Drawables Test] - shared drawables renders linked sets and linked attachments faster(than before).
+
+[[Interest List]] - how we decide which objects to load and render.
+
+=== User Guides ===
+(none)

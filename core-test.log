@@ -1,0 +1,12 @@
+  Determining projects to restore...
+  Restored /home/volmarr/heimdall/heimdall-core/tests/Heimdall.Core.Tests.csproj (in 1.68 sec).
+  1 of 2 projects are up-to-date for restore.
+  Heimdall.Core -> /home/volmarr/heimdall/heimdall-core/bin/Release/net8.0/Heimdall.Core.dll
+  Heimdall.Core.Tests -> /home/volmarr/heimdall/heimdall-core/tests/bin/Release/net8.0/Heimdall.Core.Tests.dll
+Test run for /home/volmarr/heimdall/heimdall-core/tests/bin/Release/net8.0/Heimdall.Core.Tests.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    12, Skipped:     0, Total:    12, Duration: 320 ms - Heimdall.Core.Tests.dll (net8.0)

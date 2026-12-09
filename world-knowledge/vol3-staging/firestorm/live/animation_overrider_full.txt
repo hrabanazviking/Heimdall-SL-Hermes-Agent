@@ -1,0 +1,780 @@
+URL: https://wiki.firestormviewer.org/animation_overrider
+
+
+    
+    
+
+
+    
+
+        
+
+            
+                
+                
+                
+            
+
+            Phoenix Firestorm Project - Wiki
+        
+
+        
+
+            
+            
+            
+
+                
+
+    
+        
+        
+            
+                            
+        
+
+    
+    
+
+
+
+
+    
+
+        
+             Themes 
+        
+
+        
+            
+                 Themes            
+            
+                Default
+            
+            
+                 Bootswatch Themes
+            
+                        
+                Cerulean
+            
+                        
+                Cosmo
+            
+                        
+                Cyborg
+            
+                        
+                Darkly
+            
+                        
+                Flatly
+            
+                        
+                Journal
+            
+                        
+                Lumen
+            
+                        
+                Paper
+            
+                        
+                Readable
+            
+                        
+                Sandstone
+            
+                        
+                Simplex
+            
+                        
+                Solar
+            
+                        
+                Slate
+            
+                        
+                Spacelab
+            
+                        
+                Superhero
+            
+                        
+                United
+            
+                        
+                Yeti
+            
+                    
+
+    
+
+
+
+                
+
+                    
+                                        
+                        
+                         Log In                        
+                    
+                    
+                
+
+                
+                
+            
+
+        
+    
+
+
+    
+
+    
+
+    
+
+        
+
+            
+            
+
+
+    
+
+    
+        
+        Tracedownloadsfile_a_jirastartposeromnifilterpeople_nearby_tabcontact_setsfirestorm_classespreferences_chat_tabanimation_overrider    
+    
+    
+
+
+
+
+            
+                 ao client ao animation overrider animation zhaoanimation_overrider            
+
+            
+                            
+
+        
+
+        
+
+            
+            
+
+                
+
+                
+                    
+
+                        
+
+    
+    Share via Share via... Twitter LinkedIn Facebook Pinterest Telegram WhatsApp Yammer RedditRecent ChangesSend via e-MailPrintPermalink    
+
+
+
+
+
+
+
+    
+        
+            
+                ×
+                
+            
+            
+        
+    
+
+
+
+
+
+	 AO,
+	 client AO,
+	 animation overrider,
+	 animation,
+	 ZHAO
+
+
+Firestorm Client AO
+
+Video tutorials are available here.
+
+ Introduction
+
+ Using the AO
+
+ Loading a Notecard
+
+ Loading Manually
+
+ Animation Groups and Tracks
+
+
+
+Introduction
+
+
+
+
+The Firestorm viewer has a built-in AO (Animation Overrider). This makes the use of most scripted AOs unnecessary, which in turn reduces the amount of scripts you wear, and so reduces server-side lag.
+
+
+
+As of Firestorm 7.2.5, the AO can play multiple animations at the same time, such as Bento ears & tails moving while walking, standing, etc. See the Animation Groups and Tracks tab.
+
+
+
+The AO is accessed via a button on the bottom button bar. If the button is not there, right click on the bottom bar → toolbar buttons → drag the button from the list to the bar. 
+
+
+
+
+
+
+
+On most skins the AO is toggled on and off by clicking the checkbox in the upper right corner of the toolbar button; to open the AO window for adjusting and configuring the AO, click “AO.”
+
+
+
+On Vintage skin, clicking “AO” will toggle the AO on and off, and clicking the small up arrow opens the AO window.
+
+
+
+
+
+
+
+
+
+
+The small window, the mini AO view, gives quick and easy access to a few basic functions, such as moving from one stand animation to another, toggling sit overrides and loading a new set of animations.
+
+
+
+This small window has a screwdriver-wrench icon; clicking that opens the AO window to its largest size, allowing full control of the AO.
+
+
+Terms Used
+
+
+
+
+A brief glossary of terms as they are used here.
+
+
+ AO: Animation Override or Animation Overrider. Generally, a scripted attachment worn as an HUD, containing animations and notecards which, along with the scripts, animate the avatars while it is in certain states, such as standing, walking, flying, etc. Absent an AO, the avatar will use basic default Linden-defined animations. The Firestorm client AO replaces the usual scripted AO by duplicating its functions, without the script overhead.
+
+ Animation Set: The collection of animations which, taken together, make up any given AO.
+
+ Animation Group: One or more animations which serve to replace a single animation state. Examples of animation groups include stands, sits, walks, etc. All of the animation groups, together, make up an animation set.
+
+
+
+Using the AO
+
+
+
+
+Basic functions of the AO can be accomplished via the mini AO view shown below.
+
+
+
+
+
+
+ Currently loaded animation set: Referring to the image above, the currently loaded set is named “! Default”. By clicking the small down arrow, you can easily select another set (if others are available, of course).
+
+ Screwdriver-Wrench icon expands the mini window to full size for greater control; see below for more.
+
+ Left/Right Arrows switch to the previous and next animation in the current group, respectively.
+
+ “Sit” checkbox indicates whether the AO should override sits animations that are part of scripted furniture. If this is enabled, the AO will try to force the use of whatever sit animation you have in the animation set 1); if disabled, then the animation in the furniture will be used.
+
+
+
+
+For greater control over the AO, click the Screwdriver-Wrench icon; this will open the AO window to maximum size. It looks like this;
+
+
+
+
+
+
+ The Current animation set is shown in the top drop-down. Clicking the down arrow beside it allows for the selection of an alternate animation set (if you have others available, of course). You can rename your AO set right here. Just click the name and change it to what you want it to be.
+
+ The check mark to the right of the animation set name will activate the animation set. Click this if you have picked a new one.
+
+ Right-clicking any animation in the window gives you the option to go to the original, in inventory, or delete.
+
+ Default: check this if you wish to make the current animation set the default when you start Firestorm.
+
+ Override sits: Does the same thing as the Sits checkbox described above.
+
+ Be Smart: If this is enabled, the AO will try to determine whether the furniture being sat on has an animation; if it determines that it does, it will disable the sit in the AO, so the one in the furniture will be used instead.
+
+ Disable Stands in Mouselook: If this is checked, the AO will disable stand animations when mouselook is entered. This is useful for combat situations, for example.
+
+ + Button: Click this button to manually define a new animation set, either by creating a new blank set or cloning the current one.
+
+ Upper Trash: To delete the current animation set, click this button.
+
+ Animation State: With this drop-down you can select an animation state, such as Standing, Walking, Running, etc. Having selected one, you can then change the order in which animations are played, by using the up/down arrows.
+
+ Up/Down Arrows: Moves the currently selected animation up or down in the list, thus changing the order in which the animations are played in the animation group.
+
+ Lower Trash: Clicking this will delete the currently selected animation from the animation state. This will NOT delete the animation itself; just the reference to it, from the state.
+
+ Main: This dropdown menu shows your main animation track and any other tracks you have created. The additional tracks allow multiple animations to run simultaneously for individual animation states. For instance, this allows Bento animations for ears & tails to play at the same time as the main animation. See [XYZ] for how to do this.
+
+ Cycle: Enabling this will cause a different animation to be played, from the selected group, at each “cycle time” interval (see below).
+
+ Randomize order: Enabling this causes the animations in the selected group to be played in random order.
+
+ Cycle time: Indicates how long an animation should play before the next one begins. Set this to zero to disable.
+
+ Reload: Forces the AO to reload the configuration of the current animation set.
+
+ Left/Right Arrows: skips to the previous/next animation in the current animation group. These are the same arrows seen in the mini AO view, described previously.
+
+ Down Arrow: The arrow in the bottom right corner collapses the full AO window into the mini view, which was described above.
+
+
+
+
+In the list of animations, the currently playing animation will change to indicate that it is active.
+
+
+AO-Related Options
+
+
+
+
+Other options related to the Firestorm AO:
+
+
+ Turn avatar around when walking backward: in Preferences → Move & View -> View. If enabled, when you press the down arrow to walk backward, your avatar will turn to face the camera. If disabled, then your avatar will walk backward.
+
+
+
+ **Control the AO with scripts. This can be very handy for those who wear collars, for example. For more information on how to implement this, see this page.
+
+
+
+Loading a Prepared AO Notecard
+
+
+
+
+If you own a scripted AO, the type worn as a HUD attachment, you can transfer it to the client AO quite easily. You may follows these steps to do so. Multiple AOs can be loaded, and you can switch from one to another simply by selecting the set within the Firestorm AO.
+
+
+
+NOTE: The notecard must be in standard ZHAO II format, or in Oracul format. Most AO creators support ZHAO II so you should not run into issues. However, it must be noted that some major vendors have extended the ZHAO II format, and thus their AO notecard will need to be edited before they can be used in the Firestorm AO. Similarly, older AOs which use the old ZHAO format will have to be converted.
+
+
+
+NOTE: The notecard must be in the same folder as the animations, or it will not load. Once imported, the Firestorm client AO creates a new special folder: #Firestorm → #AO. This folder is protected - meaning, it cannot be deleted, nor items removed from it. 2) Inside that are several more folders, containing links to the original animations. So do not delete the original animations used or the AO will “break”.
+
+
+Method 1
+
+
+
+
+Follow these steps if you are in a location where you can build; it requires the ability to rez out.
+
+
+ Rez a cube on the ground.
+
+ If you are wearing the scripted AO, detach it.
+
+ Cam in to the cube you made, then drag the AO onto it. HUDs are normally very small when rezzed in-world, and can be hard to see if you are not cammed in.
+
+ Right click AO you rezzed out and select Open. A window opens which will list the contents of the AO; once this has fully populated, click 'Copy to Inventory'. 
+This will result in the creation of a folder in your inventory, containing everything in the AO: scripts, animations and notecards.
+
+ If the AO is copyable, you can now delete it; otherwise, take it back into your inventory. Then delete the cube.
+
+ Locate the folder you created in the step above. This folder can be dragged to another folder where it is out of the way but still available, like the Animations folder, for example.
+
+ Inside the folder, locate the notecard which defines the AO. An example is shown below.
+
+ Open the Firestorm AO to maximum, then drag the AO notecard onto the Firestorm AO window.
+
+ The notecard is parsed and if all goes well, you have finished transferring the AO.
+
+ Select options to apply, like whether this will be the default animation set, whether to override sits, etc.
+
+ NOTE: You must keep the folder of original animations in your inventory. They must not be packed up or deleted, or the AO will break.
+
+ If you want to add animations for ears, tails, or any others that animate just part of your body, see the Animation Groups and Tracks tab.  
+
+
+
+Method 2
+
+
+
+
+You can follow these steps if you are unable to rez the AO out in-world, for whatever reason.
+
+
+ Location the Animations folder in your inventory - it is at the top. Right Click the folder name, and select New Folder.
+
+ Type in a name for the folder - for example, give it the name of the AO you are transferring.
+
+ Make sure the AO HUD is worn; right click it and select Edit.
+
+ Click on the Content tab.
+
+ Once the AO contents are all displayed, select all items: click on the top one, then use the scroller to scroll to the bottom, press and hold Shift, and click on the last item.
+
+ Drag all the items into the folder you created.
+
+ Close the edit window.
+
+ Inside the folder, locate the notecard which defines the AO. An example is shown below.
+
+ Open the Firestorm AO to maximum, then drag the AO notecard onto the Firestorm AO window.
+
+ The notecard is parsed and if all goes well, you have finished transferring the AO.
+
+ Select options to apply, like whether this will be the default animation set, whether to override sits, etc.
+
+ NOTE: You must keep the folder of original animations in your inventory. They must not be packed up or deleted, or the AO will break.
+
+ If you want to add animations for ears, tails, or any others that animate just part of your body, see see the Animation Groups and Tracks tab.  
+
+
+
+Example AO Notecard
+
+
+
+
+As noted above, the Firestorm AO supports notecards in the standard ZHAO II format. Here is an example of what such a notecard looks like:
+
+[ Standing ]vAStand01DANGER|VAStand05_DANGER_F|VAStand02_DANGER|VAStand06_DANGERe
+[ Standing ]VAStand04_DANGER|VAStand06_iDANGER|VAStand07_DANGER3|VAStand08_DANGER30
+[ Standing ]VAStand09_DANGER|vAStand11_DANGER|VAStand12_DANGER|VAStand13_DANGER|VAStand14_DANGER
+[ Walking ]08WALKDANGER|DANGERMIXWALK1|DANGERMIXWALK2.3
+[ Sitting ]sit01DANGER|sit02DANGER|sit03DANGER|sit04DANGER|sit00DANGER
+[ Sitting On Ground ]sitgDANGER01|SitGDANGER2|sitgDANGER3
+[ Crouching ]crounch02DANGER|VAmocCROUNCH3
+[ Crouch Walking ]vAFLIPWALK2
+[ Landing ]landing2DANGER|Landing_Jump03_AN
+[ Standing Up ]vA_boxerlanding1
+[ Falling ]fall_VA_fly3
+[ Flying Down ]vA_DangerFlyDown
+[ Flying Up ]vA_DANGERflyUp
+[ Flying ]vA_DangerFly|VAmocFLIGHT2
+[ Flying Slow ]vAmocFSLOW
+[ Hovering ]vA_DANGERhover_v02
+[ Jumping ]jump02DANGER|jump_Jump03_AN
+[ Pre Jumping ] v3_VA_Prejump|preJump_Jump03_SL
+[ Running ]vISTARUN
+[ Turning Right ]vATURNR
+[ Turning Left ]vATURNL
+[ Floating ]fLOAT
+[ Swimming Forward ]vA.DIVE
+[ Swimming Up ]
+[ Swimming Down ]
+[ Typing ]typexCopy
+
+
+Notice how the animation state is in brackets, followed by the names of animations separated with a pipe character: “|”. Lines should not be longer than 255 characters, and in the example above, the animations in the Standing group have been broken up into several lines so they are shorter and easier to read.
+
+
+
+NOTE: It is best to delete any/all lines containing comments, before loading into the client AO. Comment lines usually start with a # character.
+
+
+Creating an AO Manually
+
+
+
+
+
+
+
+
+There is no need to have a prepared AO with a notecard to create an AO in Firestorm; you can “roll your own” if you have animations to use.
+
+
+
+You should have the AO window at maximum size, as shown above.
+
+
+ Click the + button near the top right corner to create a new animation set. You will be prompted to supply a name for it.
+
+ A new, blank animation set is created; make sure it is showing in the list of animation sets. You can now begin to fill. It starts with the Standing group selected.
+
+ In your inventory, select the animation(s) to be used as stands. Drag them from your inventory onto the AO window. (Note that it is faster to drag them all in at once rather than one by one.) The AO processes, then you can continue.
+
+ Once you have dropped all the stands in, you can switch to another animation group, like Walking. Again, select and drag the animations from your inventory onto the AO.
+
+ Repeat this for all groups for which you have animations.
+
+ Select options to apply, like whether this will be the default animation set, whether to override sits, etc.
+
+ NOTE: Do not delete the original animations used or the AO will “break”. It is best to create a folder (inside your Animations folder), name it for your AO, and put the animations you used (or a copy of them all) into the folder.
+
+ If you want to add animations for ears, tails, or any others that animate just part of your body, see XYZ below.  
+
+
+
+Secondary Animations, Animation Groups, and Animation Tracks
+
+
+
+
+As of Firestorm 7.2.5, the Firestorm AO now supports secondary bento animations (and non-Bento ones) that can play at the same time as a main animation. There are two methods, Animation Grouping and Animation Tracks, as follows.
+
+
+Animation Grouping
+
+
+
+
+Animations can be grouped together so that they will play at the same time.
+
+
+
+For example, in the Standing state, you can have a list of stand animations to cycle through as usual and add one of the stands, Stand A, to an animation group with a tail animation.
+The stand animations will cycle as normal and when the cycle reaches the animation group, Stand A will play together with the tail animation.
+
+
+
+NOTE: Some Zhao AOs include grouped animations. If you load your animation set from a Zhao notecard, the groupings will transfer to the Firestorm AO, and you will not have to set the groups up manually.
+
+
+
+To set up an animation group:
+
+
+ Select the animation set you want to edit
+
+ Select the animation state (standing, walking etc) from the drop-down that you want to add a group to.
+
+
+
+
+Once the animation state is selected, you can create animation groups in 2 different ways. 
+
+
+
+Method 1
+
+
+ If you want to create a group from an animation already listed in the animation state, find the animation you want to add to a group in inventory and drag it over to the AO floater.
+
+ When you drag the animation over the AO floater, you will see a new pop up with the options “Drop here to add” and “Drop on existing to group.”
+
+ Dropping an animation onto the “Drop here to add” location will just add the animation to the animation state list in the same way as it worked in the previous AO version.
+
+ Dropping an animation on top of an existing animation in the list will automatically create an animation group, which will be named Group 1 , Group 2, etc., and have a folder icon.
+
+ To expand and collapse the animation group folders, right click the animation group folder & choose Expand or Collapse.
+
+ To add further animations to this animation group, you can just drag animations from inventory onto the animation group folder.
+
+
+
+
+Method 2
+
+
+ Create a folder in your inventory and add all the animations to the folder you want to be added to the animation group.
+
+ Then drag this inventory folder onto the AO floater and the animation group will be created and automatically named with the name of the inventory folder.
+
+
+
+
+NOTES
+You can rename any animation group by right clicking the animation group → Rename group.
+
+
+
+To remove an animation from an animation group, right click the animation → Move out of group.
+
+
+"Always Played" Quasi-State
+
+
+
+
+The new Always state is meant for constantly active body parts, such as Bento-rigged ears and tails, ensuring they animate continuously without being interrupted by standard body posture changes.
+
+
+ In the animation state list (Standing, Walking etc) drop down, select the state called Always at the bottom of the list.
+
+ Drag the desired animations into the AO window.
+
+
+
+
+NOTES:
+
+
+ Any animations added to the Always state will always play continuously, no matter which animation state is active.
+
+ Animations in the Always state can be optionally cycled and randomized.
+
+ The Always state also supports animation grouping.
+
+
+
+Independent Animation Tracks
+
+
+
+
+This new feature allows multiple distinct animation tracks to run for individual animation states simultaneously.
+
+
+
+Tracks allow you to set one or more animations that will always play, but unlike the dedicated Always state above, tracks will only play in the animation state the track is assigned to.
+
+
+ In the AO floater, the track list is a new drop-down menu, initially labelled “Main,” under the animation state list. Main is the default track (Track 0).
+
+ Select the AO set and the animation state you want to add a track to.
+
+ To add a new track, click the + button to the right of the track drop-down.
+
+ Drag the desired animations from inventory into the track.
+
+
+
+
+NOTES:
+
+
+ You cannot rename the tracks; they will be automatically named Track 1, Track 2, and so on.
+
+ To delete a track, you need to delete all the animations in the track & then the track will automatically be deleted.
+
+ You cannot delete an empty track - you need to add an animation to the track and then remove the animation to delete the track.
+
+ Tracks do not support animation grouping.
+
+
+
+
+
+
+
+See this page for documentation on Firestorm 7.2.4 and earlier.
+
+
+
+1) 
+Note: Animation priority will always have precedence; if the animation in the furniture has higher priority than the one in your animation set, it will be used regardless of how you have this checkbox set. Animation priority is set at upload and cannot be changed afterward, not even by the creator - unless the creator uploads again, and sets a different priority.
+2) 
+Therefore, avoid dragging items into it. Should you do so by mistake, please refer to this page to see how to fix this.
+
+                    
+                
+
+                
+
+                                        
+                         animation_overrider.txt Last modified: 2026/11/03 02:25by anastasia.horngold                    
+                    
+                    
+                
+
+            
+
+            
+        
+
+    
+
+    
+        
+
+
+    
+    
+                    
+
+    
+        
+        
+                        
+                                
+            
+                Except where otherwise noted, content on this wiki is licensed under the following license:CC Attribution-Noncommercial-Share Alike 4.0 International            
+                    
+
+        
+            
+
+    
+
+        
+            
+                
+            
+        
+
+        
+            
+                
+            
+        
+
+        
+            
+                
+            
+        
+
+        
+            
+                
+            
+        
+
+        
+            
+                
+            
+        
+
+    
+
+
+
+        
+
+    
+
+
+
+    
+
+    
+            
+
+            
+        
+        
+        
+    
+
+    
+
+
+
+
+
