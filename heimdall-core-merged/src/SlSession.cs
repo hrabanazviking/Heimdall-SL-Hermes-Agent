@@ -1,4 +1,4 @@
-using System.Text.Json.Nodes;
+﻿using System.Text.Json.Nodes;
 using LibreMetaverse;
 using OpenMetaverse;
 using OpenMetaverse.Assets;
@@ -52,6 +52,9 @@ public sealed class SlSession : ISlSession, IRlvWorld
     private static readonly TimeSpan RlvOutfitCacheTtl = TimeSpan.FromSeconds(60);
     // ---- HB-13 pending script dialogs (packet + IPC threads) ----
     private readonly PendingDialogRegistry _dialogs = new();
+    // HB-4: WebRTC voice (VoiceSupport wraps the vendored
+    // LibreMetaverse.Voice.WebRTC session over this same GridClient).
+    private readonly VoiceSupport _voice;
     private Vector3 _lastPosition = Vector3.Zero;
     private bool _loggedIn;
 
@@ -61,6 +64,7 @@ public sealed class SlSession : ISlSession, IRlvWorld
     {
         _config = config;
         _rlv = new RlvEngine(this, o => Emit(o["event"]?.GetValue<string>() ?? "RlvEvent", o));
+        _voice = new VoiceSupport(_client, simulated: false, Emit);
         WireEvents();
         _positionTimer = new Timer(_ => PublishPosition(), null,
             TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(1));
@@ -285,6 +289,7 @@ public sealed class SlSession : ISlSession, IRlvWorld
     public void Logout()
     {
         if (!_loggedIn) return;
+        try { _voice.Stop(); } catch { }
         StopMovementInternal();
         _loggedIn = false;
         _rlv.OnLogout();
@@ -455,6 +460,26 @@ public sealed class SlSession : ISlSession, IRlvWorld
                 ScanVoiceOsd((OSDMap)value, depth + 1, keys, found, ref channelScheme);
         }
     }
+
+    // ---------------- HB-4: WebRTC voice session ----------------
+
+    public (string? failure, JsonObject result) VoiceStart()
+    {
+        if (!_loggedIn) return ("not_logged_in", _voice.StatusJson());
+        return _voice.Start();
+    }
+
+    public JsonObject VoiceStop() => _voice.Stop();
+
+    public (string? failure, JsonObject result) VoiceSay(string path)
+    {
+        if (!_loggedIn) return ("not_logged_in", _voice.StatusJson());
+        return _voice.Say(path);
+    }
+
+    public JsonObject VoiceStatus() => _voice.StatusJson();
+
+    public JsonObject VoiceDiag() => _voice.DiagJson();
 
     // ---------------- Locomotion ----------------
 
@@ -628,6 +653,7 @@ public sealed class SlSession : ISlSession, IRlvWorld
         ["position"] = _loggedIn ? Pos(_client.Self.SimPosition) : null,
         ["movement_state"] = _moveState,
         ["follow_target"] = _followTarget,
+        ["voice"] = _voice.StatusJson(),
         ["core_version"] = CoreInfo.CoreVersion,
         ["dotnet_runtime"] = CoreInfo.DotNetRuntime,
         ["libremetaverse_version"] = CoreInfo.LibreMetaverseVersion,
@@ -1722,6 +1748,7 @@ public sealed class SlSession : ISlSession, IRlvWorld
 
     public void Dispose()
     {
+        try { _voice.Stop(); } catch { }
         try { CancelFollow(); } catch { }
         _positionTimer.Dispose();
         if (_loggedIn) Logout();

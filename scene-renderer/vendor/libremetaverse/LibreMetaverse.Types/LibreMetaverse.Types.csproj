@@ -3,7 +3,7 @@
     <AssemblyName>LibreMetaverse.Types</AssemblyName>
     <PackageId>LibreMetaverse.Types</PackageId>
     <Description>Core type library for LibreMetaverse, providing foundational data types such as UUID, Vector2/3/4, Quaternion, Color4, and other primitives used across the LibreMetaverse ecosystem.</Description>
-    <TargetFrameworks>netstandard2.0;net8.0;net9.0;net10.0</TargetFrameworks>
+    <TargetFrameworks>net8.0</TargetFrameworks> <!-- HB-4 build adaptation: trimmed to net8.0 in this worktree copy (host SDK 8.0.427; the Core is net8.0) -->
     <Nullable>enable</Nullable>
     <OutputType>Library</OutputType>
     <RootNamespace>LibreMetaverse</RootNamespace>

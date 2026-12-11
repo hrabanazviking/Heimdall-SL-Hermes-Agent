@@ -112,7 +112,7 @@ namespace LibreMetaverse.Voice.WebRTC
             catch { }
         }
 
-        private int? ToInt(JsonData? d)
+        private static int? ToInt(JsonData? d)
         {
             try
             {
@@ -126,7 +126,7 @@ namespace LibreMetaverse.Voice.WebRTC
             catch { }
             return null;
         }
-        private bool? ToBool(JsonData? d)
+        private static bool? ToBool(JsonData? d)
         {
             try
             {
@@ -138,6 +138,22 @@ namespace LibreMetaverse.Voice.WebRTC
             }
             catch { }
             return null;
+        }
+
+        // HB-4 Worker H: speaking-state parse for one per-peer entry,
+        // extracted as a pure static so it is unit-testable without a
+        // GridClient/Sdl3Audio. "p" (power, int) and "v" (VAD voice
+        // activity, bool) are read independently; an entry carrying
+        // BOTH (the normal speaking case, spec S4.4) yields both.
+        // "V" (server version string) is deliberately NOT consulted.
+        public static VoiceSession.PeerAudioState ParsePeerAudioState(JsonData peerMap)
+        {
+            var state = new VoiceSession.PeerAudioState();
+            if (peerMap == null || !peerMap.IsObject) return state;
+            IDictionary d = peerMap;
+            if (d.Contains("p")) state.Power = ToInt(peerMap["p"]);
+            if (d.Contains("v")) state.VoiceActive = ToBool(peerMap["v"]);
+            return state;
         }
 
         // Process LitJson-formatted data channel messages (preferred path)
@@ -167,9 +183,18 @@ namespace LibreMetaverse.Voice.WebRTC
                     IDictionary peerDict = peerMap;
                     var state = new VoiceSession.PeerAudioState();
                     Peers.AddOrUpdate(peerId, new OSDMap(), (k, v) => v);
-                    if (peerDict != null && peerDict.Contains("p")) state.Power = ToInt(peerMap["p"]);
-                    if (peerDict != null && peerDict.Contains("V")) state.VoiceActive = ToBool(peerMap["V"]);
-                    else if (peerDict != null && peerDict.Contains("v")) state.VoiceActive = ToBool(peerMap["v"]);
+                    // HB-4 Worker H fix: "p" and "v" parse INDEPENDENTLY.
+                    // The old code chained them through the legacy "V" key:
+                    // if "V" was present, "v" was never read (else-if). Per
+                    // spec S4.4, "V" is NOT voice activity at all -- it is the
+                    // voice SERVER VERSION string, meaningful only on the
+                    // entry keyed by our own agent id. A self entry carrying
+                    // {"V": "<version>", "v": true, "p": 87} therefore lost
+                    // its v/p verdict entirely, and ToBool(version-string)
+                    // yielded null. "V" is now ignored for speaking state.
+                    var parsed = ParsePeerAudioState(peerMap);
+                    state.Power = parsed.Power;
+                    state.VoiceActive = parsed.VoiceActive;
 
                     try
                     {

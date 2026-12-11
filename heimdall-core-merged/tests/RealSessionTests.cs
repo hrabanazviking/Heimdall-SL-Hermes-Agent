@@ -1,4 +1,4 @@
-using System.Text.Json.Nodes;
+﻿using System.Text.Json.Nodes;
 using Heimdall.Core;
 using Xunit;
 
@@ -101,6 +101,31 @@ public sealed class RealSessionTests : IDisposable
         Assert.False(result["available"]!.GetValue<bool>());
         Assert.Equal("not_logged_in", result["error"]!.GetValue<string>());
         Assert.Null(result["voice_server_type"]);
+    }
+
+    [Fact]
+    public void VoiceStartBeforeLoginIsHonestAndOffline()
+    {
+        // HB-4: the real session refuses voice_start before login
+        // without touching the grid, and voice state is shape-only.
+        var reply = Handle("voice_start");
+        Assert.Equal("error", reply["status"]!.GetValue<string>());
+        Assert.Equal("not_logged_in", reply["error"]!.GetValue<string>());
+        var status = Handle("status");
+        var voice = status["result"]!["voice"]!;
+        Assert.False(voice["active"]!.GetValue<bool>());
+        Assert.False(voice["simulated"]!.GetValue<bool>());
+        Assert.Null(voice["channel_uri"]);
+        Assert.Null(voice["voice_credentials"]);
+        Assert.Null(voice["viewer_session"]);
+    }
+
+    [Fact]
+    public void VoiceStopWhenIdleIsOk()
+    {
+        var reply = Handle("voice_stop");
+        Assert.Equal("ok", reply["status"]!.GetValue<string>());
+        Assert.False(reply["result"]!["active"]!.GetValue<bool>());
     }
 
     [Fact]

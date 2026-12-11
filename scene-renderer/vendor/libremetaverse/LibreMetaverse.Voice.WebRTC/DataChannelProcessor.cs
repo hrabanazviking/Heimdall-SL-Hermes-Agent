@@ -190,6 +190,17 @@ namespace LibreMetaverse.Voice.WebRTC
         {
             if (string.IsNullOrWhiteSpace(msg)) return;
 
+            // HB-4 Worker H: SLData raw-shape tap (types only, self/other
+            // labels, mode-600 file). Runs before parsing so EVERY inbound
+            // message is recorded, parseable or not.
+            try
+            {
+                string? selfId = null;
+                try { selfId = _client?.Self?.AgentID.ToString(); } catch { }
+                VoiceDiagnostics.AppendSlDataShape(msg, selfId);
+            }
+            catch { }
+
             try
             {
                 JsonData? root = null;

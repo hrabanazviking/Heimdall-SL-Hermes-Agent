@@ -1,4 +1,4 @@
-using System.Text.Json.Nodes;
+﻿using System.Text.Json.Nodes;
 using OpenMetaverse.Assets;
 using OpenMetaverse.Imaging;
 
@@ -28,6 +28,8 @@ public sealed class SimulatedSession : ISlSession, IRlvWorld
 
     // ---------------- HB-13 fixtures: dialogs, folder items, notecard ----------------
     private readonly PendingDialogRegistry _dialogs = new();
+    // HB-4 fixture voice: same VoiceSupport state machine, no grid.
+    private readonly VoiceSupport _voice;
     /// <summary>Replies recorded by the fixture DialogReply, for tests.</summary>
     public List<(int Channel, int ButtonIndex, string ButtonLabel, string ObjectUuid)> DialogReplies { get; } = new();
 
@@ -56,6 +58,7 @@ public sealed class SimulatedSession : ISlSession, IRlvWorld
     public SimulatedSession()
     {
         _rlv = new RlvEngine(this, o => Emit(o["event"]?.GetValue<string>() ?? "RlvEvent", o));
+        _voice = new VoiceSupport(null, simulated: true, (n, p) => Emit(n, p));
     }
 
     public event Action<JsonObject>? EventEmitted;
@@ -89,6 +92,7 @@ public sealed class SimulatedSession : ISlSession, IRlvWorld
     public void Logout()
     {
         if (!_loggedIn) return;
+        _voice.Stop();
         _loggedIn = false;
         _moveState = "idle";
         _followTarget = null;
@@ -237,6 +241,26 @@ public sealed class SimulatedSession : ISlSession, IRlvWorld
         },
         ["note"] = "fixture answer; not a grid reading",
     };
+
+    // ---------------- HB-4 voice fixture (parity) ----------------
+
+    public (string? failure, JsonObject result) VoiceStart()
+    {
+        if (!_loggedIn) return ("not_logged_in", _voice.StatusJson());
+        return _voice.Start();
+    }
+
+    public JsonObject VoiceStop() => _voice.Stop();
+
+    public (string? failure, JsonObject result) VoiceSay(string path)
+    {
+        if (!_loggedIn) return ("not_logged_in", _voice.StatusJson());
+        return _voice.Say(path);
+    }
+
+    public JsonObject VoiceStatus() => _voice.StatusJson();
+
+    public JsonObject VoiceDiag() => _voice.DiagJson();
 
     // ---------------- Locomotion fixture (parity) ----------------
 
@@ -531,6 +555,7 @@ public sealed class SimulatedSession : ISlSession, IRlvWorld
         ["position"] = _loggedIn ? FixturePos() : null,
         ["movement_state"] = _moveState,
         ["follow_target"] = _followTarget,
+        ["voice"] = _voice.StatusJson(),
     };
 
     // ---------------- Bundle 7 fixtures: walk, objects, profiles, worn ----------------

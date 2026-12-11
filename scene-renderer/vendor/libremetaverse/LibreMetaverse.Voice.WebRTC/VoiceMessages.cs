@@ -53,11 +53,16 @@ namespace LibreMetaverse.Voice.WebRTC
                 { "type", "offer" },
                 { "sdp", Sdp },
             };
+            map.Add("jsep", jsep);
             if (ParcelId > -1)
             {
-                jsep["parcel_location_id"] = ParcelId;
+                // HB-4 fix (protocol spec SS3.2, Linden llvoicewebrtc.cpp): the
+                // field is named parcel_local_id and sits at the TOP level of
+                // the provision body, not inside jsep. Upstream shipped it as
+                // "parcel_location_id" inside jsep, which the simulator does
+                // not read there.
+                map["parcel_local_id"] = ParcelId;
             }
-            map.Add("jsep", jsep);
             map.Add("channel_type", "local");
             map.Add("voice_server_type", "webrtc");
 
@@ -68,7 +73,7 @@ namespace LibreMetaverse.Voice.WebRTC
         {
             var jsep = (OSDMap)map["jsep"];
             Sdp = jsep["sdp"].AsString();
-            ParcelId = jsep["parcel_location_id"].AsInteger();
+            ParcelId = map.ContainsKey("parcel_local_id") ? map["parcel_local_id"].AsInteger() : -1; // HB-4 fix: top-level parcel_local_id (see Serialize)
         }
     }
 

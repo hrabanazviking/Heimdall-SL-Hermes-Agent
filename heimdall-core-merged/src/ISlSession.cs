@@ -1,4 +1,4 @@
-using System.Text.Json.Nodes;
+﻿using System.Text.Json.Nodes;
 
 namespace Heimdall.Core;
 
@@ -89,6 +89,24 @@ public interface ISlSession : IDisposable
     /// account and never opens a voice session.
     /// </summary>
     JsonObject VoiceInfo();
+
+    // ---------------- HB-4: WebRTC voice session ----------------
+    /// <summary>Start the parcel voice session (spec gate +
+    /// provision in VoiceSupport). Result is the shape-only voice
+    /// status; raw channel material never crosses this seam.</summary>
+    (string? failure, JsonObject result) VoiceStart();
+    /// <summary>Stop the voice session (logout POST + peer close
+    /// in the real session). Result is the voice status.</summary>
+    JsonObject VoiceStop();
+    /// <summary>Play an audio file into the voice peer as her
+    /// microphone. The path is a local file on the Core host.</summary>
+    (string? failure, JsonObject result) VoiceSay(string path);
+    /// <summary>Shape-only voice state, folded into Status().</summary>
+    JsonObject VoiceStatus();
+    /// <summary>HB-4 Worker H: on-demand voice diagnostic snapshot
+    /// (peer/ICE/data-channel states + real RTP counters from the
+    /// live peer). Never folded into status polling.</summary>
+    JsonObject VoiceDiag();
 
     /// <summary>
     /// Walk (or run) to a region-local position via autopilot.

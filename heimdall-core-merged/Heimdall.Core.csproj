@@ -1,11 +1,16 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <!-- Heimdall.Core — the Second Life body (Phase 2, slice 2).
-       LibreMetaverse pinned at 2.6.4: the version the architecture
-       corpus (Heimdall_Architecture_Game_Plan.md §6.2) targets and
-       whose API surface was verified by reflection on the build host
-       2026-10-29. The 3.x line split the packages and is not targeted
-       by any corpus code; do not bump without a corpus-wide review. -->
+       HB-4 (2026-12-10): LibreMetaverse is unified on ONE source of
+       truth — the vendored tree copied to ../vendor-libremetaverse
+       (upstream cinderblocks/libremetaverse master, the same tree
+       scene-renderer vendors) — because the WebRTC voice library
+       (LibreMetaverse.Voice.WebRTC) exists only there; the pinned
+       NuGet 2.6.4 package has no voice assemblies, and mixing the
+       NuGet core with the vendored voice project would split type
+       identity. The vendored copy carries the HB-4 protocol-spec
+       fixes (see HB4_CAMPAIGN_RECORD.md). The 2.6.4 pin's warning
+       stands for any FUTURE bump: no corpus-wide review, no bump. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net8.0</TargetFramework>
@@ -16,7 +21,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="LibreMetaverse" Version="2.6.4" />
+    <!-- SetTargetFramework pins the multi-targeted vendored projects
+         (netstandard2.0;net8.0;net9.0;net10.0) to net8.0: this host's
+         SDK is 8.0.427 and the Core targets net8.0. -->
+    <ProjectReference Include="..\vendor-libremetaverse\LibreMetaverse\LibreMetaverse.csproj" SetTargetFramework="TargetFramework=net8.0" />
+    <ProjectReference Include="..\vendor-libremetaverse\LibreMetaverse.Voice.WebRTC\LibreMetaverse.Voice.WebRTC.csproj" SetTargetFramework="TargetFramework=net8.0" />
   </ItemGroup>
 
   <!-- The test project lives under tests/; keep its sources out of

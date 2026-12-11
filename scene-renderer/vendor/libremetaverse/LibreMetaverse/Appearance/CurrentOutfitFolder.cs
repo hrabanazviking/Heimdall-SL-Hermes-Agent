@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2006-2016, openmetaverse.co
  * Copyright (c) 2021-2025, Sjofn LLC.
  * All rights reserved.
@@ -258,7 +258,7 @@ namespace LibreMetaverse.Appearance
         {
             try
             {
-                e.Simulator.Caps?.CapabilitiesReceived -= Simulator_OnCapabilitiesReceived;
+                if (e.Simulator.Caps != null) e.Simulator.Caps.CapabilitiesReceived -= Simulator_OnCapabilitiesReceived; // HB-4 build adaptation: guarded form of ?. event -= (C# 12)
 
                 var currentSim = client.Network.CurrentSim;
                 if (e.Simulator == currentSim && !initializedCOF)

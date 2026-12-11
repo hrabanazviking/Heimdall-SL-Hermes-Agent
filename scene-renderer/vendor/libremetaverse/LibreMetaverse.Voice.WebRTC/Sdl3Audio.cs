@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2025, Sjofn LLC
  * All rights reserved.
  *
@@ -48,6 +48,14 @@ namespace LibreMetaverse
         public event Action<bool>? OnPlaybackActiveChanged;
         public event Action<bool>? OnRecordingActiveChanged;
         public event Action<uint, byte[]>? OnAudioSourceEncodedSample;
+
+        // HB-4 addition: PCM tap of REMOTE audio. PlayRtpPacket decodes each
+        // inbound Opus payload to 48 kHz mono PCM for the SDL sink; this
+        // event carries that same PCM (ssrc, samples, sampleRate) so a host
+        // can spool heard speech to disk (the STT feed) instead of / in
+        // addition to local speakers. Additive only; default behaviour
+        // (SDL playback) is unchanged when nobody subscribes.
+        public event Action<uint, short[], int>? OnRemoteAudioPcm;
 
         public bool PlaybackActive { get; private set; } = false;
         public bool RecordingActive { get; private set; } = false;
@@ -394,6 +402,15 @@ namespace LibreMetaverse
         }
 
         // File playback and raw stream support
+        // HB-4 Worker H: file-playback proof counters for voice_diag.
+        // FilePlaybackFramesSent counts encoded frames actually raised
+        // on OnAudioSourceEncodedSample by the file player (the same
+        // event VoiceSession wires to pc.SendAudio); it proves the
+        // playback task ran at pace, separately from RTP counters.
+        public long FilePlaybackFramesSent { get; private set; }
+        public bool FilePlaybackActive => _filePlaybackActive;
+        public string? FilePlaybackPath => _filePlaybackPath;
+
         private Task? _filePlaybackTask;
         private CancellationTokenSource? _filePlaybackCts;
         private bool _filePlaybackLoop = false;
@@ -488,7 +505,8 @@ namespace LibreMetaverse
                                     { 
                                         try 
                                         { 
-                                            OnAudioSourceEncodedSample?.Invoke((uint)frameSize, encoded); 
+                                            OnAudioSourceEncodedSample?.Invoke((uint)frameSize, encoded);
+                                            FilePlaybackFramesSent++;
                                             framesProcessed++;
                                             //if (framesProcessed % 50 == 0)
                                             //{
@@ -958,6 +976,10 @@ namespace LibreMetaverse
                         pcmSample[i] = (short)v;
                     }
                 }
+
+                // HB-4: feed the PCM tap with the decoded remote audio
+                // (post-gain clone; the SDL sink path below is unchanged).
+                try { OnRemoteAudioPcm?.Invoke(ssrc, (short[])pcmSample.Clone(), 48000); } catch { }
 
                 var pcmBytes = pcmSample.SelectMany(BitConverter.GetBytes).ToArray();
 

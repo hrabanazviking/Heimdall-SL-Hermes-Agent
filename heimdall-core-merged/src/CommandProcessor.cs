@@ -1,4 +1,4 @@
-using System.Text.Json.Nodes;
+﻿using System.Text.Json.Nodes;
 
 namespace Heimdall.Core;
 
@@ -111,6 +111,30 @@ public sealed class CommandProcessor
                 failure = null;
                 result = _session.VoiceInfo();
                 break;
+            case "voice_start":
+            {
+                var vs = _session.VoiceStart();
+                failure = vs.failure;
+                result = vs.result;
+                break;
+            }
+            case "voice_diag":
+                failure = null;
+                result = _session.VoiceDiag();
+                break;
+            case "voice_stop":
+                failure = null;
+                result = _session.VoiceStop();
+                break;
+            case "voice_say":
+            {
+                var path = Str(wire, "path");
+                if (path.Length == 0) path = Str(wire, "file");
+                var vy = _session.VoiceSay(path);
+                failure = vy.failure;
+                result = vy.result;
+                break;
+            }
             case "ping":
             case "status":
             case "get_status":

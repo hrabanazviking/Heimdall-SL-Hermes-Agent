@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2006-2016, openmetaverse.co
  * Copyright (c) 2024-2025, Sjofn LLC.
  * All rights reserved.
@@ -509,8 +509,7 @@ namespace OpenMetaverse
             Client.Network?.RegisterCallback(PacketType.RebakeAvatarTextures, RebakeAvatarTexturesHandler);
 
             if (Client.Objects != null) Client.Objects.ObjectUpdate += Objects_AttachmentUpdate;
-            Client.Network?.Disconnected += Network_OnDisconnected;
-            Client.Network?.SimChanged += Network_OnSimChanged;
+            if (Client.Network != null) { Client.Network.Disconnected += Network_OnDisconnected; Client.Network.SimChanged += Network_OnSimChanged; } // HB-4 build adaptation: guarded form of ?. event += (C# 12)
 
             // Initialize TextureData instances for the Textures array now that TextureData is a class
             for (var i = 0; i < Textures.Length; i++)

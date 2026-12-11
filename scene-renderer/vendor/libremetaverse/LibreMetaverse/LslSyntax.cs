@@ -1,4 +1,4 @@
-/*
+﻿/*
  * Copyright (c) 2025, Sjofn LLC.
  * All rights reserved.
  *
@@ -221,7 +221,7 @@ namespace LibreMetaverse
 
         private void Simulator_OnCapabilitiesReceived(object? sender, CapabilitiesReceivedEventArgs e)
         {
-            e.Simulator.Caps?.CapabilitiesReceived -= Simulator_OnCapabilitiesReceived;
+            if (e.Simulator.Caps != null) e.Simulator.Caps.CapabilitiesReceived -= Simulator_OnCapabilitiesReceived; // HB-4 build adaptation: guarded form of ?. event -= (C# 12)
 
             var syntaxId = e.Simulator.Features.Get(SYNTAX_FEATURE_IDENTIFIER);
             var caps = e.Simulator.Caps;

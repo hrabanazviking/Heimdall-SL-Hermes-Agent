@@ -1,4 +1,4 @@
-using System.Net.Sockets;
+﻿using System.Net.Sockets;
 using System.Text;
 using System.Text.Json.Nodes;
 using Heimdall.Core;
@@ -231,6 +231,124 @@ public sealed class IpcContractTests : IDisposable
         Assert.True(stop["result"]!["stopped"]!.GetValue<bool>());
         var after = SendCommand(new JsonObject { ["id"] = "5", ["cmd"] = "status" });
         Assert.Equal("idle", after["result"]!["movement_state"]!.GetValue<string>());
+    }
+
+    // ---------------- HB-4: voice commands (fixture parity) ----------------
+
+    [Fact]
+    public void VoiceStartStopRoundTripsAndStatusCarriesVoice()
+    {
+        SendCommand(new JsonObject { ["id"] = "1", ["cmd"] = "login" });
+        var start = SendCommand(new JsonObject { ["id"] = "2", ["cmd"] = "voice_start" });
+        Assert.Equal("ok", start["status"]!.GetValue<string>());
+        Assert.True(start["result"]!["active"]!.GetValue<bool>());
+        Assert.Equal("connected", start["result"]!["state"]!.GetValue<string>());
+        Assert.True(start["result"]!["simulated"]!.GetValue<bool>());
+        // Shape-only: the fixture status must never carry credential-shaped keys.
+        Assert.Null(start["result"]!["channel_uri"]);
+        Assert.Null(start["result"]!["voice_credentials"]);
+        Assert.Null(start["result"]!["viewer_session"]);
+        var status = SendCommand(new JsonObject { ["id"] = "3", ["cmd"] = "status" });
+        Assert.True(status["result"]!["voice"]!["active"]!.GetValue<bool>());
+        var stop = SendCommand(new JsonObject { ["id"] = "4", ["cmd"] = "voice_stop" });
+        Assert.Equal("ok", stop["status"]!.GetValue<string>());
+        Assert.False(stop["result"]!["active"]!.GetValue<bool>());
+        Assert.Equal("idle", stop["result"]!["state"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public void VoiceSayPlaysAnExistingFileAndRefusesMissingOnes()
+    {
+        SendCommand(new JsonObject { ["id"] = "1", ["cmd"] = "login" });
+        var notStarted = SendCommand(new JsonObject
+        {
+            ["id"] = "2", ["cmd"] = "voice_say", ["path"] = "/tmp/whatever.wav",
+        });
+        Assert.Equal("error", notStarted["status"]!.GetValue<string>());
+        Assert.Equal("voice_not_started", notStarted["error"]!.GetValue<string>());
+        SendCommand(new JsonObject { ["id"] = "3", ["cmd"] = "voice_start" });
+        var missing = SendCommand(new JsonObject
+        {
+            ["id"] = "4", ["cmd"] = "voice_say", ["path"] = "/tmp/hb4-no-such-file.wav",
+        });
+        Assert.Equal("error", missing["status"]!.GetValue<string>());
+        Assert.Equal("audio_file_not_found", missing["error"]!.GetValue<string>());
+        var fixture = Path.Combine(Path.GetTempPath(), "hb4-voice-say-fixture.wav");
+        File.WriteAllBytes(fixture, new byte[] { 0x52, 0x49, 0x46, 0x46 });
+        try
+        {
+            var say = SendCommand(new JsonObject
+            {
+                ["id"] = "5", ["cmd"] = "voice_say", ["path"] = fixture,
+            });
+            Assert.Equal("ok", say["status"]!.GetValue<string>());
+            Assert.Equal(fixture, say["result"]!["last_say_path"]!.GetValue<string>());
+        }
+        finally { File.Delete(fixture); }
+    }
+
+    [Fact]
+    public void VoiceDiagAnswersWithShapeOnlyCounters()
+    {
+        SendCommand(new JsonObject { ["id"] = "1", ["cmd"] = "login" });
+        SendCommand(new JsonObject { ["id"] = "2", ["cmd"] = "voice_start" });
+        var diag = SendCommand(new JsonObject { ["id"] = "3", ["cmd"] = "voice_diag" });
+        Assert.Equal("ok", diag["status"]!.GetValue<string>());
+        var r = diag["result"]!;
+        Assert.Equal("connected", r["state"]!.GetValue<string>());
+        Assert.True(r["simulated"]!.GetValue<bool>());
+        // No live peer in fixture mode: states/counters are honest nulls,
+        // never placeholders, and no secret-shaped keys cross the seam.
+        Assert.Null(r["pc_state"]);
+        Assert.Null(r["rtp_out_packets"]);
+        Assert.Null(r["channel_uri"]);
+        Assert.Null(r["viewer_session"]);
+    }
+
+    [Fact]
+    public void VoiceCommandsBeforeLoginAreErrors()
+    {
+        var start = SendCommand(new JsonObject { ["id"] = "1", ["cmd"] = "voice_start" });
+        Assert.Equal("error", start["status"]!.GetValue<string>());
+        Assert.Equal("not_logged_in", start["error"]!.GetValue<string>());
+        var say = SendCommand(new JsonObject
+        {
+            ["id"] = "2", ["cmd"] = "voice_say", ["path"] = "/tmp/x.wav",
+        });
+        Assert.Equal("error", say["status"]!.GetValue<string>());
+        Assert.Equal("not_logged_in", say["error"]!.GetValue<string>());
+    }
+
+    [Fact]
+    public void HeardAudioTapWritesWavAndSpeakingEvents()
+    {
+        var dir = Path.Combine(Path.GetTempPath(), "hb4-heard-" + Guid.NewGuid().ToString("N")[..8]);
+        try
+        {
+            var tap = new HeardAudioTap(dir);
+            tap.AddPcm("00000000-0000-0000-0000-0000000000b1", new short[4800], 48000);
+            tap.AppendSpeaking("00000000-0000-0000-0000-0000000000b1", true, 96);
+            tap.Flush();
+            Assert.NotNull(tap.LastFile);
+            var wav = Path.Combine(dir, tap.LastFile!);
+            Assert.True(File.Exists(wav));
+            // 44-byte RIFF header + 4800 samples * 2 bytes.
+            Assert.Equal(44 + 4800 * 2, new FileInfo(wav).Length);
+            var lines = File.ReadAllLines(tap.EventsPath);
+            Assert.Equal(2, lines.Length);
+            var speaking = JsonNode.Parse(lines[0])!.AsObject();
+            Assert.Equal("speaking", speaking["kind"]!.GetValue<string>());
+            Assert.True(speaking["v"]!.GetValue<bool>());
+            Assert.Equal(96, speaking["p"]!.GetValue<int>());
+            var audio = JsonNode.Parse(lines[1])!.AsObject();
+            Assert.Equal("audio", audio["kind"]!.GetValue<string>());
+            Assert.Equal(tap.LastFile, audio["file"]!.GetValue<string>());
+            Assert.Equal(4800, audio["samples"]!.GetValue<int>());
+        }
+        finally
+        {
+            if (System.IO.Directory.Exists(dir)) System.IO.Directory.Delete(dir, true);
+        }
     }
 
     [Fact]

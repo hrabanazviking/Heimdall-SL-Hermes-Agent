@@ -35,6 +35,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
+using System.Net.Http;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -97,6 +98,14 @@ namespace LibreMetaverse.Voice.WebRTC
         public event Action<Dictionary<UUID, int>>? OnGainMapReceived;
 
         public UUID SessionId { get; private set; }
+
+        // HB-4 fix (spec 3.2/3.4): viewer_session is an opaque STRING the
+        // viewer echoes verbatim in every signaling/logout body. Upstream
+        // kept only its AsUUID() parse, so a non-UUID session string would
+        // silently echo as UUID.Zero. The raw string is held here, in
+        // memory only, and preferred by every payload builder below.
+        private string? _viewerSessionRaw;
+        private OSD ViewerSessionOsd => !string.IsNullOrEmpty(_viewerSessionRaw) ? new OSDString(_viewerSessionRaw) : (OSD)SessionId;
         public string SdpLocal => PeerConnection?.localDescription?.sdp?.ToString() ?? string.Empty;
         public string SdpRemote => PeerConnection?.remoteDescription?.sdp?.ToString() ?? string.Empty;
 
@@ -161,7 +170,41 @@ namespace LibreMetaverse.Voice.WebRTC
         private readonly long lastRtcpSentTicks = 0;
         private readonly MediaStreamTrack? _remoteAudioTrack;
 
-        internal VoiceSession(Sdl3Audio audioDevice, ESessionType type, GridClient client, IVoiceLogger? logger = null)
+        // HB-4 Worker H: SendAudio seam counters (frames handed to the
+        // live peer connection). Interlocked-updated from the audio
+        // callbacks; read only by GetVoiceDiag (voice_diag IPC).
+        private long _sendAudioCalls;
+        private long _sendAudioBytes;
+
+        // HB-4 Worker H: on-demand diagnostic snapshot for voice_diag.
+        // RTP counters are the REAL RTCP-session counters of the live
+        // peer (SIPSorcery 8.0.23 has no RTCPeerConnection.GetStats;
+        // RTCPSession.PacketsSentCount/OctetsSentCount are the counters
+        // its sender reports are built from). Null when no peer / no
+        // audio stream yet -- never a placeholder value.
+        public (string? PcState, string? IceState, string? DcState, string? DcLabel, long? RtpOutPackets, long? RtpOutBytes, long? RtpInPackets, long? RtpInBytes, long SendAudioCalls, long SendAudioBytes) GetVoiceDiag()
+        {
+            var pc = PeerConnection;
+            if (pc == null) return (null, null, null, null, null, null, null, null, Interlocked.Read(ref _sendAudioCalls), Interlocked.Read(ref _sendAudioBytes));
+            long? outP = null, outB = null, inP = null, inB = null;
+            try
+            {
+                var rtcp = pc.AudioStream?.RtcpSession ?? pc.AudioRtcpSession;
+                if (rtcp != null)
+                {
+                    outP = Convert.ToInt64(rtcp.PacketsSentCount);
+                    outB = Convert.ToInt64(rtcp.OctetsSentCount);
+                    inP = Convert.ToInt64(rtcp.PacketsReceivedCount);
+                    inB = Convert.ToInt64(rtcp.OctetsReceivedCount);
+                }
+            }
+            catch { }
+            string? dcState = null; string? dcLabel = null;
+            try { var dc = DataChannel; if (dc != null) { dcState = dc.readyState.ToString(); dcLabel = dc.label; } } catch { }
+            return (pc.connectionState.ToString(), pc.iceConnectionState.ToString(), dcState, dcLabel, outP, outB, inP, inB, Interlocked.Read(ref _sendAudioCalls), Interlocked.Read(ref _sendAudioBytes));
+        }
+
+        public VoiceSession(Sdl3Audio audioDevice, ESessionType type, GridClient client, IVoiceLogger? logger = null) // HB-4 fix: was internal; the Heimdall Core drives a LOCAL VoiceSession directly (VoiceManager.ConnectPrimaryRegion misclassifies parcel sessions as multiagent, spec 2.3)
         {
             Client = client;
             AudioDevice = audioDevice;
@@ -187,6 +230,8 @@ namespace LibreMetaverse.Voice.WebRTC
             {
                 var token = linked.Token;
 
+                // HB-4 Worker H: the SLData shape tap is per-session.
+                try { VoiceDiagnostics.ResetSlDataShapes(); } catch { }
                 PeerConnection = await CreatePeerConnection(token).ConfigureAwait(false);
                 iceTrickleTask = IceTrickleStart(token);
 
@@ -196,7 +241,7 @@ namespace LibreMetaverse.Voice.WebRTC
         }
 
         // Helper that posts to caps and returns deserialized OSD, with retries and timeout handling
-        private async Task<OSD> PostCapsWithRetries(Uri cap, OSD payload, int maxAttempts = 10, TimeSpan? timeout = null, CancellationToken ct = default)
+        private async Task<OSD> PostCapsWithRetries(Uri cap, OSD payload, int maxAttempts = 10, TimeSpan? timeout = null, CancellationToken ct = default, string? capName = null)
         {
             if (cap == null) throw new VoiceException("Capability URI is null.");
             if (timeout == null) timeout = TimeSpan.FromSeconds(10);
@@ -224,6 +269,16 @@ namespace LibreMetaverse.Voice.WebRTC
                     else
                     {
                         var (response, data, err) = await tcs.Task.ConfigureAwait(false);
+                        // HB-4 Worker F: on a non-success HTTP status, capture the sim's error body privately (cap NAME + status + body only; never URL/request/SDP/headers) before any parsing/sanitizing can cut it.
+                        try
+                        {
+                            if (response is HttpResponseMessage hrm && (int)hrm.StatusCode >= 400)
+                            {
+                                var bodyText = data != null ? Encoding.UTF8.GetString(data) : string.Empty;
+                                VoiceDiagnostics.WriteErrorCapture(capName ?? "unknown", (int)hrm.StatusCode, hrm.ReasonPhrase ?? hrm.StatusCode.ToString(), bodyText);
+                            }
+                        }
+                        catch { }
                         if (err != null)
                         {
                             lastEx = err;
@@ -342,12 +397,10 @@ namespace LibreMetaverse.Voice.WebRTC
             {
                 new RTCIceServer { urls = "stun:stun1.agni.secondlife.io:3478" },
                 new RTCIceServer { urls = "stun:stun2.agni.secondlife.io:3478" },
-                new RTCIceServer { urls = "stun:stun3.agni.secondlife.io:3478" },
-                new RTCIceServer { urls = "stun:stun1.agni.secondlife.io:3478" },
-                new RTCIceServer { urls = "stun:stun.l.google.com:19302" },
-                new RTCIceServer { urls = "stun:stun2.l.google.com:19302" },
-                new RTCIceServer { urls = "stun:stun.nextcloud.com:443" },
-                new RTCIceServer { urls = "stun:stun.twilio.com:3478" }
+                new RTCIceServer { urls = "stun:stun3.agni.secondlife.io:3478" }
+                // HB-4 fix (spec 3.1): Linden configures STUN only, stun1..3.agni.secondlife.io:3478.
+                // Upstream also listed a duplicate stun1 plus Google/Nextcloud/Twilio STUN the viewer
+                // never uses; removed. Env-configured TURN below stays (off unless LIBREMETAVERSE_TURN_* set).
             };
 
             try
@@ -530,6 +583,8 @@ namespace LibreMetaverse.Voice.WebRTC
 
             // Assign the mangled SDP string directly
             offer.sdp = processedSdp;
+            // HB-4 Worker F: structural audit of the finalized local offer (m= lines/fmtp/candidate-type counts only; no SDP secrets) to ~/heimdall/voice/last-offer-structure.txt (0600).
+            try { VoiceDiagnostics.WriteOfferStructure(processedSdp); } catch { }
 
             await pc.setLocalDescription(offer).ConfigureAwait(false);
 
@@ -691,6 +746,8 @@ namespace LibreMetaverse.Voice.WebRTC
 
                 AudioDevice.Source.OnAudioSourceEncodedSample += (duration, sample) =>
                 {
+                    Interlocked.Increment(ref _sendAudioCalls);
+                    Interlocked.Add(ref _sendAudioBytes, sample?.Length ?? 0);
                     pc.SendAudio(duration, sample);
                 };
             }
@@ -701,6 +758,8 @@ namespace LibreMetaverse.Voice.WebRTC
                 try { AudioDevice.OnAudioSourceEncodedSample -= pc.SendAudio; } catch { }
                 AudioDevice.OnAudioSourceEncodedSample += (duration, sample) =>
                 {
+                    Interlocked.Increment(ref _sendAudioCalls);
+                    Interlocked.Add(ref _sendAudioBytes, sample?.Length ?? 0);
                     pc.SendAudio(duration, sample);
                 };
             }
@@ -786,7 +845,7 @@ namespace LibreMetaverse.Voice.WebRTC
                         var dc = DataChannel;
                         if (dc != null && dc.readyState == RTCDataChannelState.open)
                         {
-                            TrySendDataChannelString("{\"ping\":true}");
+                            // HB-4 fix (spec 3.6): the viewer sends NO application-level ping on SLData; upstream invented {"ping":true} every 5s. Removed — liveness is ICE consent + position updates.
                         }
                     }
                     catch (OperationCanceledException) { break; }
@@ -870,14 +929,14 @@ namespace LibreMetaverse.Voice.WebRTC
             var payload = new OSDMap
             {
                 ["voice_server_type"] = "webrtc",
-                ["viewer_session"] = SessionId,
+                ["viewer_session"] = ViewerSessionOsd, // HB-4: raw string echo
                 ["candidates"] = candidatesArray
             };
 
             try
             {
                 if (cap != null)
-                    await PostCapsWithRetries(cap, payload).ConfigureAwait(false);
+                    await PostCapsWithRetries(cap, payload, capName: VOICE_SIGNALING_CAP).ConfigureAwait(false);
                 _log.Debug($"Sent {candidatesArray.Count} ICE candidates", Client);
             }
             catch (Exception ex)
@@ -905,7 +964,7 @@ namespace LibreMetaverse.Voice.WebRTC
             var payload = new OSDMap
             {
                 { "voice_server_type", "webrtc" },
-                { "viewer_session", SessionId }
+                { "viewer_session", ViewerSessionOsd } // HB-4: raw string echo
             };
 
             var canArray = new OSDArray();
@@ -931,7 +990,7 @@ namespace LibreMetaverse.Voice.WebRTC
 
             try
             {
-                var resp = await PostCapsWithRetries(cap, payload).ConfigureAwait(false);
+                var resp = await PostCapsWithRetries(cap, payload, capName: VOICE_SIGNALING_CAP).ConfigureAwait(false);
                 _log.Debug($"Sent {canArray.Count} ICE candidates successfully", Client);
             }
             catch (Exception ex)
@@ -948,14 +1007,14 @@ namespace LibreMetaverse.Voice.WebRTC
              {
 
                  { "voice_server_type", "webrtc" },
-                 { "viewer_session", SessionId }
+                 { "viewer_session", ViewerSessionOsd } // HB-4: raw string echo
              };
 
-            // Use the same 'candidates' array shape as SendVoiceSignalingRequest; include completed marker
-            var canArray = new OSDArray();
-            var completedMap = new OSDMap { { "completed", true } };
-            canArray.Add(completedMap);
-            payload["candidates"] = canArray; // Use "candidates" key
+            // HB-4 fix (spec 3.4): gathering-complete uses the SINGULAR form
+            // candidate:{completed:true} — Linden's asymmetry is deliberate.
+            // Upstream sent candidates:[{completed:true}], which the
+            // simulator does not read as completion.
+            payload["candidate"] = new OSDMap { { "completed", true } };
             _log.Debug($"Sending ICE Signaling Complete for {SessionId}", Client);
             if (cap == null)
             {
@@ -964,7 +1023,7 @@ namespace LibreMetaverse.Voice.WebRTC
             }
             try
             {
-                var resp = await PostCapsWithRetries(cap, payload).ConfigureAwait(false);
+                var resp = await PostCapsWithRetries(cap, payload, capName: VOICE_SIGNALING_CAP).ConfigureAwait(false);
                 try
                 {
                     if (resp is OSDMap respMap)
@@ -1193,44 +1252,97 @@ namespace LibreMetaverse.Voice.WebRTC
             return sb.ToString();
         }
 
-        private string ProcessLocalSdp(string sdp)
+        // HB-4 Worker G (SDP offer repair): public static so the voice test
+        // suite can assert the emitted offer shape directly.
+        //
+        // Linden shape, mirrored from indra/llwebrtc/llwebrtc.cpp (viewer develop, fetched 2026-12-10):
+        //  APPLIED:
+        //  (1) Single-Opus codec forcing: llwebrtc sets ONE RtpCodecParameters
+        //      (opus, 48000, 2ch, stereo=1, sprop-stereo=1) on every sender
+        //      (initializeConnection), every receiver, and in OnAddTrack, BEFORE
+        //      CreateOffer -- so a libwebrtc offer's audio m-line carries payload
+        //      111 ONLY. SIPSorcery has no codec-preference API, so the equivalent
+        //      is done here in the mangle: the audio m-line is rewritten to carry
+        //      the opus payload only, and every a=rtpmap / a=fmtp / a=rtcp-fb line
+        //      belonging to a stripped payload (PCMU/PCMA/G722/G729/telephone-event)
+        //      is dropped from the audio section.
+        //  (2) rtpmap rewrite: any opus rtpmap line -> "a=rtpmap:<pt> opus/48000/2"
+        //      (llwebrtc OnSuccess sscanf/rewrite, verbatim behaviour).
+        //  (3) fmtp replacement: the opus fmtp line is replaced with the exact
+        //      Linden string (llwebrtc OnSuccess; spec 4.1).
+        //  SKIPPED (with reasons):
+        //  - ssrc/msid: llwebrtc performs NO ssrc/msid mangling (its mangle passes
+        //    every other line through verbatim); SIPSorcery's a=ssrc/a=msid lines
+        //    are therefore kept untouched.
+        //  - extmap pruning: llwebrtc does none; kept untouched.
+        //  - rtcp-mux: llwebrtc does none (mux comes from libwebrtc defaults);
+        //    SIPSorcery already emits a=rtcp-mux; kept untouched.
+        //  - The application (data channel) section is never modified: llwebrtc's
+        //    mangle touches only rtpmap/fmtp lines, and the SLData section must
+        //    keep its sctp-port / max-message-size attributes.
+        public static string ProcessLocalSdp(string sdp)
         {
             var lines = sdp.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None);
-            var output = new List<string>();
-            string? opusPayload = null;
-            bool inAudioSection = false;
 
-            foreach (var line in lines)
+            // Pass 1: find the opus payload type in the audio section.
+            string? opusPayload = null;
+            bool scanAudio = false;
+            foreach (var raw in lines)
             {
-                if (line.StartsWith("m=audio"))
+                var line = raw.TrimEnd('\r');
+                if (line.StartsWith("m=")) scanAudio = line.StartsWith("m=audio");
+                if (scanAudio)
                 {
-                    inAudioSection = true;
+                    var m = Regex.Match(line, @"a=rtpmap:(\d+)\s+opus/");
+                    if (m.Success) { opusPayload = m.Groups[1].Value; break; }
+                }
+            }
+
+            // Pass 2: rebuild. Without an opus payload there is nothing safe
+            // to strip; fall through with lines unchanged (fmtp/rtpmap rewrite
+            // below simply never fires).
+            var output = new List<string>();
+            bool inAudio = false;
+            foreach (var raw in lines)
+            {
+                var line = raw.TrimEnd('\r');
+                if (line.StartsWith("m="))
+                {
+                    inAudio = line.StartsWith("m=audio");
+                    if (inAudio && opusPayload != null)
+                    {
+                        // m=audio <port> <proto> <payload...>: keep port+proto, opus only.
+                        var parts = line.Split(' ');
+                        if (parts.Length >= 3)
+                        {
+                            output.Add($"{parts[0]} {parts[1]} {parts[2]} {opusPayload}");
+                            continue;
+                        }
+                    }
                     output.Add(line);
                     continue;
                 }
 
-                if (inAudioSection && line.StartsWith("m="))
+                if (inAudio && opusPayload != null)
                 {
-                    inAudioSection = false;
-                }
-
-                if (line.Contains("opus/48000"))
-                {
-                    var match = Regex.Match(line, @"a=rtpmap:(\d+)\s+opus");
-                    if (match.Success)
+                    var rtpmap = Regex.Match(line, @"^a=rtpmap:(\d+)\s+(\S+)");
+                    if (rtpmap.Success)
                     {
-                        opusPayload = match.Groups[1].Value;
+                        if (rtpmap.Groups[1].Value != opusPayload) continue; // stripped codec
                         output.Add($"a=rtpmap:{opusPayload} opus/48000/2");
                         continue;
                     }
-                }
-
-                if (!string.IsNullOrEmpty(opusPayload) && line.StartsWith($"a=fmtp:{opusPayload}"))
-                {
-                    // EXACT parameters from spec - no extras
-                    var fmtp = "minptime=10;useinbandfec=1;stereo=1;sprop-stereo=1;maxplaybackrate=48000";
-                    output.Add($"a=fmtp:{opusPayload} {fmtp}");
-                    continue;
+                    var fmtp = Regex.Match(line, @"^a=fmtp:(\d+)(\s|$)");
+                    if (fmtp.Success)
+                    {
+                        if (fmtp.Groups[1].Value != opusPayload) continue; // stripped codec (incl. telephone-event)
+                        // EXACT parameters from spec - no extras
+                        var fmtpStr = "minptime=10;useinbandfec=1;stereo=1;sprop-stereo=1;maxplaybackrate=48000;sprop-maxplaybackrate=48000;sprop-maxcapturerate=48000"; // HB-4 fix: exact Linden fmtp (spec 4.1); upstream dropped the two sprop-*-rate fields
+                        output.Add($"a=fmtp:{opusPayload} {fmtpStr}");
+                        continue;
+                    }
+                    var rtcpFb = Regex.Match(line, @"^a=rtcp-fb:(\d+)(\s|$)");
+                    if (rtcpFb.Success && rtcpFb.Groups[1].Value != opusPayload) continue; // stripped codec feedback
                 }
 
                 output.Add(line);
@@ -1570,7 +1682,7 @@ namespace LibreMetaverse.Voice.WebRTC
                 _log.Error("HttpCapsClient is null; cannot post provisioning request", Client!);
                 throw new VoiceException("Internal error: HttpCapsClient is null.");
             }
-            var osd = await PostCapsWithRetries(cap, payload).ConfigureAwait(false);
+            var osd = await PostCapsWithRetries(cap, payload, capName: PROVISION_VOICE_ACCOUNT_CAP).ConfigureAwait(false);
             _log.Debug("Received provisioning response", Client!);
             if (osd is OSDMap osdMap)
             {
@@ -1606,6 +1718,7 @@ namespace LibreMetaverse.Voice.WebRTC
 
                 var sdpString = jsep["sdp"].AsString();
                 sdpString = SanitizeRemoteSdp(sdpString);
+                _viewerSessionRaw = osdMap.ContainsKey("viewer_session") ? osdMap["viewer_session"].AsString() : null; // HB-4: raw string, memory only
                 var sessionId = osdMap.ContainsKey("viewer_session")
                     ? osdMap["viewer_session"].AsUUID()
                     : UUID.Zero;
@@ -1668,7 +1781,7 @@ namespace LibreMetaverse.Voice.WebRTC
             if (!string.IsNullOrEmpty(ChannelCredentials)) req.ChannelCredentials = ChannelCredentials!;
 
             var payload = req.Serialize();
-            var osd = await PostCapsWithRetries(cap, payload).ConfigureAwait(false);
+            var osd = await PostCapsWithRetries(cap, payload, capName: PROVISION_VOICE_ACCOUNT_CAP).ConfigureAwait(false);
             if (osd is OSDMap osdMap)
             {
                 if (!osdMap.ContainsKey("jsep"))
@@ -1684,6 +1797,7 @@ namespace LibreMetaverse.Voice.WebRTC
                 }
                 var sdpString = jsep["sdp"].AsString();
                 sdpString = SanitizeRemoteSdp(sdpString);
+                _viewerSessionRaw = osdMap.ContainsKey("viewer_session") ? osdMap["viewer_session"].AsString() : null; // HB-4: raw string, memory only
                 var sessionId = osdMap.ContainsKey("viewer_session") ? osdMap["viewer_session"].AsUUID() : UUID.Zero;
 
                 if (PeerConnection == null)
@@ -1738,7 +1852,7 @@ namespace LibreMetaverse.Voice.WebRTC
               {
                   { "logout", true },
                   { "voice_server_type", "webrtc" },
-                  { "viewer_session", SessionId }
+                  { "viewer_session", ViewerSessionOsd } // HB-4: raw string echo
               };
 
             // If this session is multi-agent, and we have a channel, include it so the mixer
@@ -1753,7 +1867,7 @@ namespace LibreMetaverse.Voice.WebRTC
 
                 if (cap != null)
                 {
-                    await PostCapsWithRetries(cap, payload).ConfigureAwait(false);
+                    await PostCapsWithRetries(cap, payload, capName: PROVISION_VOICE_ACCOUNT_CAP).ConfigureAwait(false);
                 }
             }
             catch (Exception ex)
