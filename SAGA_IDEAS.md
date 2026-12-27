@@ -1,0 +1,123 @@
+# Sága's repository improvement ideas
+
+**Sága | RuneForgeAI Research Skald**
+
+Cumulative dated proposals from read-only daily repository reviews. These are suggested improvements, not accepted implementation plans, observed incidents, or tests already performed. Historical pins are provided where available; omitted pins were not recorded in the staged section. A short list or no qualifying proposal reflects review and evidence limits.
+
+## 2026-12-16
+
+Head `d436da35`; scope: README only for this pass.
+
+1. Cross-Platform Pledge: add a tested-platform matrix distinguishing documented interest from a passing smoke test; require one linked result per verified row.
+2. Distribution and Privacy Position: add a no-account synthetic setup walkthrough; check links and documented dependencies on clean environments.
+
+## 2026-12-17
+
+1. Runtime.build: factor dependency assembly into named constructors so offline tests can substitute one component; verify an event reaches a stub sink.
+2. Runtime.start: preserve a structured per-component startup state; mock failure after first component and assert rollback status identifies it.
+3. Runtime.stop: bound and report shutdown phase durations separately; check a stalled fake event pump is reported distinctly.
+4. Runtime.started: define state while stop is in progress; verify start, stopping and stopped transitions in a controlled thread fixture.
+5. dispatch_core_event: count recognized, ignored and malformed event classes without printing body text; verify redacted diagnostics in a malformed fixture.
+6. start_event_pump: expose an opt-in idle timeout to signal stale test sources; use a fake clock and no live connection.
+7. load_sink: return resolved sink name in startup metadata after construction; compare two offline stub factories.
+8. _env_flag_from: test normalized accepted spellings and distinguish undocumented values in diagnostics; compare empty, true, and typo values.
+9. matches_settlement: table-test unknown versus explicit intended recipient; check unrelated debts stay pending.
+10. find_settlement_candidate: specify first/oldest ordering for equally eligible entries and pin it with input permutations.
+
+## 2026-12-18
+
+1. Cross-platform pledge: add a platform-by-component verification grid; have an unsupported OS show untested rather than supported.
+2. README integration description: version the avatar-to-agent message example; validate a synthetic payload against the example's declared version.
+
+## 2026-12-19
+
+Default branch `development` at [`d436da35f603`](https://github.com/hrabanazviking/Heimdall-SL-Hermes-Agent/tree/d436da35f6036bc66b3f616a150f8f615b2355c1); active.
+
+1. README license section: mark whether reuse applies independently to docs and code; check package metadata cannot label undecided material as licensed by default.
+2. README privacy section: attach a synthetic connection diagram with retained-versus-transient message annotations; validate every arrow's handling is described.
+
+## 2026-12-20
+
+Default branch `development` at [`d436da35f603`](https://github.com/hrabanazviking/Heimdall-SL-Hermes-Agent/tree/d436da35f6036bc66b3f616a150f8f615b2355c1); active.
+
+1. README Cross-Platform Pledge: distinguish target platforms from one observed setup in a compatibility table; check that every "verified" entry records the client version and a reproducible smoke-check result.
+2. README What is This?: add an example inventory of prerequisites labeled client-side versus agent-side; check a first-time reader can identify where each prerequisite needs to be installed without following an external link.
+
+## 2026-12-21
+
+Default branch `development` at [`d436da35f603`](https://github.com/hrabanazviking/Heimdall-SL-Hermes-Agent/tree/d436da35f6036bc66b3f616a150f8f615b2355c1); active.
+
+1. README What is This?: turn the body/realm/mind distinction into a three-stage offline health vocabulary with an example of each stage failing independently; check a mocked connected realm with an unavailable mind isn't described as a login failure.
+2. .gitignore user-data guard: add a synthetic ignore-policy fixture covering session subdirectories and database suffixes plus explicitly shareable documentation paths; verify expected tracked/ignored classifications without using actual user data.
+
+## 2026-12-22
+
+Default branch `development` at [`d436da35f603`](https://github.com/hrabanazviking/Heimdall-SL-Hermes-Agent/tree/d436da35f6036bc66b3f616a150f8f615b2355c1); active.
+
+1. KnownAvatars.learn: expose a collision outcome distinct from ordinary learning when a display name changes hands, so downstream UI can show that an old lookup is no longer authoritative; verify rename and reuse events separately.
+2. KnownAvatars.learn: add an explicit last-observed sequence to each mapping and require ordered observations when updating it, so queued event delivery cannot undo a newer rename; check a deliberately reordered synthetic event pair.
+3. KnownAvatars: add a read-only snapshot API returning pairs from one consistent observation, so diagnostics do not reconstruct inconsistent mappings through separate lookups; verify the two directions agree after successive renames.
+4. Interaction in channels.py: define validation at the event-to-interaction boundary for unknown channel and classification names, keeping stored observations auditable; check one unknown and three legitimate channel fixtures.
+5. Interaction.timestamp and received_at: document and expose the observed-clock distinction in a UI formatter without sorting across unrelated time domains; verify missing grid timestamps still render with receipt time.
+6. debt.py find_settlement_candidate: permit returning the matched sequence position alongside the object, avoiding a second scan or ambiguity for equal dataclass values; check distinct records having identical fields settle independently.
+
+## 2026-12-23
+
+Default branch `development` at [`d436da35f603`](https://github.com/hrabanazviking/Heimdall-SL-Hermes-Agent/tree/d436da35f6036bc66b3f616a150f8f615b2355c1); active.
+
+1. HeimdallRuntime.start_event_pump: make a second start while an existing pump lives return the existing handle or a typed refusal, preserving single delivery; check two consecutive starts with a fake iterator produce one consumer.
+2. HeimdallRuntime.start_event_pump: reset the recorded pump exception on an explicitly accepted restart while retaining the previous failure in a separate bounded history; simulate a failed iterator followed by a successful one.
+3. HeimdallRuntime.stop: define how to wake a blocked transport iterator and join the pump without indefinite wait, preventing an old producer from surviving a new lifecycle; check stop while a synthetic transport blocks on a test event.
+4. HeimdallRuntime.build: apply the same callable-interface validation to an explicitly supplied sink as to the factory result, so wiring defects become configuration errors early; compare a harmless invalid object passed through both routes.
+5. HeimdallRuntime.start_event_pump: construct the canonical event envelope with its event identity after payload merging or use separate envelope fields, preserving the dispatch type when benign data includes an event-named attribute; replay two synthetic event envelopes and verify their identities.
+6. runtime.py start_event_pump: give a cleanly exhausted iterator its own terminal status instead of leaving a stale running impression; feed a finite offline event list and query the status after its last item.
+7. runtime.py __exit__: make shutdown failure handling preserve the original body exception when cleanup also fails, improving diagnostic quality; exercise a mock server with separately injected body and cleanup exceptions.
+
+## 2026-12-24
+
+Default branch `development` at [`d436da35f603`](https://github.com/hrabanazviking/Heimdall-SL-Hermes-Agent/tree/d436da35f6036bc66b3f616a150f8f615b2355c1); active.
+
+1. channels.py EVENT_CHANNELS: wrap the exported canonical mapping in a read-only mapping so consumers cannot accidentally reclassify inbound conversations globally; attempt mutation in a unit test and verify canonical mappings remain stable.
+2. channels.py KnownAvatars: provide a bounded explicit clear/reset method for transport session changes, allowing the caller to discard mappings that are no longer valid in the new session; simulate two separate observations and a reset without grid access.
+3. channels.py KnownAvatars.name_for and uuid_for: validate the interface accepts only the declared string-or-None inputs rather than implicitly stringifying arbitrary objects, so a numeric identifier cannot be mistaken for a previously observed string; exercise types in table tests.
+4. debt.py matches_settlement: introduce a typed explanation result for channel mismatch, missing identity and exact match alongside the boolean API, letting a diagnostics screen explain unsettled events without message text; test all branches with fictional interactions.
+5. debt.py find_settlement_candidate: enforce a documented no-op for empty owed sequences with unknown channel and add a test that mixed public, direct and group interactions are not mutated when none match, preserving inbox integrity.
+6. channels.py Interaction: use slots on the frozen dataclass if compatibility tests allow, reducing per-record overhead in long conversational buffers; compare construction and serialization behavior using synthetic records.
+
+## 2026-12-25
+
+Default branch `development` at [`d436da35f603`](https://github.com/hrabanazviking/Heimdall-SL-Hermes-Agent/tree/d436da35f6036bc66b3f616a150f8f615b2355c1); active.
+
+1. conversations.py Utterance and thread: make returned records immutable or return detached immutable value snapshots, since copying the outer list does not detach its mutable elements; modify a synthetic returned entry and verify a subsequent read remains unchanged.
+2. conversations.py _payload_timestamp: reject booleans and nonfinite numeric timestamps consistently, recording fallback to arrival time as a distinct timestamp provenance; table-test valid epoch, ISO, NaN and malformed inputs.
+3. conversations.py _payload_timestamp: define a policy for timezone-free ISO timestamps instead of allowing host-local interpretation; compare the same synthetic string under two process timezone fixtures.
+4. conversations.py ingest_event: distinguish display-name fallback from verified resident identity in the entry metadata so a later rename does not silently imply stable identity; verify two fictional residents with equal display names are not conflated when stable IDs are available.
+5. conversations.py thread: expose bounded reverse-window retrieval with an arrival sequence cursor, reducing list copying for a growing thread without changing historical ordering; check overlapping pages produce no duplicate or skipped fictional entries.
+6. conversations.py entry_count: maintain an exact counter updated only after accepted append and purge, making status constant time; compare reference recount after mixed synthetic append and purge histories.
+7. conversations.py ingest_event: label missing group identity explicitly as unresolved and avoid presenting the placeholder as an established group label; verify two unresolved events cannot masquerade as identified group histories.
+8. conversations.py record_outbound: validate declared text and peer types before conversion rather than accepting arbitrary object stringifications, keeping stored utterances meaningful; table-test ordinary strings, absent values and synthetic lists.
+
+## 2026-12-26
+
+Default branch `development` at [`d436da35f603`](https://github.com/hrabanazviking/Heimdall-SL-Hermes-Agent/tree/d436da35f6036bc66b3f616a150f8f615b2355c1); active.
+
+1. offers.py OffersQueue.record: validate finite positive duration for explicit, payload and per-kind TTLs before consuming an offer sequence number; table-test negative, zero, infinity and normal durations using a fake clock.
+2. offers.py OffersQueue.record: copy nested payload containers into queue-owned values rather than retaining caller aliases, so a later caller edit cannot change the held offer; test a synthetic nested field and subsequent stored lookup.
+3. offers.py OffersQueue.expire: explicitly document inclusive versus exclusive expiry, using a single supplied clock reading for boundary operations; test equal-to-deadline and immediately-after-deadline fixtures.
+4. offers.py OffersQueue.history: add a bounded diagnostic window with explicit omitted-count rather than an ever-growing in-memory resolved list, preserving an opt-in durable audit boundary; check ordered results after many fake expiries.
+5. offers.py PendingOffer: return a detached read-only snapshot to callers of get, pending and history, keeping mutable lifecycle state owned by the queue; check a caller's attempted edit cannot alter subsequent retrieval.
+6. offers.py OffersQueue.pending: add deterministic ID tie-breaks on same-timestamp entries and define ordering behavior in docs; test a fake clock that returns one value for a batch of records.
+7. offers.py OffersQueue.build_resolution_command: bind construction and later confirmation to an explicit receipt identity so a stale local acknowledgement cannot be confused with an unrelated decision; test distinct synthetic receipts and mismatched confirmation without sending any command.
+8. offers.py OffersQueue.ingest_event: validate payload and sender field types at ingest before string conversion, returning one typed diagnostic on malformed fixture data without disrupting other queue records.
+
+## 2026-12-27
+
+Default branch `development` at [`d436da35f603`](https://github.com/hrabanazviking/Heimdall-SL-Hermes-Agent/tree/d436da35f6036bc66b3f616a150f8f615b2355c1); active.
+
+1. heimdall-api/heimdall/voice/chunker.py SentenceChunker._boundary: carry the validated scanning offset across partial fragments rather than scanning an unchanged prefix on every token, reducing quadratic long-sentence work; compare one-shot output with character-at-a-time input and count examined positions.
+2. heimdall-api/heimdall/voice/chunker.py SentenceChunker.feed: offer a separately configured maximum pending character budget with an explicit incomplete-segment marker for exceptionally long unpunctuated streams; test a synthetic long input and distinguish forced segmentation from a normal sentence.
+3. heimdall-api/heimdall/voice/chunker.py SentenceChunker._boundary: add an opt-in abbreviation rule for conventional titles followed by whitespace, reducing awkward TTS cuts without changing the existing simple default; test title, decimal and true sentence-ending cases in a fragment partition matrix.
+4. heimdall-api/heimdall/voice/chunker.py CLOSERS: support locale-specific closing guillemets and paired punctuation through an explicit punctuation policy instead of a single fixed set; test selected multilingual delimiters with split fragments.
+5. heimdall-api/heimdall/voice/chunker.py chunk_text: parameterize a property test over all split positions of short representative text, asserting the same finalized segments for one-shot and fragmented processing; include mixed terminator clusters and closing brackets.
+6. heimdall-api/heimdall/voice/chunker.py SentenceChunker.flush: define whether a subsequent feed begins a fresh stream, documenting reset semantics so reuse cannot be confused with continuation; test two independent input streams separated by flush.
+7. heimdall-api/heimdall/voice/chunker.py SentenceChunker.pending: add a read-only pending-length observation for telemetry consumers that do not need to copy or inspect the text; check length after several feeds, emitted sentences and flush.
