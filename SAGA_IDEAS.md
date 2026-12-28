@@ -121,3 +121,15 @@ Default branch `development` at [`d436da35f603`](https://github.com/hrabanazviki
 5. heimdall-api/heimdall/voice/chunker.py chunk_text: parameterize a property test over all split positions of short representative text, asserting the same finalized segments for one-shot and fragmented processing; include mixed terminator clusters and closing brackets.
 6. heimdall-api/heimdall/voice/chunker.py SentenceChunker.flush: define whether a subsequent feed begins a fresh stream, documenting reset semantics so reuse cannot be confused with continuation; test two independent input streams separated by flush.
 7. heimdall-api/heimdall/voice/chunker.py SentenceChunker.pending: add a read-only pending-length observation for telemetry consumers that do not need to copy or inspect the text; check length after several feeds, emitted sentences and flush.
+
+## 2026-12-28
+
+Default branch `development` at [`26578cd4c192`](https://github.com/hrabanazviking/Heimdall-SL-Hermes-Agent/tree/26578cd4c1923ceed8e45d7f299fc3b1d16c1564); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: code/static analysis.
+
+1. heimdall-api/heimdall/voice/chunker.py SentenceChunker.feed: reject a non-string fragment before touching the buffered valid text rather than a concatenation exception; test None, bytes, an integer and an ordinary string with pending text.
+2. heimdall-api/heimdall/voice/chunker.py SentenceChunker._boundary: document and independently test whether nonbreaking spaces and Unicode decimal digits should satisfy the existing isspace/isdigit rules, so multilingual speech boundaries remain predictable; include a narrow no-break space and Arabic-Indic digits.
+3. heimdall-api/heimdall/voice/chunker.py SentenceChunker.feed: distinguish transport end-of-stream from a cancelled stream by adding a discard/reset method that does not emit pending speech; test interruption after an incomplete sentence and that the next turn starts clean.
+
+Limitations: Exact chunker available; alternate offers path not retrieved. No tests run.
