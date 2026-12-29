@@ -133,3 +133,22 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: code/static a
 3. heimdall-api/heimdall/voice/chunker.py SentenceChunker.feed: distinguish transport end-of-stream from a cancelled stream by adding a discard/reset method that does not emit pending speech; test interruption after an incomplete sentence and that the next turn starts clean.
 
 Limitations: Exact chunker available; alternate offers path not retrieved. No tests run.
+
+## 2026-12-29
+
+Default branch `development` at [`c39393765591`](https://github.com/hrabanazviking/Heimdall-SL-Hermes-Agent/tree/c3939376559113bb07ca499413348f31cec02af5); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: heimdall-api/heimdall/awareness/places.py; cumulative proposals checked.
+
+1. places.py parse_slurl: reject nonfinite coordinates before building a destination, preserving meaningful map position; test finite coordinates and NaN/Infinity text.
+2. places.py parse_slurl: handle URL parsing ValueError as a malformed input result, rather than escaping the advertised None contract; test an invalid bracketed host and valid map URL.
+3. places.py destination_from_payload: reject Boolean coordinate values rather than converting True into a measured position; test a Boolean and zero coordinate.
+4. places.py destination_from_payload: require region identity to be a nonblank string, avoiding accidental names formed by serializing a nested object; test whitespace, object and real names.
+5. places.py record_region: validate all supplied numeric fields before updating an existing entry, so a bad second field cannot leave the first updated; test one valid and one malformed coordinate and compare prior state.
+6. places.py record_region: detach nested payload values at ingestion, preventing later caller mutation from modifying stored region evidence; simulate a nested list edit after record.
+7. places.py confirm_teleport: copy confirmed destination into a historical value and provide detached query results, preserving arrival evidence; modify the original and the returned history entry in a fixture.
+8. places.py confirm_home_set: store a detached destination so later edits cannot silently change the home location; mutate the original and inspect home command parameters.
+9. places.py _payload_timestamp: require timezone-aware ISO timestamps, distinguishing an invalid local timestamp from accepted absolute time; test equal instants with distinct offsets.
+10. places.py _recent_search_times: use a monotonic pacing clock separate from event timestamps to keep rolling search limits robust to clock adjustment; test a wall-clock rewind with monotonically advancing elapsed time.
+
+Limitations: Static source review only; no tests executed or code changed.
