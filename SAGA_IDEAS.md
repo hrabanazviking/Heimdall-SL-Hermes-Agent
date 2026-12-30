@@ -152,3 +152,44 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: heimdal
 10. places.py _recent_search_times: use a monotonic pacing clock separate from event timestamps to keep rolling search limits robust to clock adjustment; test a wall-clock rewind with monotonically advancing elapsed time.
 
 Limitations: Static source review only; no tests executed or code changed.
+
+
+## 2026-12-30
+
+Default branch `development` at [`247fe3cee2ad`](https://github.com/hrabanazviking/Heimdall-SL-Hermes-Agent/tree/247fe3cee2ad22ed621ce8ecdaa5f26bd4e5eb6e); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Pinned static review: heimdall-api/heimdall/chat/channels.py, heimdall-api/heimdall/chat/debt.py, heimdall-api/heimdall/core/governor.py; cumulative SAGA_IDEAS.md reviewed.
+
+1. **heimdall-api/heimdall/core/governor.py MessageGovernor._roll_day** — Use explicit monotonically nondecreasing accounting day and distinguish clock anomaly from rollover.
+   - Payoff: A backward wall-clock jump cannot silently reset the daily counter.
+   - Check: Inject forward midnight then backwards timestamp and confirm the count does not rewind.
+2. **heimdall-api/heimdall/core/governor.py MessageGovernor.check/record_sent** — Add an atomic admission reservation released on unsuccessful send, alongside the confirmed counter.
+   - Payoff: Concurrent queued messages cannot oversubscribe the operator cap while awaiting receipts.
+   - Check: Two synthetic requests at the last available slot, one success and one denied.
+3. **heimdall-api/heimdall/core/governor.py MessageGovernor** — Expose typed read-only accounting status with remaining quota and confirmed versus reserved counts.
+   - Payoff: Operator dashboard shows useful limits without interpreting internal mutable state.
+   - Check: Verify an empty, full and pending reservation snapshot.
+4. **heimdall-api/heimdall/core/governor.py MessageGovernor.cap** — Validate cap at construction against the declared operator maximum and integer domain.
+   - Payoff: Misconfiguration fails before outbound service starts.
+   - Check: Table-test negative, Boolean, over-limit and ordinary lower settings.
+5. **heimdall-api/heimdall/core/governor.py MessageGovernor.record_sent** — Bind accounting receipt to its admitted command identity and make duplicate receipt no-op.
+   - Payoff: Repeated completion notifications cannot inflate usage counts.
+   - Check: Replay identical synthetic receipt then a distinct confirmed message.
+6. **heimdall-api/heimdall/chat/channels.py KnownAvatars.learn** — Introduce explicit collision outcome for a display-name reassignment instead of only returning True.
+   - Payoff: Caller can distinguish an ordinary observation from invalidated identity edges.
+   - Check: Observe two UUIDs carrying the same name and inspect the typed outcome.
+7. **heimdall-api/heimdall/chat/channels.py KnownAvatars.__contains__** — Handle unhashable object input consistently with the public membership contract.
+   - Payoff: Consumer can probe uncertain metadata without an incidental TypeError.
+   - Check: Check list, mapping, None, string and known identifier.
+8. **heimdall-api/heimdall/chat/channels.py KnownAvatars.learn** — Add a pure invariant-checking helper verifying both maps are reciprocal after every observed rename in tests.
+   - Payoff: Reduces risk of stale reverse references when bookkeeping evolves.
+   - Check: Generate permutations of name reuse and renames with fictional identities.
+9. **heimdall-api/heimdall/chat/debt.py matches_settlement** — Require nonempty targeted identity rather than equality of two empty strings.
+   - Payoff: Missing recipient evidence cannot be interpreted as a confirmed exact target.
+   - Check: Test paired empty identifiers and nonempty matching synthetic identifiers.
+10. **heimdall-api/heimdall/chat/debt.py find_settlement_candidate** — Offer an immutable candidate handle containing channel and source record identity for subsequent reconciliation.
+   - Payoff: The watcher can verify a candidate still exists before settling it after concurrent updates.
+   - Check: Simulate candidate removal between selection and settlement without settling a replacement.
+
+Coverage note: Static sample only; no tests executed or source changed.
+
