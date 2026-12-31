@@ -193,3 +193,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Pinned static
 
 Coverage note: Static sample only; no tests executed or source changed.
 
+
+
+## 2026-12-31
+
+Default branch `development` at [`30f08b87b34e`](https://github.com/hrabanazviking/Heimdall-SL-Hermes-Agent/tree/30f08b87b34e5df667d5be7f12d398fe0dcd2650); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **heimdall-api/heimdall/awareness/places.py parse_slurl** — Require finite coordinate values before constructing a destination
+   - Payoff: Prevents nonsensical waypoints
+   - Check: Check NaN, infinity, finite coordinates
+2. **heimdall-api/heimdall/awareness/places.py parse_slurl** — Preserve segment positions rather than removing every empty path segment
+   - Payoff: Avoids a malformed sparse coordinate being shifted to another axis
+   - Check: Compare absent trailing and empty middle slots
+3. **heimdall-api/heimdall/awareness/places.py destination_from_payload** — Treat Boolean coordinate inputs as invalid independently of numeric types
+   - Payoff: Avoids interpreting flags as positions
+   - Check: Fixture true and ordinary zero
+4. **heimdall-api/heimdall/awareness/places.py Destination** — Introduce immutable destination snapshots for home/history
+   - Payoff: External consumer cannot accidentally change recorded place
+   - Check: Return a record and attempt mutation
+5. **heimdall-api/heimdall/awareness/places.py _record_result_entry** — Preserve empty supplied summary versus absent summary with explicit field precedence
+   - Payoff: Applies stated exactly-as-supplied semantics
+   - Check: Test empty summary with nonempty description and both absent
+6. **heimdall-api/heimdall/awareness/places.py search_results** — Add bounded page cursor for held results
+   - Payoff: Avoids copying indefinite historical result lists during UI queries
+   - Check: Fixture multiple pages and stable order
+7. **heimdall-api/heimdall/awareness/places.py _validate_search** — Reject non-string query at typed boundary rather than coercing arbitrary objects
+   - Payoff: Clear invalid-input feedback
+   - Check: Test list, number, whitespace and valid query
+8. **heimdall-api/heimdall/awareness/places.py confirm_search** — Distinguish a malformed result container from a confirmed empty search response
+   - Payoff: Keeps results audit meaningful
+   - Check: Check object versus empty list
+9. **heimdall-api/heimdall/awareness/places.py _ingest_search_results** — Associate filed records with an explicit receipt identity to deduplicate retried seam events
+   - Payoff: Repeated event delivery does not multiply identical observations
+   - Check: Replay synthetic result receipt twice and distinct receipt once
+10. **heimdall-api/heimdall/awareness/places.py _recent_search_times** — Separate monotonic pacing from observed event timestamps
+   - Payoff: Wall-clock changes need not distort pacing state
+   - Check: Inject a clock correction in isolated fixture
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
