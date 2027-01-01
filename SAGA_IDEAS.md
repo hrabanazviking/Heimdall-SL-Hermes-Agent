@@ -233,3 +233,40 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Inject a clock correction in isolated fixture
 
 Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `development` at [`ce5591084551`](https://github.com/hrabanazviking/Heimdall-SL-Hermes-Agent/tree/ce55910845514edffdedaeaef40a0609859ec55a); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **heimdall-api/heimdall/core/governor.py _roll_day** — Timezone contract: Require an aware UTC-convertible injected datetime and a typed bad-clock result.
+   - Payoff: Keeps daily boundary independent from host timezone.
+   - Check: Synthetic UTC, offset-aware and naive timestamps..
+2. **heimdall-api/heimdall/core/governor.py record_sent** — Reconciliation audit: Record admission and confirmation days separately in accounting receipts, with explicit policy for delayed delivery.
+   - Payoff: Avoids ambiguity in cross-midnight reconciliation.
+   - Check: Stub a message dispatched before midnight and confirmed after it; verify both dates..
+3. **heimdall-api/heimdall/core/governor.py Decision** — Decision vocabulary: Define a typed reason vocabulary and public render mapping separate from boolean allowance.
+   - Payoff: Clients can classify denial without parsing arbitrary strings.
+   - Check: Check all current reason codes map to distinct diagnostic names..
+4. **heimdall-api/heimdall/core/governor.py engage_kill_switch/release_kill_switch** — Operator control receipt: Add a separate transition receipt recording previous and current state, without logging command contents.
+   - Payoff: Makes repeated operator toggles independently auditable.
+   - Check: Engage twice then release; distinguish idempotent repeats from transitions..
+5. **heimdall-api/heimdall/chat/channels.py KnownAvatars** — Map snapshots: Offer an immutable sorted snapshot for diagnostic display, preserving observed identities without exposing mutable dictionaries.
+   - Payoff: Stable debugging and tests.
+   - Check: Compare two insertion orders with same synthetic associations..
+6. **heimdall-api/heimdall/chat/channels.py KnownAvatars.learn** — Observation age: Attach observation timestamp and reject stale overwrites under an explicit ordering contract.
+   - Payoff: Delayed events cannot regress recent name observations.
+   - Check: Replay newer then older fixture for same identity..
+7. **heimdall-api/heimdall/chat/channels.py Interaction** — Addressing clarity: Document explicit provenance for missing grid timestamp versus available received time in serialized receipts.
+   - Payoff: Separates transport observations from origin time.
+   - Check: Round-trip missing grid time and numeric zero..
+8. **heimdall-api/heimdall/chat/channels.py CLASSIFICATIONS** — Speak classification checks: Add a table regression crossing direct channel and competing inferred labels to freeze precedence.
+   - Payoff: Prevents refactoring classification behavior from conflating observed channels.
+   - Check: Synthetic direct plus named and group ambient controls..
+9. **heimdall-api/heimdall/voice/chunker.py SentenceChunker.feed** — Empty fragment behavior: Add explicit contract for whitespace-only fragment at a boundary versus empty transport fragment.
+   - Payoff: Prevents ambiguous premature TTS emission.
+   - Check: Compare a terminator followed by empty input and then whitespace..
+
+Coverage note: 9 qualifying public proposals; bounded sample, no code changes or tests executed.
